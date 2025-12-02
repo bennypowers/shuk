@@ -40,6 +40,15 @@ template $BzPreferencesDialog: Adw.PreferencesDialog {
     }
 
     Adw.PreferencesGroup {
+      title: _("Installation");
+
+      Adw.SwitchRow prefer_user_installation_switch {
+        title: _("Prefer User Installation");
+        subtitle: _("Install apps for your user account only. Doesn't require administrator privileges.");
+      }
+    }
+
+    Adw.PreferencesGroup {
       title: _("Application Details");
 
       Adw.ActionRow {

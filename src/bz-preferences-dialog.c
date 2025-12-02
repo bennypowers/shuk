@@ -33,6 +33,7 @@ struct _BzPreferencesDialog
   AdwSwitchRow *only_flathub_switch;
   AdwSwitchRow *search_debounce_switch;
   AdwSwitchRow *hide_eol_switch;
+  AdwSwitchRow *prefer_user_installation_switch;
 };
 
 G_DEFINE_FINAL_TYPE (BzPreferencesDialog, bz_preferences_dialog, ADW_TYPE_PREFERENCES_DIALOG)
@@ -75,6 +76,10 @@ bind_settings (BzPreferencesDialog *self)
   g_settings_bind (self->settings, "hide-eol",
                    self->hide_eol_switch, "active",
                    G_SETTINGS_BIND_DEFAULT);
+
+  g_settings_bind (self->settings, "prefer-user-installation",
+                   self->prefer_user_installation_switch, "active",
+                   G_SETTINGS_BIND_DEFAULT);
 }
 
 static void
@@ -92,6 +97,7 @@ bz_preferences_dialog_class_init (BzPreferencesDialogClass *klass)
   gtk_widget_class_bind_template_child (widget_class, BzPreferencesDialog, only_flathub_switch);
   gtk_widget_class_bind_template_child (widget_class, BzPreferencesDialog, search_debounce_switch);
   gtk_widget_class_bind_template_child (widget_class, BzPreferencesDialog, hide_eol_switch);
+  gtk_widget_class_bind_template_child (widget_class, BzPreferencesDialog, prefer_user_installation_switch);
 }
 
 static void

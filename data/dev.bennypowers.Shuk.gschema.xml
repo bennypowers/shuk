@@ -26,6 +26,11 @@
       <summary>Debounce Search Inputs</summary>
       <description>Add a delay before searching to prevent instant replies while typing</description>
     </key>
+    <key name="prefer-user-installation" type="b">
+      <default>true</default>
+      <summary>Prefer User Installation</summary>
+      <description>When installing new applications, prefer user installation over system-wide installation. User installations don't require administrator privileges and are isolated to your user account.</description>
+    </key>
     <key name="window-dimensions" type="(ii)">
       <default>(1220, 900)</default>
       <summary>Saved Window Dimensions</summary>

@@ -291,6 +291,35 @@ cmp_rref (FlatpakRemoteRef *a,
           FlatpakRemoteRef *b,
           GHashTable       *hash);
 
+/**
+ * get_preferred_installation:
+ * @self: The BzFlatpakInstance
+ * @prefer_user: Whether to prefer user installation
+ *
+ * Gets the preferred Flatpak installation based on user preference.
+ * Falls back to the alternative installation if preferred is unavailable.
+ *
+ * Returns: (transfer none): The preferred FlatpakInstallation, or NULL if none available
+ */
+static FlatpakInstallation *
+get_preferred_installation (BzFlatpakInstance *self,
+                            gboolean           prefer_user)
+{
+  /* Try preferred installation first */
+  if (prefer_user && self->user != NULL)
+    return self->user;
+  if (!prefer_user && self->system != NULL)
+    return self->system;
+
+  /* Fallback to alternative */
+  if (self->system != NULL)
+    return self->system;
+  if (self->user != NULL)
+    return self->user;
+
+  return NULL;
+}
+
 static void
 bz_flatpak_instance_dispose (GObject *object)
 {
@@ -702,8 +731,13 @@ ensure_flathub_fiber (EnsureFlathubData *data)
   g_autoptr (FlatpakRemote) usr_remote = NULL;
   gboolean result                      = FALSE;
   g_autoptr (FlatpakRemote) remote     = NULL;
+  g_autoptr (GSettings) settings       = NULL;
+  gboolean prefer_user                 = FALSE;
 
   bz_weak_get_or_return_reject (self, data->self);
+
+  settings    = g_settings_new ("dev.bennypowers.Shuk");
+  prefer_user = g_settings_get_boolean (settings, "prefer-user-installation");
 
 #define REPO_URL "https://dl.flathub.org/repo/flathub.flatpakrepo"
 
@@ -755,7 +789,7 @@ ensure_flathub_fiber (EnsureFlathubData *data)
       flatpak_remote_set_gpg_verify (remote, TRUE);
 
       result = flatpak_installation_add_remote (
-          self->system != NULL ? self->system : self->user,
+          get_preferred_installation (self, prefer_user),
           remote,
           TRUE,
           cancellable,
@@ -782,6 +816,11 @@ load_local_ref_fiber (LoadLocalRefData *data)
   g_autofree char *path             = NULL;
   g_autoptr (FlatpakBundleRef) bref = NULL;
   g_autoptr (BzFlatpakEntry) entry  = NULL;
+  g_autoptr (GSettings) settings    = NULL;
+  gboolean prefer_user              = FALSE;
+
+  settings    = g_settings_new ("dev.bennypowers.Shuk");
+  prefer_user = g_settings_get_boolean (settings, "prefer-user-installation");
 
   uri  = g_file_get_uri (file);
   path = g_file_get_path (file);
@@ -861,7 +900,7 @@ load_local_ref_fiber (LoadLocalRefData *data)
   entry = bz_flatpak_entry_new_for_ref (
       FLATPAK_REF (bref),
       NULL,
-      FALSE,
+      prefer_user,
       NULL,
       NULL,
       &local_error);
