@@ -1162,8 +1162,7 @@ shuk_flatpak_entry_launch (ShukFlatpakEntry    *self,
 {
   FlatpakRef *ref = NULL;
 #ifdef SANDBOXED_LIBFLATPAK
-  g_autofree char *fmt     = NULL;
-  g_autofree char *cmdline = NULL;
+  g_autofree char *fmt = NULL;
 #else
   FlatpakInstallation *installation = NULL;
 #endif
@@ -1176,12 +1175,38 @@ shuk_flatpak_entry_launch (ShukFlatpakEntry    *self,
 #ifdef SANDBOXED_LIBFLATPAK
   fmt = flatpak_ref_format_ref (FLATPAK_REF (ref));
 
+  /* Use argument array to prevent command injection */
   if (g_file_test ("/run/systemd", G_FILE_TEST_EXISTS))
-    cmdline = g_strdup_printf ("flatpak-spawn --host systemd-run --user --pipe flatpak run %s", fmt);
+    {
+      const char *argv[] = {
+        "flatpak-spawn",
+        "--host",
+        "systemd-run",
+        "--user",
+        "--pipe",
+        "flatpak",
+        "run",
+        fmt,
+        NULL
+      };
+      return g_spawn_async (NULL, (char **) argv, NULL,
+                           G_SPAWN_SEARCH_PATH,
+                           NULL, NULL, NULL, error);
+    }
   else
-    cmdline = g_strdup_printf ("flatpak-spawn --host flatpak run %s", fmt);
-
-  return g_spawn_command_line_async (cmdline, error);
+    {
+      const char *argv[] = {
+        "flatpak-spawn",
+        "--host",
+        "flatpak",
+        "run",
+        fmt,
+        NULL
+      };
+      return g_spawn_async (NULL, (char **) argv, NULL,
+                           G_SPAWN_SEARCH_PATH,
+                           NULL, NULL, NULL, error);
+    }
 #else
   installation =
       self->user

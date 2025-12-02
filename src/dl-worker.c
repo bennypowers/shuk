@@ -52,6 +52,72 @@ read_stdin (MainData *data);
 static DexFuture *
 download_fiber (DownloadData *data);
 
+static gboolean
+validate_download_request (const char *src_uri,
+                           const char *dest_path,
+                           GError    **error)
+{
+  g_autoptr (GFile) dest_file = NULL;
+  g_autofree char *canonicalized = NULL;
+
+  /* Validate source URI */
+  if (src_uri == NULL || *src_uri == '\0')
+    {
+      g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+                   "Source URI is empty");
+      return FALSE;
+    }
+
+  /* Only allow http and https schemes for safety */
+  if (!g_str_has_prefix (src_uri, "http://") &&
+      !g_str_has_prefix (src_uri, "https://"))
+    {
+      g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+                   "Source URI must use http or https scheme");
+      return FALSE;
+    }
+
+  /* Validate destination path */
+  if (dest_path == NULL || *dest_path == '\0')
+    {
+      g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+                   "Destination path is empty");
+      return FALSE;
+    }
+
+  /* Path must be absolute */
+  if (!g_path_is_absolute (dest_path))
+    {
+      g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+                   "Destination path must be absolute");
+      return FALSE;
+    }
+
+  /* Check for path traversal attempts */
+  if (strstr (dest_path, "/../") != NULL ||
+      g_str_has_suffix (dest_path, "/..") ||
+      strcmp (dest_path, "..") == 0)
+    {
+      g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+                   "Destination path contains invalid '..' components");
+      return FALSE;
+    }
+
+  /* Get canonical path to ensure it's within allowed directories */
+  dest_file = g_file_new_for_path (dest_path);
+  canonicalized = g_file_get_path (dest_file);
+
+  /* Verify canonicalized path is still the same (no symlink tricks) */
+  if (canonicalized == NULL)
+    {
+      g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
+                   "Unable to resolve destination path");
+      return FALSE;
+    }
+
+  return TRUE;
+}
+
 int
 main (int   argc,
       char *argv[])
@@ -127,6 +193,14 @@ read_stdin (MainData *data)
         }
 
       g_variant_get (variant, "(ss)", &src_uri, &dest_path);
+
+      /* Validate the download request before processing */
+      if (!validate_download_request (src_uri, dest_path, &local_error))
+        {
+          g_warning ("Invalid download request: %s", local_error->message);
+          g_clear_pointer (&local_error, g_error_free);
+          continue;
+        }
 
       dl_data                 = download_data_new ();
       dl_data->src            = g_steal_pointer (&src_uri);

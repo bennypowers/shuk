@@ -741,6 +741,10 @@ calculate_axis_tick_value (double value, gboolean round_up)
   double fraction              = 0.0;
   double rounded_axis_fraction = 0.0;
 
+  /* Guard against log10(0) or log10(negative) */
+  if (value <= 0.0)
+    return 1.0;
+
   exponent = floor (log10 (value));
   fraction = value / pow (10, exponent);
 
