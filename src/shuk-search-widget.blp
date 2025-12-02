@@ -174,7 +174,7 @@ template $ShukSearchWidget: Adw.Bin {
                     max-children-per-line: 4;
                     scroll: false;
                     noscroll-kind: flow-box;
-                    child-type: "BzCategoryTile";
+                    child-type: "ShukCategoryTile";
                     child-prop: "category";
                     model: bind template.state as <$ShukStateInfo>.flathub as <$ShukFlathubState>.categories;
                     bind-widget => $bind_category_tile_cb(template);

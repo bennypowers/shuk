@@ -125,7 +125,7 @@ template $ShukSectionView: Adw.Bin {
         hexpand: true;
         scroll: false;
         noscroll-kind: flow-box;
-        child-type: "BzCuratedAppTile";
+        child-type: "ShukCuratedAppTile";
         child-prop: "group";
         model: bind $convert_to_groups(template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.appids) as <Gio.ListModel>;
         bind-widget => $bind_widget_cb(template);
