@@ -300,13 +300,29 @@ installed_page_show_cb (BzWindow   *self,
                         BzFullView *view)
 {
   g_autoptr (BzEntryGroup) group = NULL;
+  const char *entry_id = NULL;
+
+  entry_id = bz_entry_get_id (entry);
+  g_debug ("installed_page_show_cb: entry_id=%s, unique_id=%s, installed=%d",
+           entry_id,
+           bz_entry_get_unique_id (entry),
+           bz_entry_is_installed (entry));
 
   group = bz_application_map_factory_convert_one (
       bz_state_info_get_application_factory (self->state),
-      gtk_string_object_new (bz_entry_get_id (entry)));
+      gtk_string_object_new (entry_id));
 
   if (group != NULL)
-    bz_window_show_group (self, group);
+    {
+      GListModel *model = bz_entry_group_get_model (group);
+      g_debug ("installed_page_show_cb: group=%p, n_items=%u",
+               group, model ? g_list_model_get_n_items (model) : 0);
+      bz_window_show_group (self, group);
+    }
+  else
+    {
+      g_debug ("installed_page_show_cb: group is NULL!");
+    }
 }
 
 static void
@@ -855,6 +871,8 @@ bz_window_show_group (BzWindow     *self,
 
   g_return_if_fail (BZ_IS_WINDOW (self));
   g_return_if_fail (BZ_IS_ENTRY_GROUP (group));
+
+  g_debug ("bz_window_show_group: self->full_view=%p", self->full_view);
 
   bz_full_view_set_entry_group (self->full_view, group);
 

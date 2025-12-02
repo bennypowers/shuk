@@ -1351,8 +1351,8 @@ retrieve_installs_fiber (GatherRefsData *data)
     {
       flatpak_installation_drop_caches (
           self->system, cancellable, NULL);
-      system_refs = flatpak_installation_list_installed_refs (
-          self->system, cancellable, &local_error);
+      system_refs = flatpak_installation_list_installed_refs_by_kind (
+          self->system, FLATPAK_REF_KIND_APP, cancellable, &local_error);
       if (system_refs == NULL)
         SEND_AND_RETURN_ERROR (
             self, TRUE,
@@ -1366,8 +1366,8 @@ retrieve_installs_fiber (GatherRefsData *data)
     {
       flatpak_installation_drop_caches (
           self->user, cancellable, NULL);
-      user_refs = flatpak_installation_list_installed_refs (
-          self->user, cancellable, &local_error);
+      user_refs = flatpak_installation_list_installed_refs_by_kind (
+          self->user, FLATPAK_REF_KIND_APP, cancellable, &local_error);
       if (user_refs == NULL)
         SEND_AND_RETURN_ERROR (
             self, TRUE,
@@ -1414,33 +1414,42 @@ retrieve_updates_fiber (GatherRefsData *data)
 
   bz_weak_get_or_return_reject (self, data->self);
 
-  system_refs = flatpak_installation_list_installed_refs_for_update (
-      self->system, cancellable, &local_error);
-  if (system_refs == NULL)
-    SEND_AND_RETURN_ERROR (
-        self, TRUE,
-        BZ_FLATPAK_ERROR_REMOTE_SYNCHRONIZATION_FAILURE,
-        "Failed to discover update-elligible refs for system installation: %s",
-        local_error->message);
+  if (self->system != NULL)
+    {
+      system_refs = flatpak_installation_list_installed_refs_for_update (
+          self->system, cancellable, &local_error);
+      if (system_refs == NULL)
+        SEND_AND_RETURN_ERROR (
+            self, TRUE,
+            BZ_FLATPAK_ERROR_REMOTE_SYNCHRONIZATION_FAILURE,
+            "Failed to discover update-elligible refs for system installation: %s",
+            local_error->message);
+    }
 
-  user_refs = flatpak_installation_list_installed_refs_for_update (
-      self->user, cancellable, &local_error);
-  if (user_refs == NULL)
-    SEND_AND_RETURN_ERROR (
-        self, TRUE,
-        BZ_FLATPAK_ERROR_REMOTE_SYNCHRONIZATION_FAILURE,
-        "Failed to discover update-elligible refs for user installation: %s",
-        local_error->message);
+  if (self->user != NULL)
+    {
+      user_refs = flatpak_installation_list_installed_refs_for_update (
+          self->user, cancellable, &local_error);
+      if (user_refs == NULL)
+        SEND_AND_RETURN_ERROR (
+            self, TRUE,
+            BZ_FLATPAK_ERROR_REMOTE_SYNCHRONIZATION_FAILURE,
+            "Failed to discover update-elligible refs for user installation: %s",
+            local_error->message);
+    }
+
+  guint n_system_refs = system_refs ? system_refs->len : 0;
+  guint n_user_refs = user_refs ? user_refs->len : 0;
 
   ids = g_ptr_array_new_with_free_func (g_free);
-  g_ptr_array_set_size (ids, system_refs->len + user_refs->len);
+  g_ptr_array_set_size (ids, n_system_refs + n_user_refs);
 
-  for (guint i = 0; i < system_refs->len + user_refs->len; i++)
+  for (guint i = 0; i < n_system_refs + n_user_refs; i++)
     {
       gboolean             user = FALSE;
       FlatpakInstalledRef *iref = NULL;
 
-      if (i < system_refs->len)
+      if (i < n_system_refs)
         {
           user = FALSE;
           iref = g_ptr_array_index (system_refs, i);
@@ -1448,7 +1457,7 @@ retrieve_updates_fiber (GatherRefsData *data)
       else
         {
           user = TRUE;
-          iref = g_ptr_array_index (user_refs, i - system_refs->len);
+          iref = g_ptr_array_index (user_refs, i - n_system_refs);
         }
 
       g_ptr_array_index (ids, i) =

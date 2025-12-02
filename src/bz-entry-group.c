@@ -602,18 +602,35 @@ bz_entry_group_dup_ui_entry (BzEntryGroup *self)
       if (result == NULL)
         {
           g_autoptr (GtkStringObject) id = NULL;
+          const char *unique_id_str = NULL;
 
           id     = g_list_model_get_item (G_LIST_MODEL (self->unique_ids), 0);
-          result = bz_application_map_factory_convert_one (self->factory, g_steal_pointer (&id));
+          unique_id_str = gtk_string_object_get_string (id);
+
+          g_debug ("bz_entry_group_dup_ui_entry: Looking up unique_id='%s' for group id='%s', n_unique_ids=%u",
+                   unique_id_str,
+                   self->id,
+                   g_list_model_get_n_items (G_LIST_MODEL (self->unique_ids)));
+
+          result = bz_application_map_factory_convert_one (self->factory, g_object_ref (id));
           if (result == NULL)
-            return NULL;
+            {
+              g_warning ("bz_entry_group_dup_ui_entry: Factory returned NULL for unique_id='%s', group id='%s'",
+                         unique_id_str,
+                         self->id);
+              return NULL;
+            }
 
           g_weak_ref_set (&self->ui_entry, result);
         }
       return g_steal_pointer (&result);
     }
   else
-    return NULL;
+    {
+      g_debug ("bz_entry_group_dup_ui_entry: No items in unique_ids for group id='%s'",
+               self->id);
+      return NULL;
+    }
 }
 
 char *

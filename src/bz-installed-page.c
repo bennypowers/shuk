@@ -370,6 +370,11 @@ find_entry_in_group (BzEntryGroup *group,
 
       entry = g_list_model_get_item (model, i);
 
+      g_debug ("Entry %u: id=%s, installed=%d, unique_id=%s", i,
+               bz_entry_get_id (entry),
+               bz_entry_is_installed (entry),
+               bz_entry_get_unique_id (entry));
+
       if (bz_entry_is_installed (entry) &&
           (test == NULL || test (entry)))
         g_ptr_array_add (candidates, g_steal_pointer (&entry));
@@ -378,7 +383,8 @@ find_entry_in_group (BzEntryGroup *group,
   if (candidates->len == 0)
     {
       g_set_error (error, G_IO_ERROR, G_IO_ERROR_UNKNOWN,
-                   "BUG: No entry candidates satisfied this test condition");
+                   "BUG: No entry candidates satisfied this test condition (checked %u entries, %u installed)",
+                   n_items, candidates->len);
       return NULL;
     }
   else if (candidates->len == 1)

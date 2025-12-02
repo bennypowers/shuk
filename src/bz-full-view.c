@@ -1177,6 +1177,9 @@ static void
 bz_full_view_init (BzFullView *self)
 {
   gtk_widget_init_template (GTK_WIDGET (self));
+
+  g_debug ("bz_full_view_init: self=%p, forge_stars=%p, forge_stars_label=%p, description_toggle=%p, stack=%p",
+           self, self->forge_stars, self->forge_stars_label, self->description_toggle, self->stack);
 }
 
 GtkWidget *
@@ -1218,16 +1221,23 @@ bz_full_view_set_entry_group (BzFullView   *self,
   if (group == self->group)
     return;
 
+  g_debug ("bz_full_view_set_entry_group: self=%p, group=%p, stack=%p, main_scroll=%p, forge_stars=%p, forge_stars_label=%p, description_toggle=%p",
+           self, group, self->stack, self->main_scroll, self->forge_stars, self->forge_stars_label, self->description_toggle);
+
   g_clear_handle_id (&self->debounce_timeout, g_source_remove);
   g_clear_object (&self->group);
   g_clear_object (&self->ui_entry);
   g_clear_object (&self->debounced_ui_entry);
   g_clear_object (&self->group_model);
 
-  gtk_widget_set_visible (self->forge_stars, FALSE);
-  gtk_revealer_set_reveal_child (GTK_REVEALER (self->forge_stars), FALSE);
-  gtk_label_set_label (self->forge_stars_label, "...");
-  gtk_toggle_button_set_active (self->description_toggle, FALSE);
+  if (self->forge_stars)
+    gtk_widget_set_visible (self->forge_stars, FALSE);
+  if (self->forge_stars)
+    gtk_revealer_set_reveal_child (GTK_REVEALER (self->forge_stars), FALSE);
+  if (self->forge_stars_label)
+    gtk_label_set_label (self->forge_stars_label, "...");
+  if (self->description_toggle)
+    gtk_toggle_button_set_active (self->description_toggle, FALSE);
 
   if (group != NULL)
     {

@@ -1,4 +1,42 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg height="16px" viewBox="0 0 16 16" width="16px" xmlns="http://www.w3.org/2000/svg">
-    <path d="m 7.945312 0.0195312 c -1.152343 0.0039063 -2.257812 0.4726568 -3.0625 1.2968748 l -2.90625 2.972656 c -1.265624 1.296876 -1.976562 3.039063 -1.976562 4.851563 v 4.859375 c 0 1.105469 0.894531 2 2 2 h 12 c 1.105469 0 2 -0.894531 2 -2 v -4.859375 c 0 -1.8125 -0.714844 -3.550781 -1.992188 -4.835937 l -2.988281 -3.011719 c -0.8125 -0.820313 -1.921875 -1.277344 -3.074219 -1.2734378 z m 0.054688 1.9804688 c 1.105469 0 2 0.894531 2 2 s -0.894531 2 -2 2 s -2 -0.894531 -2 -2 s 0.894531 -2 2 -2 z m 0 0" fill="#3d3846"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <g fill="none" stroke="#2e3436" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Traditional shopping cart - symbolic -->
+
+    <!-- Basket frame -->
+    <!-- Top rim (isometric) -->
+    <path d="M 4.5,4 L 3,3.2 L 7,1.8 L 11,3.2 L 9.5,4 Z" stroke-width="0.9"/>
+
+    <!-- Bottom rim -->
+    <path d="M 4.5,10 L 3,9.2 L 7,7.8 L 11,9.2 L 9.5,10 Z" stroke-width="0.9"/>
+
+    <!-- Vertical corner posts -->
+    <path d="M 4.5,4 L 4.5,10" stroke-width="0.9"/>
+    <path d="M 9.5,4 L 9.5,10" stroke-width="0.9"/>
+    <path d="M 3,3.2 L 3,9.2" stroke-width="0.7"/>
+    <path d="M 11,3.2 L 11,9.2" stroke-width="0.7"/>
+
+    <!-- Wire mesh (simplified) -->
+    <path d="M 5.5,4.2 L 5.5,10" stroke-width="0.4"/>
+    <path d="M 7,4.2 L 7,10" stroke-width="0.4"/>
+    <path d="M 8.5,4.2 L 8.5,10" stroke-width="0.4"/>
+    <path d="M 4.5,6 L 9.5,6" stroke-width="0.4"/>
+    <path d="M 4.5,8 L 9.5,8" stroke-width="0.4"/>
+
+    <!-- Bottom frame/axle -->
+    <path d="M 3,9.5 L 11,9.5" stroke-width="0.7"/>
+    <path d="M 4,11 L 10,11" stroke-width="0.7"/>
+    <path d="M 3,9.5 L 4,11" stroke-width="0.5"/>
+    <path d="M 11,9.5 L 10,11" stroke-width="0.5"/>
+
+    <!-- U-shaped handle -->
+    <path d="M 4,11 L 4,0.8 L 5,0.5" stroke-width="1"/>
+    <path d="M 10,11 L 10,0.8 L 9,0.5" stroke-width="1"/>
+    <path d="M 5,0.5 L 9,0.5" stroke-width="1.1"/>
+
+    <!-- Wheels at four corners -->
+    <circle cx="3" cy="9.8" r="1" stroke-width="0.6" fill="#2e3436"/>
+    <circle cx="11" cy="9.8" r="1" stroke-width="0.6" fill="#2e3436"/>
+    <circle cx="4" cy="11.5" r="1" stroke-width="0.6" fill="#2e3436"/>
+    <circle cx="10" cy="11.5" r="1" stroke-width="0.6" fill="#2e3436"/>
+  </g>
 </svg>
