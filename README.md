@@ -31,3 +31,9 @@ This is due to the UI being completely decoupled from all backend operations.
 It runs as a service, meaning state will be maintained even if you
 close all windows, and implements the gnome-shell search provider dbus
 interface.
+
+## Attribution
+
+Shuk is a hard fork of [Bazaar](https://github.com/kolunmi/bazaar) by Adam Masciola.
+The original Bazaar project is licensed under GPLv3. All original copyright notices
+and licensing terms have been preserved in accordance with the GPLv3 license.

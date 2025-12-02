@@ -557,18 +557,6 @@ shuk_application_flatseal_action (GSimpleAction *action,
            "you download and install Flatseal to manage app permissions."));
 }
 
-static void
-shuk_application_donate_action (GSimpleAction *action,
-                              GVariant      *parameter,
-                              gpointer       user_data)
-{
-  ShukApplication *self = user_data;
-
-  g_assert (SHUK_IS_APPLICATION (self));
-
-  g_app_info_launch_default_for_uri (
-      DONATE_LINK, NULL, NULL);
-}
 
 static void
 shuk_application_toggle_transactions_action (GSimpleAction *action,
@@ -635,8 +623,7 @@ shuk_application_about_action (GSimpleAction *action,
   const char *release_notes_text         = NULL;
 
   const char *developers[] = {
-    C_ ("About Dialog Developer Credit", "Adam Masciola <kolunmi@posteo.net>"),
-    C_ ("About Dialog Developer Credit", "Alexander Vanhee"),
+    C_ ("About Dialog Developer Credit", "Benny Powers"),
     /* This array MUST be NULL terminated */
     NULL
   };
@@ -658,12 +645,12 @@ shuk_application_about_action (GSimpleAction *action,
       dialog,
       "application-name", "Shuk",
       "application-icon", "dev.bennypowers.Shuk",
-      "developer-name", _ ("Adam Masciola"),
+      "developer-name", _ ("Benny Powers"),
       "developers", developers,
       // Translators: Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
       "translator-credits", _ ("translator-credits"),
       "version", PACKAGE_VERSION,
-      "copyright", "© 2025 Adam Masciola",
+      "copyright", "© 2025 Benny Powers\nBased on Bazaar © 2025 Adam Masciola",
       "license-type", GTK_LICENSE_GPL_3_0,
       "website", "https://github.com/bennypowers/shuk",
       "issue-url", "https://github.com/bennypowers/shuk/issues",
@@ -709,7 +696,6 @@ static const GActionEntry app_actions[] = {
   {        "sync-remotes",        shuk_application_sync_remotes_action, NULL },
   {              "search",              shuk_application_search_action,  "s" },
   { "toggle-transactions", shuk_application_toggle_transactions_action, NULL },
-  {              "donate",              shuk_application_donate_action, NULL },
   {            "flatseal",            shuk_application_flatseal_action, NULL },
   {    "shuk-inspector",    shuk_application_shuk_inspector_action, NULL },
   {   "toggle-debug-mode",   shuk_application_toggle_debug_mode_action, NULL },
