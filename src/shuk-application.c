@@ -657,6 +657,17 @@ shuk_application_about_action (GSimpleAction *action,
       "release-notes", release_notes_text,
       NULL);
 
+  const char *original_authors[] = {
+    "Adam Masciola",
+    "Alexander Vanhee",
+    NULL
+  };
+
+  adw_about_dialog_add_credit_section (
+      ADW_ABOUT_DIALOG (dialog),
+      _ ("Original Authors (Bazaar)"),
+      original_authors);
+
   adw_dialog_present (dialog, GTK_WIDGET (window));
 }
 
