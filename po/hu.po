@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shuk\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-31 23:45+0100\n"
+"POT-Creation-Date: 2025-12-02 22:39+0200\n"
 "PO-Revision-Date: 2025-11-02 20:12+0100\n"
 "Last-Translator: Benedek Dévényi <rdbende@proton.me>\n"
 "Language-Team: Hungarian\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #: data/dev.bennypowers.Shuk.desktop.in:2
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:7 src/bz-window.blp:5
-#: src/bz-window.blp:56
+#: src/bz-window.blp:233
 msgid "Shuk"
 msgstr "Bazár"
 
@@ -34,52 +34,65 @@ msgid "GTK;System;PackageManager;Discover;Flatpak;Software;Store;"
 msgstr "GTK;System;PackageManager;Discover;Flatpak;Software;Store;rendszer;csomagkezelő;felfedezés;szoftver;áruház;bolt;"
 
 #: data/dev.bennypowers.Shuk.gschema.xml:6
-msgid "Show Git Forge Star Counts"
+msgid "Hide EOL Entries"
 msgstr ""
 
 #: data/dev.bennypowers.Shuk.gschema.xml:7
+msgid "Hide EOL entries and entries depending on them"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.gschema.xml:11
+msgid "Show Git Forge Star Counts"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.gschema.xml:12
 msgid ""
 "Whether to attempt to detect and show \"star counts\" for projects in the "
 "full view"
 msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:11
+#: data/dev.bennypowers.Shuk.gschema.xml:16
 msgid "Only Show Free Software"
 msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:12
-msgid "Hide proprietary software when searching"
-msgstr ""
+#: data/dev.bennypowers.Shuk.gschema.xml:17
+#, fuzzy
+msgid "Hide proprietary software"
+msgstr "Zárt forráskódú szoftver"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:16
+#: data/dev.bennypowers.Shuk.gschema.xml:21
 msgid "Show Only Flathub Content"
 msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:17
-msgid "Filter search results to only show applications available on Flathub"
+#: data/dev.bennypowers.Shuk.gschema.xml:22
+msgid "Hide applications which do not originate from Flathub"
 msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:21
+#: data/dev.bennypowers.Shuk.gschema.xml:26
 msgid "Debounce Search Inputs"
 msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:22
+#: data/dev.bennypowers.Shuk.gschema.xml:27
 msgid "Add a delay before searching to prevent instant replies while typing"
 msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:40
-msgid "Global Progress Bar Theme"
+#: data/dev.bennypowers.Shuk.gschema.xml:31 src/bz-preferences-dialog.blp:46
+#, fuzzy
+msgid "Prefer User Installation"
+msgstr "Telepítés kiválasztása"
+
+#: data/dev.bennypowers.Shuk.gschema.xml:32
+msgid ""
+"When installing new applications, prefer user installation over system-wide "
+"installation. User installations don't require administrator privileges and "
+"are isolated to your user account."
 msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:41
-msgid "Describes the look of the global progress bar"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.gschema.xml:45
+#: data/dev.bennypowers.Shuk.gschema.xml:36
 msgid "Saved Window Dimensions"
 msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:46
+#: data/dev.bennypowers.Shuk.gschema.xml:37
 msgid "The window dimensions to be used by the next Shuk window"
 msgstr ""
 
@@ -106,12 +119,9 @@ msgstr ""
 "támogatását. A Bazár egy „válogatott” füllel is rendelkezik, amelyet a "
 "disztrók konfigurálhatnak, hogy lokalizáltabb élményt nyújtsanak."
 
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:29 src/bz-application.c:506
-msgid "Adam Masciola"
-msgstr "Adam Masciola"
-
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:54
-msgid "The home view displaying Flathub apps"
+#, fuzzy
+msgid "The home page displaying Flathub apps"
 msgstr "A kezdőképernyő Flathub alkalmazásokkal"
 
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:58
@@ -119,23 +129,382 @@ msgid "Nucleus app page"
 msgstr "Alkalmazásoldal a Nucleus alkalmazással"
 
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:62
-msgid "Searching for Blender"
-msgstr "Keresés a Blenderre"
+#, fuzzy
+msgid "Search page"
+msgstr "Alkalmazások keresése"
 
-#: src/bz-addons-dialog.blp:14 src/bz-full-view.blp:527
-#: src/bz-installed-page.blp:132
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:66
+msgid "Category page"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:73
+msgid "Shuk 0.5.10 - Initial hard fork from Bazaar"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:75
+msgid "Forked from Bazaar 0.5.10 by Adam Masciola"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:76
+msgid "Renamed to Shuk with app ID dev.bennypowers.Shuk"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:77
+msgid "All Bazaar functionality preserved"
+msgstr ""
+
+#: src/bz-addons-dialog.blp:14 src/bz-full-view.blp:668
 msgid "Manage Add-ons"
 msgstr "Kiegészítők kezelése"
 
-#: src/bz-addons-dialog.c:88 src/bz-installed-page.blp:158
+#: src/bz-addons-dialog.c:90 src/bz-full-view.blp:505
 #: src/bz-transaction-view.blp:212 src/bz-window.c:1125
 msgid "Remove"
 msgstr "Eltávolítás"
 
-#: src/bz-addons-dialog.c:95 src/bz-full-view.blp:244
-#: src/bz-transaction-view.blp:186 src/bz-window.c:1103
+#: src/bz-addons-dialog.c:95 src/bz-full-view.blp:277 src/bz-full-view.blp:492
+#: src/bz-transaction-view.blp:186 src/bz-window.c:1102
 msgid "Install"
 msgstr "Telepítés"
+
+#: src/bz-age-rating-dialog.blp:7 src/bz-age-rating-dialog.blp:50
+#: src/bz-full-view.c:385 src/bz-full-view.c:392
+msgid "Age Rating"
+msgstr "Korhatár"
+
+#: src/bz-age-rating-dialog.blp:40 src/bz-age-rating-dialog.c:790
+msgid "?"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:139
+msgid "Cartoon Violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:140
+msgid "No information regarding cartoon violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:143
+msgid "Fantasy Violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:144
+msgid "No information regarding fantasy violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:147
+msgid "Realistic Violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:148
+msgid "No information regarding realistic violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:151
+msgid "Violence Depicting Bloodshed"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:152
+msgid "No information regarding bloodshed"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:155
+msgid "Sexual Violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:156
+msgid "No information regarding sexual violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:159
+msgid "Alcohol"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:160
+msgid "No information regarding references to alcohol"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:163
+msgid "Narcotics"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:164
+msgid "No information regarding references to illicit drugs"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:167
+msgid "Tobacco"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:168
+msgid "No information regarding references to tobacco products"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:171 src/bz-age-rating-dialog.c:358
+msgid "Nudity"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:172
+msgid "No information regarding nudity of any sort"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:175
+msgid "Sexual Themes"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:176
+msgid "No information regarding references to or depictions of sexual nature"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:179
+msgid "Profanity"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:180
+msgid "No information regarding profanity of any kind"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:183
+msgid "Inappropriate Humor"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:184
+msgid "No information regarding inappropriate humor"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:187
+msgid "Discrimination"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:188
+msgid "No information regarding discriminatory language of any kind"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:191
+msgid "Advertising"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:192
+msgid "No information regarding advertising of any kind"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:195
+msgid "Gambling"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:196
+msgid "No information regarding gambling of any kind"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:199
+msgid "Purchasing"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:200
+msgid "No information regarding the ability to spend money"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:203
+msgid "Chat Between Users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:204
+msgid "No information regarding ways to chat with other users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:207
+msgid "Audio Chat Between Users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:208
+msgid "No information regarding ways to talk with other users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:211
+#, fuzzy
+msgid "Contact Details"
+msgstr "Kapcsolat"
+
+#: src/bz-age-rating-dialog.c:212
+msgid ""
+"No information regarding sharing of social network usernames or email "
+"addresses"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:215
+msgid "Identifying Information"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:216
+msgid "No information regarding sharing of user information with third parties"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:219
+msgid "Location Sharing"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:220
+msgid "No information regarding sharing of physical location with other users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:223
+msgid "Prostitution"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:224
+msgid "No information regarding references to prostitution"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:227
+msgid "Adultery"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:228
+msgid "No information regarding references to adultery"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:231
+msgid "Sexualized Characters"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:232
+msgid "No information regarding sexualized characters"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:235
+#, fuzzy
+msgid "Desecration"
+msgstr "Oktatás"
+
+#: src/bz-age-rating-dialog.c:236
+msgid "No information regarding references to desecration"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:239
+msgid "Human Remains"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:240
+msgid "No information regarding visible dead human remains"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:243
+msgid "Slavery"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:244
+msgid "No information regarding references to slavery"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:307
+msgid "Does not include references to drugs"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:309
+msgid ""
+"Does not include swearing, profanity, and other kinds of strong language"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:311
+msgid "Does not include ads or monetary transactions"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:313
+msgid "Does not include sex or nudity"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:315
+msgid "Does not include uncontrolled chat functionality"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:317
+msgid "Does not include violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:352
+msgid "Drugs"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:354
+msgid "Strong Language"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:356
+msgid "Money"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:360
+msgid "Social"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:362
+#, fuzzy
+msgid "Violence"
+msgstr "Tudomány"
+
+#: src/bz-age-rating-dialog.c:564
+#, c-format
+msgid "%s • %s"
+msgstr ""
+
+#. Translators: Age rating format, e.g. "12+" for ages 12 and up
+#: src/bz-age-rating-dialog.c:752 src/bz-full-view.c:375
+#, c-format
+msgid "%d+"
+msgstr "%d+"
+
+#: src/bz-age-rating-dialog.c:782
+msgctxt "Age rating"
+msgid "All"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:846
+#, c-format
+msgid "%s has an unknown age rating"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:854
+#, c-format
+msgid "%s is suitable for everyone"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:857
+#, fuzzy, c-format
+msgid "%s is suitable for toddlers"
+msgstr "Minden korosztály számára alkalmas"
+
+#: src/bz-age-rating-dialog.c:860
+#, c-format
+msgid "%s is suitable for young children"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:863
+#, c-format
+msgid "%s is suitable for children"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:866
+#, fuzzy, c-format
+msgid "%s is suitable for teenagers"
+msgstr "Minden korosztály számára alkalmas"
+
+#: src/bz-age-rating-dialog.c:869
+#, fuzzy, c-format
+msgid "%s is suitable for adults"
+msgstr "Minden korosztály számára alkalmas"
+
+#: src/bz-age-rating-dialog.c:872
+#, fuzzy, c-format
+msgid "%s is suitable for %s"
+msgstr "Minden korosztály számára alkalmas"
+
+#: src/bz-app-size-dialog.blp:43
+msgid "--- MB"
+msgstr "--- MB"
+
+#: src/bz-app-size-dialog.blp:53
+msgid "Download Size"
+msgstr "Letöltési méret"
 
 #: src/bz-app-size-dialog.c:55
 msgid "Of the size of human DNA"
@@ -177,15 +546,7 @@ msgstr "A Wikipédia méretéhez képest"
 msgid "Without any media"
 msgstr "Minden média nélkül"
 
-#: src/bz-app-size-dialog.blp:43
-msgid "--- MB"
-msgstr "--- MB"
-
-#: src/bz-app-size-dialog.blp:53
-msgid "Download Size"
-msgstr "Letöltési méret"
-
-#: src/bz-application.c:401
+#: src/bz-application.c:556
 msgid ""
 "This functionality is currently disabled. It is recommended you download and "
 "install Flatseal to manage app permissions."
@@ -193,207 +554,122 @@ msgstr ""
 "Ez a funkció jelenleg nem elérhető. Javasoljuk, hogy telepítsd a Flatseal "
 "alkalmazást az alkalmazások engedélyeinek kezeléséhez."
 
-#: src/bz-application.c:465
+#: src/bz-application.c:638
 msgctxt "About Dialog Developer Credit"
 msgid "Adam Masciola <kolunmi@posteo.net>"
 msgstr "Adam Masciola <kolunmi@posteo.net>"
 
-#: src/bz-application.c:466
+#: src/bz-application.c:639
 msgctxt "About Dialog Developer Credit"
 msgid "Alexander Vanhee"
 msgstr "Alexander Vanhee"
 
+#: src/bz-application.c:661
+msgid "Adam Masciola"
+msgstr "Adam Masciola"
+
 #. Translators: Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
-#: src/bz-application.c:481
+#: src/bz-application.c:664
 msgid "translator-credits"
 msgstr "Benedek Dévényi <rdbende@proton.me>, 2025"
 
-#: src/bz-application.c:471
-msgctxt "About Dialog Translator Credit"
-msgid "Ahmed Najmawi"
-msgstr "Ahmed Najmawi"
-
-#: src/bz-application.c:472
-msgctxt "About Dialog Translator Credit"
-msgid "AtomHare"
-msgstr "AtomHare"
-
-#: src/bz-application.c:473
-msgctxt "About Dialog Translator Credit"
-msgid "Azenyr"
-msgstr "Azenyr"
-
-#: src/bz-application.c:474
-msgctxt "About Dialog Translator Credit"
-msgid "Goudarz Jafari"
-msgstr "Goudarz Jafari"
-
-#: src/bz-application.c:475
-msgctxt "About Dialog Translator Credit"
-msgid "Jill Fiore (Lumaeris)"
-msgstr "Jill Fiore (Lumaeris)"
-
-#: src/bz-application.c:476
-msgctxt "About Dialog Translator Credit"
-msgid "João Victor (Leal)"
-msgstr "João Victor (Leal)"
-
-#: src/bz-application.c:477
-msgctxt "About Dialog Translator Credit"
-msgid "KiKaraage"
-msgstr "KiKaraage"
-
-#: src/bz-application.c:478
-msgctxt "About Dialog Translator Credit"
-msgid "Lucosec"
-msgstr "Lucosec"
-
-#: src/bz-application.c:479
-msgctxt "About Dialog Translator Credit"
-msgid "Léane GRASSER"
-msgstr "Léane GRASSER"
-
-#: src/bz-application.c:480
-msgctxt "About Dialog Translator Credit"
-msgid "Marcel Mrówka (Microwave)"
-msgstr "Marcel Mrówka (Microwave)"
-
-#: src/bz-application.c:481
-msgctxt "About Dialog Translator Credit"
-msgid "Peter Dave Hello"
-msgstr "Peter Dave Hello"
-
-#: src/bz-application.c:482
-msgctxt "About Dialog Translator Credit"
-msgid "Pietro F."
-msgstr "Pietro F."
-
-#: src/bz-application.c:483
-msgctxt "About Dialog Translator Credit"
-msgid "Sabri Ünal"
-msgstr "Sabri Ünal"
-
-#: src/bz-application.c:484
-msgctxt "About Dialog Translator Credit"
-msgid "Shihfu Juan"
-msgstr "Shihfu Juan"
-
-#: src/bz-application.c:485
-msgctxt "About Dialog Translator Credit"
-msgid "Shinsei"
-msgstr "Shinsei"
-
-#: src/bz-application.c:486
-msgctxt "About Dialog Translator Credit"
-msgid "Vlastimil Dědek"
-msgstr "Vlastimil Dědek"
-
-#: src/bz-application.c:487
-msgctxt "About Dialog Translator Credit"
-msgid "asen23"
-msgstr "asen23"
-
-#: src/bz-application.c:488
-msgctxt "About Dialog Translator Credit"
-msgid "camegone"
-msgstr "camegone"
-
-#: src/bz-application.c:489
-msgctxt "About Dialog Translator Credit"
-msgid "renner"
-msgstr "renner"
-
-#: src/bz-application.c:490
-msgctxt "About Dialog Translator Credit"
-msgid "robotta"
-msgstr "robotta"
-
-#: src/bz-application.c:1033
-msgid "Constructing Flatpak instance..."
-msgstr "Flatpak példány létrehozása…"
-
-#: src/bz-application.c:1050
-msgid "Reusing last Flatpak instance..."
-msgstr "Legutóbbi Flatpak példány újrafelhasználása…"
-
-#: src/bz-application.c:1075
-msgid "Flathub is not registered on this system"
-msgstr "A Flathub nincs beállítva ezen a rendszeren"
-
-#: src/bz-application.c:1078
-msgid ""
-"Would you like to add Flathub as a remote? If you decline, the Flathub page "
-"will not be available. You can change this later."
+#: src/bz-application.c:788
+msgid "Performing setup..."
 msgstr ""
-"Szeretnéd engedélyezni a Flathub távoli adattárat? Ha ezt nem teszed meg, a "
-"Flathub fül nem lesz elérhető. Később ezt bármikor megváltoztathatod."
 
-#: src/bz-application.c:1083 src/bz-update-dialog.blp:6
+#: src/bz-application.c:817 src/bz-application.c:826
+#, fuzzy
+msgid "Set Up Flathub"
+msgstr "Flathub"
+
+#: src/bz-application.c:820
+msgid ""
+"Flathub is not set up on this system. You will not be able to browse and "
+"install applications in Shuk if its unavailable.\n"
+"\n"
+"You can still use Shuk to browse and remove already installed apps."
+msgstr ""
+
+#: src/bz-application.c:825 src/bz-update-dialog.blp:6
 msgid "Later"
 msgstr "Később"
 
-#: src/bz-application.c:1084
-msgid "Add Flathub"
-msgstr "Flathub engedélyezése"
-
-#: src/bz-application.c:1116
-#, c-format
-msgid "Identifying installed entries..."
-msgstr "Telepített tételek beazonosítása…"
-
-#: src/bz-application.c:1128
-#, c-format
-msgid "Beginning remote entry retrieval while referencing %d blocklist(s)..."
-msgstr "Távoli tételek lekérésének megkezdése, %d tiltólista hivatkozásával…"
-
-#: src/bz-application.c:1276
-#, c-format
-msgid "Receiving Entries"
-msgstr "Tételek fogadása"
-
-#: src/bz-application.c:1277
-#, c-format
-msgid "%'d of %'d"
-msgstr "%'d/%'d"
-
-#: src/bz-application.c:1288
-#, c-format
-msgid "Waiting for background indexing tasks to catch up..."
-msgstr "Várakozás a háttérben futó indexelési feladatok befejezésére…"
-
-#: src/bz-application.c:1329
-#, c-format
-msgid "Completed initialization in %0.2f seconds"
-msgstr "Az indítás %0.2f másodperc alatt befejeződött"
-
-#: src/bz-application.c:1334 src/bz-application.c:1489
-msgid "Checking for updates..."
-msgstr "Frissítések keresése…"
-
-#: src/bz-application.c:1373
+#: src/bz-application.c:1225
 msgid "Synchronizing..."
 msgstr "Szinkronizálás…"
 
-#: src/bz-browse-widget.blp:11 src/bz-flathub-page.blp:19
-#: src/bz-full-view.blp:10 src/bz-installed-page.blp:15 src/bz-window.blp:161
+#: src/bz-application.c:1364
+#, fuzzy, c-format
+msgid "Receiving %d entries..."
+msgstr "Tételek fogadása"
+
+#: src/bz-application.c:1369
+msgid "Checking for updates..."
+msgstr "Frissítések keresése…"
+
+#: src/bz-curated-view.blp:11 src/bz-flathub-page.blp:19
+#: src/bz-full-view.blp:54 src/bz-installed-page.blp:15 src/bz-window.blp:182
 msgid "Empty"
 msgstr "Üres"
 
-#: src/bz-browse-widget.blp:15
-msgid "No Curated Applications"
+#: src/bz-curated-view.blp:15
+#, fuzzy
+msgid "No Curation"
 msgstr "Nincsenek válogatott alkalmazások"
 
-#: src/bz-browse-widget.blp:16
+#: src/bz-curated-view.blp:16
 msgid ""
-"Shuk was not provided a curated content configuration. Contact your "
-"operating system's support channels for assistance."
+"There is no curation information provided on this system. You can still "
+"browse applications on Flathub"
 msgstr ""
-"A Shuk nem talál válogatott tartalomkonfigurációt. Segítségért fordulj az "
-"operációs rendszer támogatási csatornáihoz."
 
-#: src/bz-browse-widget.blp:22 src/bz-flathub-page.blp:30
+#: src/bz-curated-view.blp:18
+#, fuzzy
+msgid "Browse Flathub"
+msgstr "Flathub"
+
+#: src/bz-curated-view.blp:29 src/bz-curated-view.blp:33
+#: src/bz-flathub-page.blp:30 src/bz-flathub-page.blp:34
+msgid "Offline"
+msgstr "Offline"
+
+#: src/bz-curated-view.blp:39 src/bz-flathub-page.blp:40
 msgid "Browser"
 msgstr "Böngésző"
+
+#: src/bz-developer-badge.c:131
+msgid "Developer information not available."
+msgstr ""
+
+#: src/bz-developer-badge.c:137 src/bz-developer-badge.c:151
+#, c-format
+msgid ""
+"The ownership of the %s app ID has not been verified and it may be a "
+"community package."
+msgstr ""
+
+#: src/bz-developer-badge.c:155
+#, c-format
+msgid ""
+"The ownership of the %s app ID has been manually verified by the Flathub "
+"team."
+msgstr ""
+
+#: src/bz-developer-badge.c:161
+#, c-format
+msgid ""
+"The ownership of the %s app ID has been verified by <b>%s</b> on <b>%s</b>."
+msgstr ""
+
+#: src/bz-developer-badge.c:168
+#, c-format
+msgid "The ownership of the %s app ID has been verified using %s."
+msgstr ""
+
+#: src/bz-developer-badge.c:172
+#, c-format
+msgid "The ownership of the %s app ID has been verified."
+msgstr ""
 
 #: src/bz-entry-inspector.blp:5
 msgid "Entry Inspector"
@@ -419,59 +695,184 @@ msgstr "Bezárás"
 msgid "Copy and Close"
 msgstr "Másolás és bezárás"
 
-#: src/bz-featured-tile.blp:89
+#: src/bz-featured-tile.blp:88
 msgid "App of the Day"
 msgstr "A nap alkalmazása"
 
-#: src/bz-flathub-category.c:325
+#: src/bz-flathub-category.c:78
 msgid "Audio & Video"
 msgstr "Hang és videó"
 
-#: src/bz-flathub-category.c:327
+#: src/bz-flathub-category.c:78
+msgid "Media"
+msgstr ""
+
+#: src/bz-flathub-category.c:78
+#, fuzzy
+msgid "More Audio & Video"
+msgstr "Hang és videó"
+
+#: src/bz-flathub-category.c:79
 msgid "Developer Tools"
 msgstr "Fejlesztői eszközök"
 
-#: src/bz-flathub-category.c:329
+#: src/bz-flathub-category.c:79
+#, fuzzy
+msgid "Develop"
+msgstr "Fejlesztői eszközök"
+
+#: src/bz-flathub-category.c:79
+#, fuzzy
+msgid "More Developer Tools"
+msgstr "Fejlesztői eszközök"
+
+#: src/bz-flathub-category.c:80
 msgid "Education"
 msgstr "Oktatás"
 
-#: src/bz-flathub-category.c:331
+#: src/bz-flathub-category.c:80
+msgid "Learn"
+msgstr ""
+
+#: src/bz-flathub-category.c:80
+#, fuzzy
+msgid "More Education"
+msgstr "Oktatás"
+
+#: src/bz-flathub-category.c:81
 msgid "Gaming"
 msgstr "Játék"
 
-#: src/bz-flathub-category.c:333
+#: src/bz-flathub-category.c:81
+msgid "Play"
+msgstr ""
+
+#: src/bz-flathub-category.c:81
+#, fuzzy
+msgid "More Gaming"
+msgstr "Játék"
+
+#: src/bz-flathub-category.c:82
 msgid "Graphics & Photography"
 msgstr "Grafika és fényképezés"
 
-#: src/bz-flathub-category.c:335
+#: src/bz-flathub-category.c:82
+msgid "Create"
+msgstr ""
+
+#: src/bz-flathub-category.c:82
+#, fuzzy
+msgid "More Graphics & Photography"
+msgstr "Grafika és fényképezés"
+
+#: src/bz-flathub-category.c:83
 msgid "Networking"
 msgstr "Hálózat"
 
-#: src/bz-flathub-category.c:337
+#: src/bz-flathub-category.c:83
+msgid "Internet"
+msgstr ""
+
+#: src/bz-flathub-category.c:83
+#, fuzzy
+msgid "More Networking"
+msgstr "Hálózat"
+
+#: src/bz-flathub-category.c:84
 msgid "Productivity"
 msgstr "Produktivitás"
 
-#: src/bz-flathub-category.c:339
+#: src/bz-flathub-category.c:84
+msgid "Work"
+msgstr ""
+
+#: src/bz-flathub-category.c:84
+#, fuzzy
+msgid "More Productivity"
+msgstr "Produktivitás"
+
+#: src/bz-flathub-category.c:85
 msgid "Science"
 msgstr "Tudomány"
 
-#: src/bz-flathub-category.c:341
+#: src/bz-flathub-category.c:85
+#, fuzzy
+msgid "More Science"
+msgstr "Tudomány"
+
+#: src/bz-flathub-category.c:86
 msgid "System"
 msgstr "Rendszer"
 
-#: src/bz-flathub-category.c:343
+#: src/bz-flathub-category.c:86
+#, fuzzy
+msgid "More System"
+msgstr "Rendszer"
+
+#: src/bz-flathub-category.c:87
 msgid "Utilities"
 msgstr "Segédprogramok"
 
-#: src/bz-flathub-category-section.c:137
-#, c-format
-msgid "%d applications"
-msgstr "%d alkalmazás"
+#: src/bz-flathub-category.c:87
+msgid "Tools"
+msgstr ""
 
-#: src/bz-flathub-category-section.c:336
-#, c-format
-msgid "More %s"
-msgstr "Még több %s"
+#: src/bz-flathub-category.c:87
+#, fuzzy
+msgid "More Utilities"
+msgstr "Segédprogramok"
+
+#: src/bz-flathub-category.c:88 src/bz-flathub-page.blp:110
+#: src/bz-flathub-page.blp:143
+msgid "Trending"
+msgstr "Felkapott"
+
+#: src/bz-flathub-category.c:88
+msgid "More Trending"
+msgstr "Még több felkapott"
+
+#: src/bz-flathub-category.c:89 src/bz-flathub-page.blp:116
+#: src/bz-flathub-page.blp:176
+msgid "Popular"
+msgstr "Népszerű"
+
+#: src/bz-flathub-category.c:89
+msgid "More Popular"
+msgstr "Még több népszerű"
+
+#: src/bz-flathub-category.c:90 src/bz-flathub-page.blp:165
+msgid "Recently Added"
+msgstr "Nemrég hozzáadott"
+
+#: src/bz-flathub-category.c:90 src/bz-flathub-page.blp:122
+msgid "New"
+msgstr "Új"
+
+#: src/bz-flathub-category.c:90
+msgid "More New"
+msgstr "Még több új"
+
+#: src/bz-flathub-category.c:91 src/bz-flathub-page.blp:154
+msgid "Recently Updated"
+msgstr "Nemrég frissített"
+
+#: src/bz-flathub-category.c:91 src/bz-flathub-page.blp:128
+msgid "Updated"
+msgstr "Frissített"
+
+#: src/bz-flathub-category.c:91
+msgid "More Updated"
+msgstr "Még több frissített"
+
+#: src/bz-flathub-category.c:92
+#, fuzzy
+msgid "Mobile"
+msgstr "Mobilappok"
+
+#: src/bz-flathub-category.c:92
+#, fuzzy
+msgid "More Mobile"
+msgstr "Még több mobilapp"
 
 #: src/bz-flathub-page.blp:23
 msgid "Flathub Not Added"
@@ -481,253 +882,254 @@ msgstr "A Flathub nincs engedélyezve"
 msgid "The Flathub remote was not found on any of your Flatpak installations"
 msgstr "A Flathub adattár nem található egyik Flatpak telepítéseden sem"
 
-#: src/bz-flathub-page.blp:80 src/bz-flathub-page.blp:109
-#: src/bz-flathub-page.c:168
-msgid "Trending"
-msgstr "Felkapott"
+#: src/bz-flathub-page.blp:48
+#, fuzzy
+msgid "Flathub Unavailable"
+msgstr "Flathub oldal"
 
-#: src/bz-flathub-page.blp:85 src/bz-flathub-page.blp:235
-#: src/bz-flathub-page.c:198
-msgid "Popular"
-msgstr "Népszerű"
+#: src/bz-flathub-page.blp:49
+msgid ""
+"We could not connect to Flathub. You can still manage and search for "
+"applications."
+msgstr ""
 
-#: src/bz-flathub-page.blp:90
-msgid "New"
-msgstr "Új"
+#: src/bz-flathub-page.blp:52
+msgid "Search Apps"
+msgstr "Alkalmazások keresése"
 
-#: src/bz-flathub-page.blp:95
-msgid "Updated"
-msgstr "Frissített"
-
-#: src/bz-flathub-page.blp:141
-msgid "More Trending"
-msgstr "Még több felkapott"
-
-#: src/bz-flathub-page.blp:151 src/bz-flathub-page.c:178
-msgid "Recently Updated"
-msgstr "Nemrég frissített"
-
-#: src/bz-flathub-page.blp:183
-msgid "More Updated"
-msgstr "Még több frissített"
-
-#: src/bz-flathub-page.blp:193 src/bz-flathub-page.c:188
-msgid "Recently Added"
-msgstr "Nemrég hozzáadott"
-
-#: src/bz-flathub-page.blp:225
-msgid "More New"
-msgstr "Még több új"
-
-#: src/bz-flathub-page.blp:267
-msgid "More Popular"
-msgstr "Még több népszerű"
-
-#: src/bz-flathub-page.blp:356
-msgid "On the go"
+#: src/bz-flathub-page.blp:261
+#, fuzzy
+msgid "On the Go"
 msgstr "Útközben"
 
-#: src/bz-flathub-page.blp:368
+#: src/bz-flathub-page.blp:273
 msgid "Apps for your Linux phones and tablets"
 msgstr "Alkalmazások Linux telefonokra és táblagépekre"
 
-#: src/bz-flathub-page.blp:379 src/bz-flathub-page.blp:414
+#: src/bz-flathub-page.blp:284
+#, fuzzy
+msgid "More Mobile Apps"
+msgstr "Még több mobilapp"
+
+#: src/bz-flathub-page.blp:319
 msgid "More Mobile apps"
 msgstr "Még több mobilapp"
 
-#: src/bz-flathub-page.c:208
-msgid "Mobile Apps"
-msgstr "Mobilappok"
+#: src/bz-flathub-page.blp:379
+msgid "We​ ♥​ Games"
+msgstr ""
 
-#: src/bz-flatpak-entry.c:552
+#: src/bz-flathub-page.blp:392
+msgid "Games and apps to run your favorite titles"
+msgstr ""
+
+#: src/bz-flathub-page.blp:426
+#, fuzzy
+msgid "More Games"
+msgstr "Még több %s"
+
+#: src/bz-flatpak-entry.c:574
 msgctxt "Project URL Type"
 msgid "Flathub Page"
 msgstr "Flathub oldal"
 
-#: src/bz-flatpak-entry.c:573
+#: src/bz-flatpak-entry.c:595
 msgctxt "Project URL Type"
 msgid "Project Website"
 msgstr "Projekt honlapja"
 
-#: src/bz-flatpak-entry.c:577
+#: src/bz-flatpak-entry.c:599
 msgctxt "Project URL Type"
 msgid "Issue Tracker"
 msgstr "Hiba bejelentése"
 
-#: src/bz-flatpak-entry.c:581
+#: src/bz-flatpak-entry.c:603
 msgctxt "Project URL Type"
 msgid "FAQ"
 msgstr "GYIK"
 
-#: src/bz-flatpak-entry.c:585
+#: src/bz-flatpak-entry.c:607
 msgctxt "Project URL Type"
 msgid "Help"
 msgstr "Segítség"
 
-#: src/bz-flatpak-entry.c:589
+#: src/bz-flatpak-entry.c:611
 msgctxt "Project URL Type"
 msgid "Donate"
 msgstr "Adományozás"
 
-#: src/bz-flatpak-entry.c:595
+#: src/bz-flatpak-entry.c:617
 msgctxt "Project URL Type"
 msgid "Translate"
 msgstr "Segítség a fordításban"
 
-#: src/bz-flatpak-entry.c:599
+#: src/bz-flatpak-entry.c:621
 msgctxt "Project URL Type"
 msgid "Contact"
 msgstr "Kapcsolat"
 
-#: src/bz-flatpak-entry.c:603
+#: src/bz-flatpak-entry.c:625
 msgctxt "Project URL Type"
 msgid "Source Code"
 msgstr "Forráskód"
 
-#: src/bz-flatpak-entry.c:609
+#: src/bz-flatpak-entry.c:631
 msgctxt "Project URL Type"
 msgid "Contribute"
 msgstr "Hozzájárulás"
 
-#: src/bz-full-view.blp:14
+#: src/bz-full-view.blp:21 src/bz-window.blp:126 src/bz-window.blp:379
+msgid "Toggle transaction sidebar"
+msgstr "Tranzakciók megjelenítése/elrejtése"
+
+#: src/bz-full-view.blp:44 src/bz-window.blp:401
+msgid "Main Menu"
+msgstr "Főmenü"
+
+#: src/bz-full-view.blp:58
 msgid "No Results"
 msgstr "Nincs találat"
 
-#: src/bz-full-view.blp:15
+#: src/bz-full-view.blp:59
 msgid "Try a different search query"
 msgstr "Próbálkozz más keresőkifejezéssel"
 
-#: src/bz-full-view.blp:21 src/bz-window.blp:171
+#: src/bz-full-view.blp:65 src/bz-window.blp:192
 msgid "Content"
 msgstr "Tartalom"
 
-#: src/bz-full-view.blp:151
-msgid "Verified by the original developers"
-msgstr "Az eredeti fejlesztők által hitelesítve"
-
-#: src/bz-full-view.blp:178
+#: src/bz-full-view.blp:211
 msgid "Support"
 msgstr "Támogatás"
 
-#: src/bz-full-view.blp:198
+#: src/bz-full-view.blp:231
 msgid "Repository Star Count"
 msgstr "Adattár csillagszámlálója"
 
-#: src/bz-full-view.blp:228
+#: src/bz-full-view.blp:261 src/bz-full-view.blp:516
 msgid "Open"
 msgstr "Megnyitás"
 
-#: src/bz-full-view.blp:241
+#: src/bz-full-view.blp:274 src/bz-full-view.blp:489
 msgid "Download & Install Application"
 msgstr "Alkalmazás letöltése és telepítése"
 
-#: src/bz-full-view.blp:256
+#: src/bz-full-view.blp:289
 msgid "Uninstall Application"
 msgstr "Alkalmazás eltávolítása"
 
-#: src/bz-full-view.blp:271
+#: src/bz-full-view.blp:304 src/bz-full-view.blp:531
 msgid "Install Other Version"
 msgstr "Másik verzió telepítése"
 
-#: src/bz-full-view.blp:295
-msgid "Download"
-msgstr "Letöltés"
+#: src/bz-full-view.blp:328
+msgid "Size"
+msgstr ""
 
-#: src/bz-full-view.blp:411
-msgid "Downloads/mo"
+#: src/bz-full-view.blp:433
+#, fuzzy
+msgid "Downloads /mo"
 msgstr "Letöltés/hó"
 
-#: src/bz-full-view.c:261
+#: src/bz-full-view.blp:550
+msgid "Stopped Receiving Core Updates"
+msgstr ""
+
+#: src/bz-full-view.blp:564
+msgid ""
+"This app uses a runtime that no longer receives updates or security fixes. "
+"It may become unsafe to use."
+msgstr ""
+
+#: src/bz-full-view.blp:735
+msgid "Tags:"
+msgstr ""
+
+#: src/bz-full-view.c:301
 msgid "---"
 msgstr "---"
 
-#. Translators: M is the suffix for millions, \xC2\xA0 is a non-breaking space
-#: src/bz-full-view.c:265
+#. Translators: M is the suffix for millions
+#: src/bz-full-view.c:308
 #, c-format
-msgid "%.2f M"
-msgstr "%.2f m"
+msgid "%.*fM"
+msgstr ""
 
-#. Translators: K is the suffix for thousands, \xC2\xA0 is a non-breaking space
-#: src/bz-full-view.c:268
+#. Translators: K is the suffix for thousands
+#: src/bz-full-view.c:315
 #, c-format
-msgid "%.2f K"
-msgstr "%.2f e"
+msgid "%.*fK"
+msgstr ""
 
-#: src/bz-full-view.c:277
+#: src/bz-full-view.c:325
 #, c-format
 msgid "%d downloads in the last 30 days"
 msgstr "%d letöltés az elmúlt 30 napban"
 
-#: src/bz-full-view.c:298
+#: src/bz-full-view.c:357
 #, c-format
 msgid "Download size of %s"
 msgstr "Letöltés mérete: %s"
 
-#. Translators: Age rating format, e.g. "12+" for ages 12 and up
-#: src/bz-full-view.c:308
-#, c-format
-msgid "%d+"
-msgstr "%d+"
-
-#: src/bz-full-view.c:316
+#: src/bz-full-view.c:390
 msgid "All Ages"
 msgstr "Minden életkor"
 
-#: src/bz-full-view.c:318
-msgid "Age Rating"
-msgstr "Korhatár"
+#: src/bz-full-view.c:402
+msgid "Age rating information unavailable"
+msgstr ""
 
-#: src/bz-full-view.c:326
+#: src/bz-full-view.c:407
 msgid "Suitable for all ages"
 msgstr "Minden korosztály számára alkalmas"
 
-#: src/bz-full-view.c:328
+#: src/bz-full-view.c:409
 #, c-format
 msgid "Suitable for ages %d and up"
 msgstr "%d éves kortól ajánlott"
 
-#: src/bz-full-view.c:348
+#: src/bz-full-view.c:440
 msgid "Unknown"
 msgstr "Ismeretlen"
 
-#: src/bz-full-view.c:351
+#: src/bz-full-view.c:443
 msgid "Proprietary Software"
 msgstr "Zárt forráskódú szoftver"
 
-#: src/bz-full-view.c:355
+#: src/bz-full-view.c:447
 #, c-format
 msgid "Free software licensed under %s"
 msgstr "Szabad szoftver a(z) %s licenc alatt"
 
-#: src/bz-full-view.c:363
+#: src/bz-full-view.c:455
 msgid "Free"
 msgstr "Szabad"
 
-#: src/bz-full-view.c:363
+#: src/bz-full-view.c:455 src/bz-license-dialog.blp:135
 msgid "Proprietary"
 msgstr "Védett"
 
-#: src/bz-full-view.c:383
+#: src/bz-full-view.c:475
 msgid "Adaptive"
 msgstr "Alkalmazkodó"
 
-#: src/bz-full-view.c:383
+#: src/bz-full-view.c:475
 msgid "Desktop Only"
 msgstr "Csak asztali"
 
-#: src/bz-full-view.c:389
+#: src/bz-full-view.c:481
 msgid "Works on desktop, tablets, and phones"
 msgstr "Működik asztali számítógépen, táblagépen és mobiltelefonon"
 
-#: src/bz-full-view.c:390
+#: src/bz-full-view.c:482
 msgid "May not work on mobile devices"
 msgstr "Lehet, hogy nem működik mobileszközökön"
 
-#: src/bz-full-view.c:401
+#: src/bz-full-view.c:493
 msgid "No URL"
 msgstr "Nincs URL"
 
-#: src/bz-full-view.c:419
+#: src/bz-full-view.c:511
 msgid ""
 "This application has a FLOSS license, meaning the source code can be audited "
 "for safety."
@@ -736,7 +1138,7 @@ msgstr ""
 "jelenti, hogy által a forráskód biztonsági szempontból bárki által "
 "ellenőrizhető."
 
-#: src/bz-full-view.c:420
+#: src/bz-full-view.c:512
 msgid ""
 "This application has a proprietary license, meaning the source code is "
 "developed privately and cannot be audited by an independent third party."
@@ -744,13 +1146,48 @@ msgstr ""
 "Ez az alkalmazás kereskedelmi licenccel rendelkezik, ami azt jelenti, hogy a "
 "forráskód magántulajdonban van, és független harmadik fél nem ellenőrizheti."
 
-#: src/bz-full-view.c:676
+#: src/bz-full-view.c:519
+#, fuzzy
+msgid "More Apps"
+msgstr "Mobilappok"
+
+#: src/bz-full-view.c:520
+#, fuzzy, c-format
+msgid "More Apps by %s"
+msgstr "Még több %s"
+
+#: src/bz-full-view.c:527
+msgid "Other Apps by this Developer"
+msgstr ""
+
+#: src/bz-full-view.c:529 src/bz-full-view.c:629
+#, c-format
+msgid "Other Apps by %s"
+msgstr ""
+
+#: src/bz-full-view.c:631
+#, fuzzy
+msgid "Other Apps"
+msgstr "Alkalmazások keresése"
+
+#: src/bz-full-view.c:633
+#, fuzzy, c-format
+msgid "%d Application"
+msgid_plural "%d Applications"
+msgstr[0] "%d alkalmazás"
+msgstr[1] "%d alkalmazás"
+
+#: src/bz-full-view.c:972
 msgid "Show Less"
 msgstr "Kevesebb mutatása"
 
-#: src/bz-full-view.c:676
+#: src/bz-full-view.c:972
 msgid "Show More"
 msgstr "Több mutatása"
+
+#: src/bz-hardware-support-dialog.blp:6 src/bz-hardware-support-dialog.blp:47
+msgid "Hardware Support"
+msgstr "Hardver támogatás"
 
 #: src/bz-hardware-support-dialog.c:69
 msgid "Keyboard support"
@@ -842,31 +1279,35 @@ msgstr "%s csak bizonyos eszközökön működik jól"
 msgid "%s works on most devices"
 msgstr "%s a legtöbb eszközön működik"
 
-#: src/bz-hardware-support-dialog.blp:6 src/bz-hardware-support-dialog.blp:47
-msgid "Hardware Support"
-msgstr "Hardver támogatás"
-
 #: src/bz-inspector.blp:5
 msgid "Shuk Inspector"
 msgstr ""
 
-#: src/bz-inspector.blp:22
+#: src/bz-inspector.blp:33
+msgid "Background Task Info:"
+msgstr ""
+
+#: src/bz-inspector.blp:43
+msgid "Enable Global Debug Mode"
+msgstr ""
+
+#: src/bz-inspector.blp:50
 msgid "Active Blocklists"
 msgstr ""
 
-#: src/bz-inspector.blp:44
+#: src/bz-inspector.blp:67
 msgid "Active Curated-Configs"
 msgstr ""
 
-#: src/bz-inspector.blp:66
+#: src/bz-inspector.blp:85
 msgid "All Entry Groups"
 msgstr ""
 
-#: src/bz-inspector.blp:69
+#: src/bz-inspector.blp:93
 msgid "Filter..."
 msgstr ""
 
-#: src/bz-inspector.blp:110
+#: src/bz-inspector.blp:134
 msgid "Decache and Inspect"
 msgstr ""
 
@@ -874,35 +1315,15 @@ msgstr ""
 msgid "No Flatpaks Installed"
 msgstr "Nincs telepített Flatpak"
 
-#: src/bz-installed-page.blp:25 src/bz-window.blp:305 src/bz-window.blp:399
+#: src/bz-installed-page.blp:25 src/bz-window.blp:297
 msgid "Installed"
 msgstr "Telepítve"
 
-#: src/bz-installed-page.blp:108
-msgid "Support this application"
-msgstr "Alkalmazás támogatása"
-
-#: src/bz-installed-page.blp:185
-msgid "More actions"
-msgstr "További lehetőségek"
-
-#: src/bz-installed-page.blp:204
-msgid "Run this application"
-msgstr "Alkalmazás futtatása"
-
-#: src/bz-installed-page.blp:216
-msgid "Run"
-msgstr "Futtatás"
-
-#: src/bz-installed-page.blp:228 src/bz-installed-page.blp:239
-msgid "View Store Page"
-msgstr "Alkalmazásoldal megnyitása"
-
-#: src/bz-installed-page.c:649
+#: src/bz-installed-page.c:395
 msgid "Choose an Installation"
 msgstr "Telepítés kiválasztása"
 
-#: src/bz-installed-page.c:652
+#: src/bz-installed-page.c:398
 msgid ""
 "You have multiple versions of this app installed. Which one would you like "
 "to proceed with? "
@@ -910,9 +1331,17 @@ msgstr ""
 "Ennek az alkalmazásnak több verziója is telepítve van. Melyikkel szeretnéd "
 "folytatni?"
 
-#: src/bz-installed-page.c:656 src/bz-window.c:1102 src/bz-window.c:1124
+#: src/bz-installed-page.c:402 src/bz-window.c:1101 src/bz-window.c:1124
 msgid "Cancel"
 msgstr "Mégse"
+
+#: src/bz-license-dialog.blp:77
+msgid "Community Built"
+msgstr ""
+
+#: src/bz-license-dialog.blp:176
+msgid "Get Involved"
+msgstr ""
 
 #: src/bz-license-dialog.c:115
 msgid ""
@@ -951,117 +1380,88 @@ msgstr ""
 "\n"
 "Te is csatlakozhatsz és segíthetsz még jobbá tenni."
 
-#: src/bz-preferences-dialog.blp:19
+#: src/bz-preferences-dialog.blp:11
 msgid "Preferences"
 msgstr "Beállítások"
 
-#: src/bz-preferences-dialog.blp:23 src/bz-window.blp:48 src/bz-window.blp:337
-msgid "Search"
-msgstr "Keresés"
+#: src/bz-preferences-dialog.blp:15
+#, fuzzy
+msgid "Content Filters"
+msgstr "Tartalom"
 
-#: src/bz-preferences-dialog.blp:26
+#: src/bz-preferences-dialog.blp:18
 msgid "Free Software Only"
 msgstr "Csak szabad szoftver"
 
-#: src/bz-preferences-dialog.blp:27
-msgid "Hide proprietary applications from search results"
+#: src/bz-preferences-dialog.blp:19
+#, fuzzy
+msgid "Hide proprietary applications when browsing and searching"
 msgstr "Zárt forráskódú alkalmazások elrejtése a keresési eredményekből"
 
-#: src/bz-preferences-dialog.blp:31
+#: src/bz-preferences-dialog.blp:23
 msgid "Flathub Results Only"
 msgstr "Csak Flathub eredmények"
 
-#: src/bz-preferences-dialog.blp:32
-msgid "Limit search results to applications only available on Flathub"
+#: src/bz-preferences-dialog.blp:24
+#, fuzzy
+msgid ""
+"Limit search and browse results to applications only available on Flathub"
 msgstr "Keresés korlátozása a Flathubon elérhető alkalmazásokra"
 
-#: src/bz-preferences-dialog.blp:36
+#: src/bz-preferences-dialog.blp:28
+msgid "Hide EOL Apps"
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:29
+msgid "Hide apps which are no longer supported by their developers"
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:34 src/bz-window.blp:312
+msgid "Search"
+msgstr "Keresés"
+
+#: src/bz-preferences-dialog.blp:37
 msgid "Delay Search Results"
 msgstr "Keresés késleltetése"
 
-#: src/bz-preferences-dialog.blp:37
+#: src/bz-preferences-dialog.blp:38
 msgid "Improve results performance by debouncing search terms"
 msgstr ""
 "Keresés teljesítményének javítása a keresőkifejezések pergésmentesítésével"
 
-#: src/bz-preferences-dialog.blp:42
+#: src/bz-preferences-dialog.blp:43
+#, fuzzy
+msgid "Installation"
+msgstr "Telepítés"
+
+#: src/bz-preferences-dialog.blp:47
+msgid ""
+"Install apps for your user account only. Doesn't require administrator "
+"privileges."
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:52
 msgid "Application Details"
 msgstr "Alkalmazás részletei"
 
-#: src/bz-preferences-dialog.blp:45
+#: src/bz-preferences-dialog.blp:55
 msgid "Display Star Count"
 msgstr "Csillagszámláló mutatása"
 
-#: src/bz-preferences-dialog.blp:46
+#: src/bz-preferences-dialog.blp:56
 msgid "Show the star count of an application's source code repository"
 msgstr "Az alkalmazás forráskód-adattára csillagszámának megjelenítése"
 
-#: src/bz-preferences-dialog.blp:71
-msgid "Progress Bar"
-msgstr "Folyamatjelző"
-
-#: src/bz-preferences-dialog.blp:72
-msgid "Choose a theme for the progress bar!"
-msgstr "Válassz témát a folyamatjelző sávoknak"
-
-#: src/bz-preferences-dialog.blp:107
+#: src/bz-preferences-dialog.blp:90
 msgid ""
-"Shuk can fetch and display the star count from an application's source "
-"code repository on a remote Git forge. \n"
+"Shuk can fetch and display the star count from an application's source code "
+"repository on a remote Git forge. \n"
 " For projects on GitHub, rate limits may cause them not to appear."
 msgstr ""
 "A Bazár letölti és megjeleníti a csillagok számát egy alkalmazás forráskód-"
 "adattárából a távoli Git forge-on. \n"
 " A GitHubon található projektek esetében a használati korlát miatt "
 "előfordulhat, hogy nem mindig sikerül betölteni."
-
-#: src/bz-preferences-dialog.c:32
-msgid "Accent Color"
-msgstr "Kiemelőszín"
-
-#: src/bz-preferences-dialog.c:33
-msgid "Pride Colors"
-msgstr "Pride színek"
-
-#: src/bz-preferences-dialog.c:34
-msgid "Lesbian Pride Colors"
-msgstr "Lezbikus színek"
-
-#: src/bz-preferences-dialog.c:35
-msgid "Transgender Pride Colors"
-msgstr "Transzgender színek"
-
-#: src/bz-preferences-dialog.c:36
-msgid "Nonbinary Pride Colors"
-msgstr "Nonbináris színek"
-
-#: src/bz-preferences-dialog.c:37
-msgid "Bisexual Pride Colors"
-msgstr "Biszexuális színek"
-
-#: src/bz-preferences-dialog.c:38
-msgid "Asexual Pride Colors"
-msgstr "Aszexuális színek"
-
-#: src/bz-preferences-dialog.c:39
-msgid "Pansexual Pride Colors"
-msgstr "Pánszexuális színek"
-
-#: src/bz-preferences-dialog.c:40
-msgid "Aromantic Pride Colors"
-msgstr "Aromantikus színek"
-
-#: src/bz-preferences-dialog.c:41
-msgid "Genderfluid Pride Colors"
-msgstr "Genderfluid színek"
-
-#: src/bz-preferences-dialog.c:42
-msgid "Polysexual Pride Colors"
-msgstr "Poliszexuális színek"
-
-#: src/bz-preferences-dialog.c:43
-msgid "Omnisexual Pride Colors"
-msgstr "Omniszexuális színek"
 
 #: src/bz-releases-dialog.blp:5 src/bz-releases-list.blp:26
 msgid "Version History"
@@ -1076,9 +1476,37 @@ msgstr "%s verzió"
 msgid "No details for this release"
 msgstr "Nincsenek részletek ehhez a kiadáshoz"
 
-#: src/bz-search-widget.blp:69
-msgid "Search Apps"
-msgstr "Alkalmazások keresése"
+#: src/bz-rich-app-tile.blp:137
+#, fuzzy
+msgid "Stopped Receiving Updates"
+msgstr "Tételek fogadása"
+
+#: src/bz-rich-app-tile.blp:154
+msgid "Get"
+msgstr ""
+
+#: src/bz-search-widget.blp:105
+msgid "Search Apps, Games, Software"
+msgstr ""
+
+#: src/bz-search-widget.blp:149
+#, fuzzy
+msgid "Categories Unavailable"
+msgstr "Frissítések elérhetők"
+
+#: src/bz-search-widget.blp:150
+msgid "Search for apps using the search bar above."
+msgstr ""
+
+#: src/bz-search-widget.blp:234
+#, fuzzy
+msgid "No Applications Found"
+msgstr "Nincsenek válogatott alkalmazások"
+
+#: src/bz-search-widget.c:241
+#, c-format
+msgid "No results found for \"%s\" in Flathub"
+msgstr ""
 
 #: src/bz-share-list.c:64
 msgid "Copied!"
@@ -1092,19 +1520,39 @@ msgstr "Hivatkozás másolása"
 msgid "Open Link"
 msgstr "Hivatkozás megnyitása"
 
-#: src/bz-stats-dialog.blp:26
+#: src/bz-stats-dialog.blp:28
 msgid "Timeline"
 msgstr "Idővonal"
 
-#: src/bz-stats-dialog.blp:31
+#: src/bz-stats-dialog.blp:46
 msgid "Installs:"
 msgstr "Telepítés:"
 
-#: src/bz-stats-dialog.blp:37
+#: src/bz-stats-dialog.blp:55
 msgid "World"
 msgstr "Térkép"
 
-#: src/bz-transaction-manager.c:1140
+#: src/bz-tag-list.c:96
+#, fuzzy
+msgid "No Results Found"
+msgstr "Nincs találat"
+
+#: src/bz-tag-list.c:108
+#, c-format
+msgid "Apps Tagged \"%s\""
+msgstr ""
+
+#: src/bz-tag-list.c:109
+#, fuzzy, c-format
+msgid "%d Applications"
+msgstr "%d alkalmazás"
+
+#: src/bz-tag-list.c:124
+#, fuzzy
+msgid "Search failed"
+msgstr "Keresés a Blenderre"
+
+#: src/bz-transaction-manager.c:1132
 #, c-format
 msgid "Finished in %.02f seconds"
 msgstr "Befejezve %.02f másodperc alatt"
@@ -1121,7 +1569,7 @@ msgstr "Futtatókörnyezet"
 msgid "Install Size"
 msgstr "Telepített méret"
 
-#: src/bz-transaction-view.blp:199 src/bz-window.blp:350
+#: src/bz-transaction-view.blp:199 src/bz-window.blp:345
 msgid "Update"
 msgstr "Frissítés"
 
@@ -1163,99 +1611,72 @@ msgstr ""
 msgid "Additionally, %d runtimes and/or addons will be updated."
 msgstr "További %d futtatókörnyezet és/vagy kiegészítő frissítve lesz."
 
-#: src/bz-window.blp:63
-msgid "Go Home"
-msgstr "Vissza a kezdőoldalra"
+#: src/bz-window.blp:66
+msgid "Inspect UI Entry"
+msgstr ""
 
-#: src/bz-window.blp:86
+#: src/bz-window.blp:73
+msgid "All Debug Actions"
+msgstr ""
+
+#: src/bz-window.blp:107
 msgid "Tasks"
 msgstr "Feladatok"
 
-#: src/bz-window.blp:105 src/bz-window.blp:418
-msgid "Toggle transaction sidebar"
-msgstr "Tranzakciók megjelenítése/elrejtése"
-
-#: src/bz-window.blp:141
+#: src/bz-window.blp:162
 msgid "Stop Active Tasks"
 msgstr "Futó feladatok leállítása"
 
-#: src/bz-window.blp:149
+#: src/bz-window.blp:170
 msgid "Clear History"
 msgstr "Előzmények törlése"
 
-#: src/bz-window.blp:165
+#: src/bz-window.blp:186
 msgid "No Tasks Yet"
 msgstr "Nincsenek feladatok"
 
-#: src/bz-window.blp:219 src/bz-window.blp:223
-msgid "Offline"
-msgstr "Offline"
+#: src/bz-window.blp:257
+#, fuzzy
+msgid "Refreshing Store Content"
+msgstr "Ú_jratöltés"
 
-#: src/bz-window.blp:229
-msgid "Loading"
-msgstr "Betöltés"
-
-#: src/bz-window.blp:270
-msgid "Browse"
-msgstr "Böngészés"
-
-#: src/bz-window.blp:280
-msgid "App View"
-msgstr "Alkalmazás nézet"
-
-#: src/bz-window.blp:295 src/bz-window.blp:392
-msgid "Flathub"
-msgstr "Flathub"
-
-#: src/bz-window.blp:325
-msgid "Go Back"
-msgstr "Vissza"
-
-#: src/bz-window.blp:381
-msgid "View curated applications"
-msgstr "Válogatott alkalmazások megtekintése"
-
-#: src/bz-window.blp:385
+#: src/bz-window.blp:272
 msgid "Curated"
 msgstr "Válogatott"
 
-#: src/bz-window.blp:389
-msgid "View the latest on Flathub"
-msgstr "Legújabb Flathub alkalmazások megtekintése"
+#: src/bz-window.blp:285
+msgid "Flathub"
+msgstr "Flathub"
 
-#: src/bz-window.blp:396
-msgid "View installed applications"
-msgstr "Telepített alkalmazások megtekintése"
+#: src/bz-window.blp:329
+msgid "Sync"
+msgstr ""
 
-#: src/bz-window.blp:441
-msgid "Main Menu"
-msgstr "Főmenü"
-
-#: src/bz-window.blp:486
+#: src/bz-window.blp:464
 msgid "_Donate to Shuk ❤️"
 msgstr "A Bazár _támogatása ❤️"
 
-#: src/bz-window.blp:491
-msgid "_Refresh Content"
-msgstr "Ú_jratöltés"
-
-#: src/bz-window.blp:498
+#: src/bz-window.blp:471
 msgid "_Preferences"
 msgstr "_Beállítások"
 
-#: src/bz-window.blp:503
+#: src/bz-window.blp:476
 msgid "_Keyboard Shortcuts"
 msgstr "_Gyorsbillentyűk"
 
-#: src/bz-window.blp:508
+#: src/bz-window.blp:481
 msgid "_About Shuk"
 msgstr "A Bazár _névjegye"
 
-#: src/bz-window.blp:515
+#: src/bz-window.blp:488
 msgid "_Quit Shuk"
 msgstr "_Kilépés"
 
-#: src/bz-window.c:827
+#: src/bz-window.blp:497
+msgid "Open Shuk Inspector"
+msgstr ""
+
+#: src/bz-window.c:844
 msgid ""
 "The ability to inspect and install local .flatpak bundle files is coming "
 "soon! In the meantime, try running\n"
@@ -1271,33 +1692,37 @@ msgstr ""
 "\n"
 "parancsot a parancssorban."
 
-#: src/bz-window.c:967
+#: src/bz-window.c:966
 msgid "Can't do that right now!"
 msgstr "Ezt most nem lehetséges!"
 
-#: src/bz-window.c:1096
+#: src/bz-window.c:1095
 #, c-format
 msgid "Install %s?"
 msgstr "%s telepítése"
 
-#: src/bz-window.c:1099
+#: src/bz-window.c:1098
 msgid "May install additional shared components"
 msgstr "További megosztott összetevők telepíthetők"
 
-#: src/bz-window.c:1118
+#: src/bz-window.c:1117
 #, c-format
 msgid "Remove %s?"
 msgstr "Remove %s?"
 
 #: src/bz-window.c:1121
-msgid "Settings & user data will be kept"
-msgstr "A beállítások és a felhasználói adatok megmaradnak"
+#, c-format
+msgid ""
+"It will not be possible to use %s after it is uninstalled.\n"
+"\n"
+"Settings and user data will be kept."
+msgstr ""
 
-#: src/bz-window.c:1289
+#: src/bz-window.c:1286
 msgid "Resume Current Tasks"
 msgstr "Feladatok folytatása"
 
-#: src/bz-window.c:1295
+#: src/bz-window.c:1292
 msgid "Pause Current Tasks"
 msgstr "Feladatok szüneteltetése"
 

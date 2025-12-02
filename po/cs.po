@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shuk\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-06 13:08+0200\n"
+"POT-Creation-Date: 2025-12-02 22:39+0200\n"
 "PO-Revision-Date: 2025-10-22 07:48+0200\n"
 "Last-Translator: Vlastimil Dědek <dedek.vlastimil2@proton.me>\n"
 "Language-Team: Czech\n"
@@ -19,7 +19,7 @@ msgstr ""
 
 #: data/dev.bennypowers.Shuk.desktop.in:2
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:7 src/bz-window.blp:5
-#: src/bz-window.blp:51
+#: src/bz-window.blp:233
 msgid "Shuk"
 msgstr "Shuk"
 
@@ -32,10 +32,18 @@ msgid "GTK;System;PackageManager;Discover;Flatpak;Software;Store;"
 msgstr "GTK;Systém;SprávceBalíčků;Discover;Flatpak;Software;Obchod;"
 
 #: data/dev.bennypowers.Shuk.gschema.xml:6
+msgid "Hide EOL Entries"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.gschema.xml:7
+msgid "Hide EOL entries and entries depending on them"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.gschema.xml:11
 msgid "Show Git Forge Star Counts"
 msgstr "Počet Hvězd Git Forge"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:7
+#: data/dev.bennypowers.Shuk.gschema.xml:12
 msgid ""
 "Whether to attempt to detect and show \"star counts\" for projects in the "
 "full view"
@@ -43,45 +51,50 @@ msgstr ""
 "Pokusit se detekovat a zobrazit  \"počet hvězd\" pro projekt v plném "
 "zobrazení"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:11
-#: src/bz-preferences-dialog.blp:25
+#: data/dev.bennypowers.Shuk.gschema.xml:16
 msgid "Only Show Free Software"
 msgstr "Zobrazi pouze svobodný software"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:12
-msgid "Hide proprietary software when searching"
+#: data/dev.bennypowers.Shuk.gschema.xml:17
+#, fuzzy
+msgid "Hide proprietary software"
 msgstr "Skrýt propertiární software při vyhledávání"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:16
+#: data/dev.bennypowers.Shuk.gschema.xml:21
 msgid "Show Only Flathub Content"
 msgstr "Zobrazit pouze obsah z Flathubu"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:17
-msgid "Filter search results to only show applications available on Flathub"
-msgstr "Filtrovat výsledky vyhledávání pro zobrazení pouze aplikacích dostupných na Flathubu"
+#: data/dev.bennypowers.Shuk.gschema.xml:22
+#, fuzzy
+msgid "Hide applications which do not originate from Flathub"
+msgstr "Skrýt výsledky mimo Flathub"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:21
+#: data/dev.bennypowers.Shuk.gschema.xml:26
 msgid "Debounce Search Inputs"
 msgstr "Debouncing Vstupů Vyhledávání"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:22
+#: data/dev.bennypowers.Shuk.gschema.xml:27
 #, fuzzy
 msgid "Add a delay before searching to prevent instant replies while typing"
 msgstr "Omezit frekvenci reakce"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:40
-msgid "Global Progress Bar Theme"
-msgstr "Téma Globálního Ukazatele Postupu"
+#: data/dev.bennypowers.Shuk.gschema.xml:31 src/bz-preferences-dialog.blp:46
+#, fuzzy
+msgid "Prefer User Installation"
+msgstr "Vyberte Instalaci"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:41
-msgid "Describes the look of the global progress bar"
-msgstr "Popisuje vzhled globáního ukazatele postupu"
+#: data/dev.bennypowers.Shuk.gschema.xml:32
+msgid ""
+"When installing new applications, prefer user installation over system-wide "
+"installation. User installations don't require administrator privileges and "
+"are isolated to your user account."
+msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:45
+#: data/dev.bennypowers.Shuk.gschema.xml:36
 msgid "Saved Window Dimensions"
 msgstr "Uložené rozměry okna"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:46
+#: data/dev.bennypowers.Shuk.gschema.xml:37
 msgid "The window dimensions to be used by the next Shuk window"
 msgstr "Rozměry okna použitá dalšími okny Shuku"
 
@@ -109,26 +122,394 @@ msgstr ""
 "Shuk má kartu \"vybrané\" která může být nastavena distribucemi pro více "
 "přizpůsobený zážitek"
 
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:22 src/bz-application.c:505
-msgid "Adam Masciola"
-msgstr "Adam Masciola"
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:47
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:54
 #, fuzzy
-msgid "The home view displaying Flathub apps"
+msgid "The home page displaying Flathub apps"
 msgstr "Domovské zobrazení ukazující Flathub aplikace a kategorie"
 
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:51
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:58
 msgid "Nucleus app page"
 msgstr "Stránka aplikace Nucleus"
 
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:55
-msgid "Searching for Blender"
-msgstr "Vyhledávání Blenderu"
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:62
+#, fuzzy
+msgid "Search page"
+msgstr "Vyhledat Aplikace"
 
-#: src/bz-addons-dialog.blp:13
-msgid "Manage Addons"
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:66
+#, fuzzy
+msgid "Category page"
+msgstr "Kategorie"
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:73
+msgid "Shuk 0.5.10 - Initial hard fork from Bazaar"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:75
+msgid "Forked from Bazaar 0.5.10 by Adam Masciola"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:76
+msgid "Renamed to Shuk with app ID dev.bennypowers.Shuk"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:77
+msgid "All Bazaar functionality preserved"
+msgstr ""
+
+#: src/bz-addons-dialog.blp:14 src/bz-full-view.blp:668
+#, fuzzy
+msgid "Manage Add-ons"
 msgstr "Správce doplňků"
+
+#: src/bz-addons-dialog.c:90 src/bz-full-view.blp:505
+#: src/bz-transaction-view.blp:212 src/bz-window.c:1125
+msgid "Remove"
+msgstr "Odstranit"
+
+#: src/bz-addons-dialog.c:95 src/bz-full-view.blp:277 src/bz-full-view.blp:492
+#: src/bz-transaction-view.blp:186 src/bz-window.c:1102
+msgid "Install"
+msgstr "Instalovat"
+
+#: src/bz-age-rating-dialog.blp:7 src/bz-age-rating-dialog.blp:50
+#: src/bz-full-view.c:385 src/bz-full-view.c:392
+msgid "Age Rating"
+msgstr ""
+
+#: src/bz-age-rating-dialog.blp:40 src/bz-age-rating-dialog.c:790
+msgid "?"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:139
+msgid "Cartoon Violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:140
+msgid "No information regarding cartoon violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:143
+msgid "Fantasy Violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:144
+msgid "No information regarding fantasy violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:147
+msgid "Realistic Violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:148
+msgid "No information regarding realistic violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:151
+msgid "Violence Depicting Bloodshed"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:152
+msgid "No information regarding bloodshed"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:155
+msgid "Sexual Violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:156
+msgid "No information regarding sexual violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:159
+msgid "Alcohol"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:160
+msgid "No information regarding references to alcohol"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:163
+msgid "Narcotics"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:164
+msgid "No information regarding references to illicit drugs"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:167
+msgid "Tobacco"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:168
+msgid "No information regarding references to tobacco products"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:171 src/bz-age-rating-dialog.c:358
+msgid "Nudity"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:172
+msgid "No information regarding nudity of any sort"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:175
+msgid "Sexual Themes"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:176
+msgid "No information regarding references to or depictions of sexual nature"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:179
+msgid "Profanity"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:180
+msgid "No information regarding profanity of any kind"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:183
+msgid "Inappropriate Humor"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:184
+msgid "No information regarding inappropriate humor"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:187
+msgid "Discrimination"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:188
+msgid "No information regarding discriminatory language of any kind"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:191
+msgid "Advertising"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:192
+msgid "No information regarding advertising of any kind"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:195
+msgid "Gambling"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:196
+msgid "No information regarding gambling of any kind"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:199
+msgid "Purchasing"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:200
+msgid "No information regarding the ability to spend money"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:203
+msgid "Chat Between Users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:204
+msgid "No information regarding ways to chat with other users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:207
+msgid "Audio Chat Between Users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:208
+msgid "No information regarding ways to talk with other users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:211
+#, fuzzy
+msgid "Contact Details"
+msgstr "Podrobnosti chyby"
+
+#: src/bz-age-rating-dialog.c:212
+msgid ""
+"No information regarding sharing of social network usernames or email "
+"addresses"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:215
+msgid "Identifying Information"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:216
+msgid "No information regarding sharing of user information with third parties"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:219
+msgid "Location Sharing"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:220
+msgid "No information regarding sharing of physical location with other users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:223
+msgid "Prostitution"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:224
+msgid "No information regarding references to prostitution"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:227
+msgid "Adultery"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:228
+msgid "No information regarding references to adultery"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:231
+msgid "Sexualized Characters"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:232
+msgid "No information regarding sexualized characters"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:235
+#, fuzzy
+msgid "Desecration"
+msgstr "Bez popisu"
+
+#: src/bz-age-rating-dialog.c:236
+msgid "No information regarding references to desecration"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:239
+msgid "Human Remains"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:240
+msgid "No information regarding visible dead human remains"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:243
+msgid "Slavery"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:244
+msgid "No information regarding references to slavery"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:307
+msgid "Does not include references to drugs"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:309
+msgid ""
+"Does not include swearing, profanity, and other kinds of strong language"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:311
+msgid "Does not include ads or monetary transactions"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:313
+msgid "Does not include sex or nudity"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:315
+msgid "Does not include uncontrolled chat functionality"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:317
+msgid "Does not include violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:352
+msgid "Drugs"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:354
+msgid "Strong Language"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:356
+msgid "Money"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:360
+msgid "Social"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:362
+#, fuzzy
+msgid "Violence"
+msgstr "Věda"
+
+#: src/bz-age-rating-dialog.c:564
+#, c-format
+msgid "%s • %s"
+msgstr ""
+
+#. Translators: Age rating format, e.g. "12+" for ages 12 and up
+#: src/bz-age-rating-dialog.c:752 src/bz-full-view.c:375
+#, c-format
+msgid "%d+"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:782
+msgctxt "Age rating"
+msgid "All"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:846
+#, c-format
+msgid "%s has an unknown age rating"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:854
+#, c-format
+msgid "%s is suitable for everyone"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:857
+#, c-format
+msgid "%s is suitable for toddlers"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:860
+#, c-format
+msgid "%s is suitable for young children"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:863
+#, c-format
+msgid "%s is suitable for children"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:866
+#, c-format
+msgid "%s is suitable for teenagers"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:869
+#, c-format
+msgid "%s is suitable for adults"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:872
+#, c-format
+msgid "%s is suitable for %s"
+msgstr ""
+
+#: src/bz-app-size-dialog.blp:43
+msgid "--- MB"
+msgstr "--- MB"
+
+#: src/bz-app-size-dialog.blp:53
+msgid "Download Size"
+msgstr "Velikost ke stažení"
 
 #: src/bz-app-size-dialog.c:55
 msgid "Of the size of human DNA"
@@ -170,15 +551,7 @@ msgstr "Velikosti Wikipedie"
 msgid "Without any media"
 msgstr "Bez žádných medií"
 
-#: src/bz-app-size-dialog.blp:43
-msgid "--- MB"
-msgstr "--- MB"
-
-#: src/bz-app-size-dialog.blp:53 src/bz-full-view.blp:363
-msgid "Download Size"
-msgstr "Velikost ke stažení"
-
-#: src/bz-application.c:400
+#: src/bz-application.c:556
 msgid ""
 "This functionality is currently disabled. It is recommended you download and "
 "install Flatseal to manage app permissions."
@@ -186,208 +559,123 @@ msgstr ""
 "Tato funkce je aktuálně vypnutá. Doporučujeme stáhnout a nainstalovat "
 "Flatseal pro správu oprávnění aplikací."
 
-#: src/bz-application.c:464
+#: src/bz-application.c:638
 msgctxt "About Dialog Developer Credit"
 msgid "Adam Masciola <kolunmi@posteo.net>"
 msgstr "Adam Masciola <kolunmi@posteo.net>"
 
-#: src/bz-application.c:465
+#: src/bz-application.c:639
 msgctxt "About Dialog Developer Credit"
 msgid "Alexander Vanhee"
 msgstr "Alexander Vanhee"
 
+#: src/bz-application.c:661
+msgid "Adam Masciola"
+msgstr "Adam Masciola"
+
 #. Translators: Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
-#: src/bz-application.c:481
+#: src/bz-application.c:664
 msgid "translator-credits"
 msgstr "Vlastimil Dědek"
 
-#: src/bz-application.c:470
-msgctxt "About Dialog Translator Credit"
-msgid "Ahmed Najmawi"
-msgstr "Ahmed Najmawi"
-
-#: src/bz-application.c:471
-msgctxt "About Dialog Translator Credit"
-msgid "AtomHare"
-msgstr "AtomHare"
-
-#: src/bz-application.c:472
-msgctxt "About Dialog Translator Credit"
-msgid "Azenyr"
-msgstr "Azenyr"
-
-#: src/bz-application.c:473
-msgctxt "About Dialog Translator Credit"
-msgid "Goudarz Jafari"
-msgstr "Goudarz Jafari"
-
-#: src/bz-application.c:474
-msgctxt "About Dialog Translator Credit"
-msgid "Jill Fiore (Lumaeris)"
-msgstr "Jill Fiore (Lumaeris)"
-
-#: src/bz-application.c:475
-msgctxt "About Dialog Translator Credit"
-msgid "João Victor (Leal)"
-msgstr "João Victor (Leal)"
-
-#: src/bz-application.c:476
-msgctxt "About Dialog Translator Credit"
-msgid "KiKaraage"
-msgstr "KiKaraage"
-
-#: src/bz-application.c:477
-msgctxt "About Dialog Translator Credit"
-msgid "Lucosec"
-msgstr "Lucosec"
-
-#: src/bz-application.c:478
-msgctxt "About Dialog Translator Credit"
-msgid "Léane GRASSER"
-msgstr "Léane GRASSER"
-
-#: src/bz-application.c:479
-msgctxt "About Dialog Translator Credit"
-msgid "Marcel Mrówka (Microwave)"
-msgstr "Marcel Mrówka (Microwave)"
-
-#: src/bz-application.c:480
-msgctxt "About Dialog Translator Credit"
-msgid "Peter Dave Hello"
-msgstr "Peter Dave Hello"
-
-#: src/bz-application.c:481
-msgctxt "About Dialog Translator Credit"
-msgid "Pietro F."
-msgstr "Pietro F."
-
-#: src/bz-application.c:482
-msgctxt "About Dialog Translator Credit"
-msgid "Sabri Ünal"
-msgstr "Sabri Ünal"
-
-#: src/bz-application.c:483
-msgctxt "About Dialog Translator Credit"
-msgid "Shihfu Juan"
-msgstr "Shihfu Juan"
-
-#: src/bz-application.c:484
-msgctxt "About Dialog Translator Credit"
-msgid "Shinsei"
-msgstr "Shinsei"
-
-#: src/bz-application.c:485
-msgctxt "About Dialog Translator Credit"
-msgid "Vlastimil Dědek"
-msgstr "Vlastimil Dědek"
-
-#: src/bz-application.c:486
-msgctxt "About Dialog Translator Credit"
-msgid "asen23"
-msgstr "asen23"
-
-#: src/bz-application.c:487
-msgctxt "About Dialog Translator Credit"
-msgid "camegone"
-msgstr "camegone"
-
-#: src/bz-application.c:488
-msgctxt "About Dialog Translator Credit"
-msgid "renner"
-msgstr "renner"
-
-#: src/bz-application.c:489
-msgctxt "About Dialog Translator Credit"
-msgid "robotta"
-msgstr "robotta"
-
-#: src/bz-application.c:1032
-msgid "Constructing Flatpak instance..."
-msgstr "Sestavuji Flatpak instanci..."
-
-#: src/bz-application.c:1049
-msgid "Reusing last Flatpak instance..."
-msgstr "Používám poslední Flatpak instanci..."
-
-#: src/bz-application.c:1074
-msgid "Flathub is not registered on this system"
-msgstr "Flathub není registrovaný na tomto systému"
-
-#: src/bz-application.c:1077
-msgid ""
-"Would you like to add Flathub as a remote? If you decline, the Flathub page "
-"will not be available. You can change this later."
+#: src/bz-application.c:788
+msgid "Performing setup..."
 msgstr ""
-"Přejete si přidat Flathub jako remote? Pokud ne, Flathub karta nebude "
-"dostupná. Toto můžete změnit později."
 
-#: src/bz-application.c:1082 src/bz-update-dialog.blp:6
+#: src/bz-application.c:817 src/bz-application.c:826
+#, fuzzy
+msgid "Set Up Flathub"
+msgstr "Flathub"
+
+#: src/bz-application.c:820
+msgid ""
+"Flathub is not set up on this system. You will not be able to browse and "
+"install applications in Shuk if its unavailable.\n"
+"\n"
+"You can still use Shuk to browse and remove already installed apps."
+msgstr ""
+
+#: src/bz-application.c:825 src/bz-update-dialog.blp:6
 msgid "Later"
 msgstr "Později"
 
-#: src/bz-application.c:1083
-msgid "Add Flathub"
-msgstr "Přidat Flathub"
+#: src/bz-application.c:1225
+msgid "Synchronizing..."
+msgstr "Synchronizuji..."
 
-#: src/bz-application.c:1115
-#, c-format
-msgid "Identifying installed entries..."
-msgstr "Identifikuji instalované položky..."
-
-#: src/bz-application.c:1127
-#, c-format
-msgid "Beginning remote entry retrieval while referencing %d blocklist(s)..."
-msgstr "Probíhá stahování vzdálených položek s odkazem na %d blokovací seznam(y)..."
-
-#: src/bz-application.c:1275
-#, c-format
-msgid "Receiving Entries"
+#: src/bz-application.c:1364
+#, fuzzy, c-format
+msgid "Receiving %d entries..."
 msgstr "Získávání položek"
 
-#: src/bz-application.c:1276
-#, c-format
-msgid "%'d of %'d"
-msgstr "%'d z %'d"
-
-#: src/bz-application.c:1286
-#, c-format
-msgid "Waiting for background indexing tasks to catch up..."
-msgstr "Čekám na procesy na pozadí..."
-
-#: src/bz-application.c:1322
-#, c-format
-msgid "Completed initialization in %0.2f seconds"
-msgstr "Dokončeno během %0.2f sekund."
-
-#: src/bz-application.c:1327 src/bz-application.c:1482
+#: src/bz-application.c:1369
 #, fuzzy
 msgid "Checking for updates..."
 msgstr "Kontroluji aktualizace"
 
-#: src/bz-application.c:1366
-msgid "Synchronizing..."
-msgstr "Synchronizuji..."
-
-#: src/bz-browse-widget.blp:11 src/bz-flathub-page.blp:11
-#: src/bz-full-view.blp:12 src/bz-installed-page.blp:11 src/bz-window.blp:155
+#: src/bz-curated-view.blp:11 src/bz-flathub-page.blp:19
+#: src/bz-full-view.blp:54 src/bz-installed-page.blp:15 src/bz-window.blp:182
 msgid "Empty"
 msgstr "Prázdné"
 
-#: src/bz-browse-widget.blp:15
-msgid "No Curated Applications"
+#: src/bz-curated-view.blp:15
+#, fuzzy
+msgid "No Curation"
 msgstr "Žádné vybrané aplikace"
 
-#: src/bz-browse-widget.blp:16
+#: src/bz-curated-view.blp:16
 msgid ""
-"Shuk was not provided a curated content configuration. Contact your "
-"operating system's support channels for assistance."
+"There is no curation information provided on this system. You can still "
+"browse applications on Flathub"
 msgstr ""
-"Shuk nezískal konfiguraci vybraného obsahu. Kontaktujte podporu své "
-"distribuce."
 
-#: src/bz-browse-widget.blp:22 src/bz-flathub-page.blp:22
+#: src/bz-curated-view.blp:18
+#, fuzzy
+msgid "Browse Flathub"
+msgstr "Flathub"
+
+#: src/bz-curated-view.blp:29 src/bz-curated-view.blp:33
+#: src/bz-flathub-page.blp:30 src/bz-flathub-page.blp:34
+msgid "Offline"
+msgstr "Offline"
+
+#: src/bz-curated-view.blp:39 src/bz-flathub-page.blp:40
 msgid "Browser"
 msgstr "Prohlížeč"
+
+#: src/bz-developer-badge.c:131
+msgid "Developer information not available."
+msgstr ""
+
+#: src/bz-developer-badge.c:137 src/bz-developer-badge.c:151
+#, c-format
+msgid ""
+"The ownership of the %s app ID has not been verified and it may be a "
+"community package."
+msgstr ""
+
+#: src/bz-developer-badge.c:155
+#, c-format
+msgid ""
+"The ownership of the %s app ID has been manually verified by the Flathub "
+"team."
+msgstr ""
+
+#: src/bz-developer-badge.c:161
+#, c-format
+msgid ""
+"The ownership of the %s app ID has been verified by <b>%s</b> on <b>%s</b>."
+msgstr ""
+
+#: src/bz-developer-badge.c:168
+#, c-format
+msgid "The ownership of the %s app ID has been verified using %s."
+msgstr ""
+
+#: src/bz-developer-badge.c:172
+#, c-format
+msgid "The ownership of the %s app ID has been verified."
+msgstr ""
 
 #: src/bz-entry-inspector.blp:5
 msgid "Entry Inspector"
@@ -413,275 +701,455 @@ msgstr "Zavřít"
 msgid "Copy and Close"
 msgstr "Zkopírovat a zavřít"
 
-#: src/bz-flathub-category.c:290
+#: src/bz-featured-tile.blp:88
+msgid "App of the Day"
+msgstr ""
+
+#: src/bz-flathub-category.c:78
 msgid "Audio & Video"
 msgstr "Audio & Video"
 
-#: src/bz-flathub-category.c:292
-msgid "Development"
+#: src/bz-flathub-category.c:78
+msgid "Media"
+msgstr ""
+
+#: src/bz-flathub-category.c:78
+#, fuzzy
+msgid "More Audio & Video"
+msgstr "Audio & Video"
+
+#: src/bz-flathub-category.c:79
+#, fuzzy
+msgid "Developer Tools"
 msgstr "Vývoj"
 
-#: src/bz-flathub-category.c:294
+#: src/bz-flathub-category.c:79
+#, fuzzy
+msgid "Develop"
+msgstr "Vývoj"
+
+#: src/bz-flathub-category.c:79
+msgid "More Developer Tools"
+msgstr ""
+
+#: src/bz-flathub-category.c:80
 msgid "Education"
 msgstr "Vzdělávání"
 
-#: src/bz-flathub-category.c:296
-msgid "Games"
-msgstr "Hry"
+#: src/bz-flathub-category.c:80
+msgid "Learn"
+msgstr ""
 
-#: src/bz-flathub-category.c:298
-msgid "Graphics"
-msgstr "Grafika"
+#: src/bz-flathub-category.c:80
+#, fuzzy
+msgid "More Education"
+msgstr "Vzdělávání"
 
-#: src/bz-flathub-category.c:300
+#: src/bz-flathub-category.c:81
+msgid "Gaming"
+msgstr ""
+
+#: src/bz-flathub-category.c:81
+msgid "Play"
+msgstr ""
+
+#: src/bz-flathub-category.c:81
+#, fuzzy
+msgid "More Gaming"
+msgstr "Další akce"
+
+#: src/bz-flathub-category.c:82
+msgid "Graphics & Photography"
+msgstr ""
+
+#: src/bz-flathub-category.c:82
+msgid "Create"
+msgstr ""
+
+#: src/bz-flathub-category.c:82
+msgid "More Graphics & Photography"
+msgstr ""
+
+#: src/bz-flathub-category.c:83
 msgid "Networking"
 msgstr "Internet"
 
-#: src/bz-flathub-category.c:302
-msgid "Office"
-msgstr "Kancelář"
+#: src/bz-flathub-category.c:83
+msgid "Internet"
+msgstr ""
 
-#: src/bz-flathub-category.c:304
+#: src/bz-flathub-category.c:83
+#, fuzzy
+msgid "More Networking"
+msgstr "Internet"
+
+#: src/bz-flathub-category.c:84
+msgid "Productivity"
+msgstr ""
+
+#: src/bz-flathub-category.c:84
+msgid "Work"
+msgstr ""
+
+#: src/bz-flathub-category.c:84
+msgid "More Productivity"
+msgstr ""
+
+#: src/bz-flathub-category.c:85
 msgid "Science"
 msgstr "Věda"
 
-#: src/bz-flathub-category.c:306
+#: src/bz-flathub-category.c:85
+#, fuzzy
+msgid "More Science"
+msgstr "Věda"
+
+#: src/bz-flathub-category.c:86
 msgid "System"
 msgstr "Systém"
 
-#: src/bz-flathub-category.c:308
+#: src/bz-flathub-category.c:86
+#, fuzzy
+msgid "More System"
+msgstr "Systém"
+
+#: src/bz-flathub-category.c:87
 msgid "Utilities"
 msgstr "Nástroje"
 
-#: src/bz-flathub-page.blp:15
-msgid "Flathub Not Added"
-msgstr "Flathub Nebyl Přidán"
+#: src/bz-flathub-category.c:87
+msgid "Tools"
+msgstr ""
 
-#: src/bz-flathub-page.blp:16
-msgid "The Flathub remote was not found on any of your flatpak installations"
-msgstr "Flathub remote nebyl nalezen na žádné z instalacích flatpaku"
+#: src/bz-flathub-category.c:87
+#, fuzzy
+msgid "More Utilities"
+msgstr "Nástroje"
 
-#: src/bz-flathub-page.blp:70 src/bz-flathub-page.c:185
+#: src/bz-flathub-category.c:88 src/bz-flathub-page.blp:110
+#: src/bz-flathub-page.blp:143
 msgid "Trending"
 msgstr "Trendy"
 
-#: src/bz-flathub-page.blp:101
+#: src/bz-flathub-category.c:88
 #, fuzzy
 msgid "More Trending"
 msgstr "Více Trendy"
 
-#: src/bz-flathub-page.blp:139 src/bz-flathub-page.c:195
-msgid "Recently Updated"
-msgstr "Nedávno aktualizované"
-
-#: src/bz-flathub-page.blp:170
-#, fuzzy
-msgid "More Updated"
-msgstr "Více Aktualizovaných"
-
-#: src/bz-flathub-page.blp:191 src/bz-flathub-page.c:205
-msgid "Recently Added"
-msgstr "Nedávno přidané"
-
-#: src/bz-flathub-page.blp:222
-#, fuzzy
-msgid "More Added"
-msgstr "Více přidaných"
-
-#: src/bz-flathub-page.blp:243 src/bz-flathub-page.c:215
+#: src/bz-flathub-category.c:89 src/bz-flathub-page.blp:116
+#: src/bz-flathub-page.blp:176
 msgid "Popular"
 msgstr "Populární"
 
-#: src/bz-flathub-page.blp:274
+#: src/bz-flathub-category.c:89
 #, fuzzy
 msgid "More Popular"
 msgstr "Více Populárních"
 
-#: src/bz-flatpak-entry.c:507
+#: src/bz-flathub-category.c:90 src/bz-flathub-page.blp:165
+msgid "Recently Added"
+msgstr "Nedávno přidané"
+
+#: src/bz-flathub-category.c:90 src/bz-flathub-page.blp:122
+msgid "New"
+msgstr ""
+
+#: src/bz-flathub-category.c:90
+#, fuzzy
+msgid "More New"
+msgstr "Více přidaných"
+
+#: src/bz-flathub-category.c:91 src/bz-flathub-page.blp:154
+msgid "Recently Updated"
+msgstr "Nedávno aktualizované"
+
+#: src/bz-flathub-category.c:91 src/bz-flathub-page.blp:128
+#, fuzzy
+msgid "Updated"
+msgstr "Aktualizace"
+
+#: src/bz-flathub-category.c:91
+#, fuzzy
+msgid "More Updated"
+msgstr "Více Aktualizovaných"
+
+#: src/bz-flathub-category.c:92
+msgid "Mobile"
+msgstr ""
+
+#: src/bz-flathub-category.c:92
+#, fuzzy
+msgid "More Mobile"
+msgstr "Více Populárních"
+
+#: src/bz-flathub-page.blp:23
+msgid "Flathub Not Added"
+msgstr "Flathub Nebyl Přidán"
+
+#: src/bz-flathub-page.blp:24
+#, fuzzy
+msgid "The Flathub remote was not found on any of your Flatpak installations"
+msgstr "Flathub remote nebyl nalezen na žádné z instalacích flatpaku"
+
+#: src/bz-flathub-page.blp:48
+#, fuzzy
+msgid "Flathub Unavailable"
+msgstr "Stránka na Flathubu"
+
+#: src/bz-flathub-page.blp:49
+msgid ""
+"We could not connect to Flathub. You can still manage and search for "
+"applications."
+msgstr ""
+
+#: src/bz-flathub-page.blp:52
+#, fuzzy
+msgid "Search Apps"
+msgstr "Vyhledat Aplikace"
+
+#: src/bz-flathub-page.blp:261
+#, fuzzy
+msgid "On the Go"
+msgstr "Na NES"
+
+#: src/bz-flathub-page.blp:273
+msgid "Apps for your Linux phones and tablets"
+msgstr ""
+
+#: src/bz-flathub-page.blp:284
+msgid "More Mobile Apps"
+msgstr ""
+
+#: src/bz-flathub-page.blp:319
+msgid "More Mobile apps"
+msgstr ""
+
+#: src/bz-flathub-page.blp:379
+msgid "We​ ♥​ Games"
+msgstr ""
+
+#: src/bz-flathub-page.blp:392
+msgid "Games and apps to run your favorite titles"
+msgstr ""
+
+#: src/bz-flathub-page.blp:426
+#, fuzzy
+msgid "More Games"
+msgstr "Hry"
+
+#: src/bz-flatpak-entry.c:574
 #, fuzzy
 msgctxt "Project URL Type"
 msgid "Flathub Page"
 msgstr "Stránka na Flathubu"
 
-#: src/bz-flatpak-entry.c:526
+#: src/bz-flatpak-entry.c:595
+#, fuzzy
 msgctxt "Project URL Type"
-msgid "Homepage"
-msgstr "Domovská stránka"
+msgid "Project Website"
+msgstr "Stránka projektu"
 
-#: src/bz-flatpak-entry.c:529
+#: src/bz-flatpak-entry.c:599
 #, fuzzy
 msgctxt "Project URL Type"
 msgid "Issue Tracker"
 msgstr "Sledovač chyb"
 
-#: src/bz-flatpak-entry.c:532
+#: src/bz-flatpak-entry.c:603
 msgctxt "Project URL Type"
 msgid "FAQ"
 msgstr "FAQ"
 
-#: src/bz-flatpak-entry.c:535
+#: src/bz-flatpak-entry.c:607
 msgctxt "Project URL Type"
 msgid "Help"
 msgstr "Nápověda"
 
-#: src/bz-flatpak-entry.c:538
+#: src/bz-flatpak-entry.c:611
 #, fuzzy
 msgctxt "Project URL Type"
 msgid "Donate"
 msgstr "Podpořit"
 
-#: src/bz-flatpak-entry.c:543
+#: src/bz-flatpak-entry.c:617
 msgctxt "Project URL Type"
 msgid "Translate"
 msgstr "Překlad"
 
-#: src/bz-flatpak-entry.c:546
+#: src/bz-flatpak-entry.c:621
 #, fuzzy
 msgctxt "Project URL Type"
 msgid "Contact"
 msgstr "Kontakt"
 
-#: src/bz-flatpak-entry.c:549
+#: src/bz-flatpak-entry.c:625
 msgctxt "Project URL Type"
 msgid "Source Code"
 msgstr "Zdrojový kód"
 
-#: src/bz-flatpak-entry.c:554
+#: src/bz-flatpak-entry.c:631
 msgctxt "Project URL Type"
 msgid "Contribute"
 msgstr "Přispět"
 
-#: src/bz-full-view.blp:16
+#: src/bz-full-view.blp:21 src/bz-window.blp:126 src/bz-window.blp:379
+msgid "Toggle transaction sidebar"
+msgstr "Zobrazit/skrýt přehled translakcí"
+
+#: src/bz-full-view.blp:44 src/bz-window.blp:401
+msgid "Main Menu"
+msgstr "Hlavní Menu"
+
+#: src/bz-full-view.blp:58
 msgid "No Results"
 msgstr "Žádné výsledky"
 
-#: src/bz-full-view.blp:17
+#: src/bz-full-view.blp:59
 msgid "Try a different search query"
 msgstr "Zkuste jiný dotaz"
 
-#: src/bz-full-view.blp:23 src/bz-window.blp:165
+#: src/bz-full-view.blp:65 src/bz-window.blp:192
 msgid "Content"
 msgstr "Obsah"
 
-#: src/bz-full-view.blp:141
-msgid "This flatpak is verified by the original developers of the software."
-msgstr "Tento Flatpak je ověřený jeho původním vývojářem"
-
-#: src/bz-full-view.blp:168
+#: src/bz-full-view.blp:211
 msgid "Support"
 msgstr "Podpořit"
 
-#: src/bz-full-view.blp:188
+#: src/bz-full-view.blp:231
 #, fuzzy
 msgid "Repository Star Count"
 msgstr "Počet Hvězd Repozitáře"
 
-#: src/bz-full-view.blp:219
+#: src/bz-full-view.blp:261 src/bz-full-view.blp:516
 #, fuzzy
-msgid "Run Application"
-msgstr "Sdílej tuto aplikaci"
+msgid "Open"
+msgstr "Otevřít odkaz"
 
-#: src/bz-full-view.blp:233
+#: src/bz-full-view.blp:274 src/bz-full-view.blp:489
 #, fuzzy
 msgid "Download & Install Application"
 msgstr "Stáhnout a nainstalovat tuto aplikaci"
 
-#: src/bz-full-view.blp:236 src/bz-transaction-view.blp:186
-#: src/bz-window.c:1068
-msgid "Install"
-msgstr "Instalovat"
-
-#: src/bz-full-view.blp:248
+#: src/bz-full-view.blp:289
 #, fuzzy
 msgid "Uninstall Application"
 msgstr "Odinstalovat tuto aplikaci"
 
-#: src/bz-full-view.blp:263 src/bz-installed-page.blp:125
-#, fuzzy
-msgid "Manage Add-ons"
-msgstr "Správce doplňků"
-
-#: src/bz-full-view.blp:276
+#: src/bz-full-view.blp:304 src/bz-full-view.blp:531
 msgid "Install Other Version"
 msgstr "Nainstalovat další verzi"
 
-#: src/bz-full-view.blp:291
-msgid "Share this application"
-msgstr "Sdílet tuto aplikaci"
+#: src/bz-full-view.blp:328
+msgid "Size"
+msgstr ""
 
-#: src/bz-full-view.blp:374
-msgid "Excludes shared components"
-msgstr "Vynechané sdílené komponenty"
-
-#: src/bz-full-view.blp:430
+#: src/bz-full-view.blp:433
 #, fuzzy
-msgid "Free Software"
-msgstr "Svobodný software"
-
-#: src/bz-full-view.blp:472
-msgid "Proprietary"
-msgstr "Propriétární"
-
-#: src/bz-full-view.blp:483
-msgid "Source code may not be available"
-msgstr "Zdrojový kód nemusí být k dispozici"
-
-#: src/bz-full-view.blp:538
-#, fuzzy
-msgid "Click for details"
-msgstr "Klikněte pro podrobnosti"
-
-#: src/bz-full-view.blp:604
-msgid "Repositories"
-msgstr "Repozitáře"
-
-#: src/bz-full-view.blp:635 src/bz-full-view.blp:643
-msgid "Project Website"
-msgstr "Stránka projektu"
-
-#: src/bz-full-view.blp:651
-msgid "Open in browser"
-msgstr "Otevřít v prohlížeči"
-
-#: src/bz-full-view.c:217
-#, c-format
-msgid "%'d Monthly Downloads"
-msgstr "%'d Měsíční stažení"
-
-#: src/bz-full-view.c:219
-#, fuzzy
-msgid "--- Downloads"
+msgid "Downloads /mo"
 msgstr "--- Stažení"
 
-#: src/bz-full-view.c:245
+#: src/bz-full-view.blp:550
+msgid "Stopped Receiving Core Updates"
+msgstr ""
+
+#: src/bz-full-view.blp:564
+msgid ""
+"This app uses a runtime that no longer receives updates or security fixes. "
+"It may become unsafe to use."
+msgstr ""
+
+#: src/bz-full-view.blp:735
+msgid "Tags:"
+msgstr ""
+
+#: src/bz-full-view.c:301
+#, fuzzy
+msgid "---"
+msgstr "--- MB"
+
+#. Translators: M is the suffix for millions
+#: src/bz-full-view.c:308
+#, c-format
+msgid "%.*fM"
+msgstr ""
+
+#. Translators: K is the suffix for thousands
+#: src/bz-full-view.c:315
+#, c-format
+msgid "%.*fK"
+msgstr ""
+
+#: src/bz-full-view.c:325
+#, fuzzy, c-format
+msgid "%d downloads in the last 30 days"
+msgstr "%'d stažení za poslední měsíc"
+
+#: src/bz-full-view.c:357
+#, fuzzy, c-format
+msgid "Download size of %s"
+msgstr "Velikost ke stažení"
+
+#: src/bz-full-view.c:390
+msgid "All Ages"
+msgstr ""
+
+#: src/bz-full-view.c:402
+msgid "Age rating information unavailable"
+msgstr ""
+
+#: src/bz-full-view.c:407
+msgid "Suitable for all ages"
+msgstr ""
+
+#: src/bz-full-view.c:409
+#, c-format
+msgid "Suitable for ages %d and up"
+msgstr ""
+
+#: src/bz-full-view.c:440
 msgid "Unknown"
 msgstr "Neznámé"
 
-#. Translators: This is a date format for timestamps from previous years. Used in the app releases section.
-#. * %B is the full month name, %e is the day, %Y is the year.
-#. * Example: "October 1, 2025"
-#. * See https://docs.gtk.org/glib/method.DateTime.format.html for format options
-#. * Please modify to make it sound natural in your locale.
-#. *
-#: src/bz-full-view.c:272
-msgid "%B %-d, %Y"
-msgstr "%e. %B %Y"
+#: src/bz-full-view.c:443
+#, fuzzy
+msgid "Proprietary Software"
+msgstr "Propriétární"
 
-#. Translators: This is a date format for timestamps from the current year. Used in the app releases section.
-#. * %B is the full month name, %e is the day.
-#. * Example: "October 1"
-#. * See https://docs.gtk.org/glib/method.DateTime.format.html for format options
-#. * Please modify to make it sound natural in your locale.
-#. *
-#: src/bz-full-view.c:280
-msgid "%B %-d"
-msgstr "%e. %B"
+#: src/bz-full-view.c:447
+#, c-format
+msgid "Free software licensed under %s"
+msgstr ""
 
-#: src/bz-full-view.c:291
+#: src/bz-full-view.c:455
+msgid "Free"
+msgstr ""
+
+#: src/bz-full-view.c:455 src/bz-license-dialog.blp:135
+msgid "Proprietary"
+msgstr "Propriétární"
+
+#: src/bz-full-view.c:475
+msgid "Adaptive"
+msgstr ""
+
+#: src/bz-full-view.c:475
+msgid "Desktop Only"
+msgstr ""
+
+#: src/bz-full-view.c:481
+msgid "Works on desktop, tablets, and phones"
+msgstr ""
+
+#: src/bz-full-view.c:482
+msgid "May not work on mobile devices"
+msgstr ""
+
+#: src/bz-full-view.c:493
 msgid "No URL"
 msgstr "Žádná URL"
 
-#: src/bz-full-view.c:309
+#: src/bz-full-view.c:511
 msgid ""
 "This application has a FLOSS license, meaning the source code can be audited "
 "for safety."
@@ -689,7 +1157,7 @@ msgstr ""
 "Tato aplikace má FLOSS licenci. To znamená že kód může být ověřen pro "
 "bezpečnost."
 
-#: src/bz-full-view.c:310
+#: src/bz-full-view.c:512
 msgid ""
 "This application has a proprietary license, meaning the source code is "
 "developed privately and cannot be audited by an independent third party."
@@ -697,227 +1165,411 @@ msgstr ""
 "Tato aplikace má proprietární licenci. To znamená že kód je vyvíjen v "
 "soukromý a nemůže být ověřen třetí stranou."
 
-#: src/bz-full-view.c:600
-#, c-format
-msgid "Version %s"
-msgstr "Verze %s"
+#: src/bz-full-view.c:519
+#, fuzzy
+msgid "More Apps"
+msgstr "Více přidaných"
 
-#: src/bz-full-view.c:625
-msgid "No details for this release"
-msgstr "Žádné informace o této verzi"
+#: src/bz-full-view.c:520
+#, c-format
+msgid "More Apps by %s"
+msgstr ""
+
+#: src/bz-full-view.c:527
+#, fuzzy
+msgid "Other Apps by this Developer"
+msgstr "Podpořit tohoto vývojáře"
+
+#: src/bz-full-view.c:529 src/bz-full-view.c:629
+#, c-format
+msgid "Other Apps by %s"
+msgstr ""
+
+#: src/bz-full-view.c:631
+#, fuzzy
+msgid "Other Apps"
+msgstr "Vyhledat Aplikace"
+
+#: src/bz-full-view.c:633
+#, fuzzy, c-format
+msgid "%d Application"
+msgid_plural "%d Applications"
+msgstr[0] "Sdílej tuto aplikaci"
+msgstr[1] "Sdílej tuto aplikaci"
+msgstr[2] "Sdílej tuto aplikaci"
+
+#: src/bz-full-view.c:972
+#, fuzzy
+msgid "Show Less"
+msgstr "Zobrazit Zkratky"
+
+#: src/bz-full-view.c:972
+msgid "Show More"
+msgstr "Zobrazit Zkratky"
+
+#: src/bz-hardware-support-dialog.blp:6 src/bz-hardware-support-dialog.blp:47
+#, fuzzy
+msgid "Hardware Support"
+msgstr "Podpořit"
+
+#: src/bz-hardware-support-dialog.c:69
+#, fuzzy
+msgid "Keyboard support"
+msgstr "_Klávesové Zkratky"
+
+#: src/bz-hardware-support-dialog.c:71
+msgid "Requires keyboards"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:72
+msgid "Recommends keyboards"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:73
+#, fuzzy
+msgid "Supports keyboards"
+msgstr "Podpořit tohoto vývojáře"
+
+#: src/bz-hardware-support-dialog.c:74
+msgid "Unknown support for keyboards"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:76
+#, fuzzy
+msgid "Mouse support"
+msgstr "Podpořit"
+
+#: src/bz-hardware-support-dialog.c:78
+msgid "Requires mice or pointing devices"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:79
+msgid "Recommends mice or pointing devices"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:80
+msgid "Supports mice or pointing devices"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:81
+msgid "Unknown support for mice or pointing devices"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:83
+msgid "Touchscreen support"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:85
+msgid "Requires touchscreens"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:86
+msgid "Recommends touchscreens"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:87
+#, fuzzy
+msgid "Supports touchscreens"
+msgstr "Podpořit tohoto vývojáře"
+
+#: src/bz-hardware-support-dialog.c:88
+msgid "Unknown support for touchscreens"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:192
+msgid "Mobile support"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:193
+msgid "Works on mobile devices"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:193
+msgid "May not work well on mobile devices"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:198
+msgid "Desktop support"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:199
+msgid "Works well on large screens"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:233
+#, c-format
+msgid "%s works best on specific hardware"
+msgstr ""
+
+#: src/bz-hardware-support-dialog.c:240
+#, c-format
+msgid "%s works on most devices"
+msgstr ""
 
 #: src/bz-inspector.blp:5
 msgid "Shuk Inspector"
 msgstr "Shuk Inspertor"
 
-#: src/bz-inspector.blp:22
+#: src/bz-inspector.blp:33
+msgid "Background Task Info:"
+msgstr ""
+
+#: src/bz-inspector.blp:43
+msgid "Enable Global Debug Mode"
+msgstr ""
+
+#: src/bz-inspector.blp:50
 msgid "Active Blocklists"
 msgstr "Aktivní Blokovací Seznamy"
 
-#: src/bz-inspector.blp:44
+#: src/bz-inspector.blp:67
 msgid "Active Curated-Configs"
 msgstr "Aktivní Nastavení Vybraného Obsahu"
 
-#: src/bz-inspector.blp:66
+#: src/bz-inspector.blp:85
 msgid "All Entry Groups"
 msgstr "Všechny Skupiny Vstupů"
 
-#: src/bz-inspector.blp:69
+#: src/bz-inspector.blp:93
 msgid "Filter..."
 msgstr "Filtrovat..."
 
-#: src/bz-inspector.blp:110
+#: src/bz-inspector.blp:134
 msgid "Decache and Inspect"
 msgstr "Decache and Inspect"
 
-#: src/bz-installed-page.blp:15
+#: src/bz-installed-page.blp:19
 msgid "No Flatpaks Installed"
 msgstr "Žádné Flatpaky Nejsou Nainstalované."
 
-#: src/bz-installed-page.blp:21 src/bz-window.blp:306 src/bz-window.blp:399
+#: src/bz-installed-page.blp:25 src/bz-window.blp:297
 msgid "Installed"
 msgstr "Nainstalované"
 
-#: src/bz-installed-page.blp:101
-msgid "Support this application"
-msgstr "Sdílet tuto aplikaci"
-
-#: src/bz-installed-page.blp:151 src/bz-transaction-view.blp:212
-#: src/bz-window.c:1090
-msgid "Remove"
-msgstr "Odstranit"
-
-#: src/bz-installed-page.blp:178
-msgid "More actions"
-msgstr "Další akce"
-
-#: src/bz-installed-page.blp:197
-msgid "Run this application"
-msgstr "Sdílej tuto aplikaci"
-
-#: src/bz-installed-page.blp:209
-msgid "Run"
-msgstr "Spustit"
-
-#: src/bz-installed-page.blp:221 src/bz-installed-page.blp:232
-msgid "View Store Page"
-msgstr "Otevřít Stránku Obchodu"
-
-#: src/bz-installed-page.c:649
+#: src/bz-installed-page.c:395
 #, fuzzy
 msgid "Choose an Installation"
 msgstr "Vyberte Instalaci"
 
-#: src/bz-installed-page.c:652
+#: src/bz-installed-page.c:398
 msgid ""
 "You have multiple versions of this app installed. Which one would you like "
 "to proceed with? "
 msgstr ""
-"Máte více verzí této aplikace nainstalované."
-"Se kterou chcete pokračovat?"
+"Máte více verzí této aplikace nainstalované.Se kterou chcete pokračovat?"
 
-#: src/bz-installed-page.c:656 src/bz-window.c:1067 src/bz-window.c:1089
+#: src/bz-installed-page.c:402 src/bz-window.c:1101 src/bz-window.c:1124
 msgid "Cancel"
 msgstr "Zrušit"
 
-#: src/bz-preferences-dialog.blp:9
+#: src/bz-license-dialog.blp:77
+msgid "Community Built"
+msgstr ""
+
+#: src/bz-license-dialog.blp:176
+msgid "Get Involved"
+msgstr ""
+
+#: src/bz-license-dialog.c:115
+msgid ""
+"This app is not developed in the open, so only its developers know how it "
+"works. It may be insecure in ways that are hard to detect, and it may change "
+"without oversight.\n"
+"\n"
+"You may not be able to contribute to this app."
+msgstr ""
+
+#: src/bz-license-dialog.c:124
+msgid ""
+"This app is developed in the open by an international community.\n"
+"\n"
+"You can participate and help make it even better."
+msgstr ""
+
+#: src/bz-license-dialog.c:135
+#, c-format
+msgid ""
+"This app is developed in the open by an international community, and "
+"released under the <a href=\"%s\">%s</a> license.\n"
+"\n"
+"You can participate and help make it even better."
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:11
 msgid "Preferences"
 msgstr "Předvolby"
 
-#: src/bz-preferences-dialog.blp:13
+#: src/bz-preferences-dialog.blp:15
+#, fuzzy
+msgid "Content Filters"
+msgstr "Obsah"
+
+#: src/bz-preferences-dialog.blp:18
+#, fuzzy
+msgid "Free Software Only"
+msgstr "Svobodný software"
+
+#: src/bz-preferences-dialog.blp:19
+#, fuzzy
+msgid "Hide proprietary applications when browsing and searching"
+msgstr "Skrýt propertiární aplikace z výsledků vyhledávání"
+
+#: src/bz-preferences-dialog.blp:23
+msgid "Flathub Results Only"
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:24
+#, fuzzy
+msgid ""
+"Limit search and browse results to applications only available on Flathub"
+msgstr "Limitovat výsledky vyhledávání na aplikace dostupné na Flathubu"
+
+#: src/bz-preferences-dialog.blp:28
+msgid "Hide EOL Apps"
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:29
+msgid "Hide apps which are no longer supported by their developers"
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:34 src/bz-window.blp:312
+msgid "Search"
+msgstr "Vyhledat"
+
+#: src/bz-preferences-dialog.blp:37
+#, fuzzy
+msgid "Delay Search Results"
+msgstr "Debouncing Výsledků Vyhledávání"
+
+#: src/bz-preferences-dialog.blp:38
+msgid "Improve results performance by debouncing search terms"
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:43
+#, fuzzy
+msgid "Installation"
+msgstr "Instalace"
+
+#: src/bz-preferences-dialog.blp:47
+msgid ""
+"Install apps for your user account only. Doesn't require administrator "
+"privileges."
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:52
 #, fuzzy
 msgid "Application Details"
 msgstr "Podrobnosti"
 
-#: src/bz-preferences-dialog.blp:16
-msgid "Git Forge Star Counts"
-msgstr "Počet Hvězd Git Forge"
-
-#: src/bz-preferences-dialog.blp:17
-msgid "Not having a GitHub access token may trigger rate limits"
-msgstr "Pokud nemáte Github acess token, můžte narazit na limity"
-
-#: src/bz-preferences-dialog.blp:22 src/bz-window.blp:43 src/bz-window.blp:58
-#: src/bz-window.blp:338
-msgid "Search"
-msgstr "Vyhledat"
-
-#: src/bz-preferences-dialog.blp:26
-msgid "Hide proprietary applications from search results"
-msgstr "Skrýt propertiární aplikace z výsledků vyhledávání"
-
-#: src/bz-preferences-dialog.blp:30
-msgid "Show Only Flathub Apps"
-msgstr "Zobrazit Pouze Flathub Aplikace"
-
-#: src/bz-preferences-dialog.blp:31
-msgid "Limit search results to applications available on Flathub"
-msgstr "Limitovat výsledky vyhledávání na aplikace dostupné na Flathubu"
-
-#: src/bz-preferences-dialog.blp:35
-msgid "Debounce Search Results"
-msgstr "Debouncing Výsledků Vyhledávání"
-
-#: src/bz-preferences-dialog.blp:36
-msgid "Wait for a brief pause to reduce system load"
-msgstr "Krátce vyčkejte ke snížení systémové zátěže"
-
-#: src/bz-preferences-dialog.blp:41
-msgid "Global Progress Bar"
-msgstr "Globální Ukazatel Postupu"
-
-#: src/bz-preferences-dialog.blp:44
-msgid "Theme"
-msgstr "Téma"
-
-#: src/bz-preferences-dialog.blp:45
-msgid "Choose a fun theme for the global progress bar!"
-msgstr "Vyberte vtipné téma pro globální ukazatel postupu!"
-
-#: src/bz-preferences-dialog.blp:48
-msgid "Accent Color"
-msgstr "Barva akcentu"
-
-#: src/bz-preferences-dialog.blp:49
-msgid "Pride Rainbow Flag"
-msgstr "Pride Vlajka"
-
-#: src/bz-preferences-dialog.blp:50
-msgid "Lesbian Pride Flag"
-msgstr "Lesbická Pride Vlajka"
-
-#: src/bz-preferences-dialog.blp:51
-msgid "Transgender Flag"
-msgstr "Transgender Vlajka"
-
-#: src/bz-preferences-dialog.blp:52
-msgid "Nonbinary Flag"
-msgstr "Nonbinary Vlajka"
-
-#: src/bz-preferences-dialog.blp:53
-msgid "Bisexual Flag"
-msgstr "Bisexual Vlajka"
-
-#: src/bz-preferences-dialog.blp:54
-msgid "Asexual Flag"
-msgstr "Asexual Vlajka"
-
 #: src/bz-preferences-dialog.blp:55
-msgid "Pansexual Flag"
-msgstr "Pansexual Vlajka"
+#, fuzzy
+msgid "Display Star Count"
+msgstr "Počet Hvězd Repozitáře"
 
 #: src/bz-preferences-dialog.blp:56
-msgid "Aromantic Flag"
-msgstr "Aromantic Vlajka"
+msgid "Show the star count of an application's source code repository"
+msgstr ""
 
-#: src/bz-preferences-dialog.blp:57
-msgid "Genderfluid Flag"
-msgstr "Genderfluid Vlajka"
+#: src/bz-preferences-dialog.blp:90
+msgid ""
+"Shuk can fetch and display the star count from an application's source code "
+"repository on a remote Git forge. \n"
+" For projects on GitHub, rate limits may cause them not to appear."
+msgstr ""
 
-#: src/bz-preferences-dialog.blp:58
-msgid "Polysexual Flag"
-msgstr "Polysexual Vlajka"
-
-#: src/bz-preferences-dialog.blp:59
-msgid "Omnisexual Flag"
-msgstr "Omnisexual Vlajka"
-
-#: src/bz-search-widget.blp:69
+#: src/bz-releases-dialog.blp:5 src/bz-releases-list.blp:26
 #, fuzzy
-msgid "Search Apps"
-msgstr "Vyhledat Aplikace"
+msgid "Version History"
+msgstr "Verze %s"
 
-#: src/bz-share-dialog.blp:13
-msgid "Share"
-msgstr "Sdílet"
+#: src/bz-releases-list.c:128
+#, c-format
+msgid "Version %s"
+msgstr "Verze %s"
 
-#: src/bz-share-dialog.c:62
+#: src/bz-releases-list.c:153
+msgid "No details for this release"
+msgstr "Žádné informace o této verzi"
+
+#: src/bz-rich-app-tile.blp:137
+#, fuzzy
+msgid "Stopped Receiving Updates"
+msgstr "Získávání položek"
+
+#: src/bz-rich-app-tile.blp:154
+msgid "Get"
+msgstr ""
+
+#: src/bz-search-widget.blp:105
+msgid "Search Apps, Games, Software"
+msgstr ""
+
+#: src/bz-search-widget.blp:149
+#, fuzzy
+msgid "Categories Unavailable"
+msgstr "Aktualizace k dispozici"
+
+#: src/bz-search-widget.blp:150
+msgid "Search for apps using the search bar above."
+msgstr ""
+
+#: src/bz-search-widget.blp:234
+#, fuzzy
+msgid "No Applications Found"
+msgstr "Žádné vybrané aplikace"
+
+#: src/bz-search-widget.c:241
+#, c-format
+msgid "No results found for \"%s\" in Flathub"
+msgstr ""
+
+#: src/bz-share-list.c:64
 msgid "Copied!"
 msgstr "Zkopírováno!"
 
-#: src/bz-share-dialog.c:106
+#: src/bz-share-list.c:116
 #, fuzzy
 msgid "Copy Link"
 msgstr "Kopírovat odkaz"
 
-#: src/bz-share-dialog.c:117
+#: src/bz-share-list.c:127
 msgid "Open Link"
 msgstr "Otevřít odkaz"
 
-#: src/bz-stats-dialog.blp:26
+#: src/bz-stats-dialog.blp:28
 msgid "Timeline"
 msgstr "Časová osa"
 
-#: src/bz-stats-dialog.blp:31
+#: src/bz-stats-dialog.blp:46
 #, fuzzy
 msgid "Installs:"
 msgstr "Instalovat"
 
-#: src/bz-stats-dialog.blp:37
+#: src/bz-stats-dialog.blp:55
 msgid "World"
 msgstr "Svět"
 
-#: src/bz-transaction-manager.c:1140
+#: src/bz-tag-list.c:96
+#, fuzzy
+msgid "No Results Found"
+msgstr "Žádné výsledky"
+
+#: src/bz-tag-list.c:108
+#, c-format
+msgid "Apps Tagged \"%s\""
+msgstr ""
+
+#: src/bz-tag-list.c:109
+#, fuzzy, c-format
+msgid "%d Applications"
+msgstr "Sdílej tuto aplikaci"
+
+#: src/bz-tag-list.c:124
+#, fuzzy
+msgid "Search failed"
+msgstr "Vyhledávání Blenderu"
+
+#: src/bz-transaction-manager.c:1132
 #, c-format
 msgid "Finished in %.02f seconds"
 msgstr "Dokončeno v %.02f sekundách"
@@ -935,7 +1587,7 @@ msgstr "Runtime"
 msgid "Install Size"
 msgstr "Velikost na disku"
 
-#: src/bz-transaction-view.blp:199 src/bz-window.blp:351
+#: src/bz-transaction-view.blp:199 src/bz-window.blp:345
 msgid "Update"
 msgstr "Aktualizace"
 
@@ -960,115 +1612,89 @@ msgstr "Aktualizace k dispozici"
 msgid ""
 "The following applications are eligible for updates. Would you like to "
 "install them?"
-msgstr ""
-"Následující aplikace mají aktualizace."
-"Přejete si je nainstalovat?"
+msgstr "Následující aplikace mají aktualizace.Přejete si je nainstalovat?"
 
 #: src/bz-update-dialog.c:134
 #, c-format
 msgid ""
 "%d runtimes and/or addons are eligible for updates. Would you like to "
 "install them?"
-msgstr ""
-"%d runtime a/nebo doplňky mají aktualizace."
-"Přejete si je nainstalovat?"
+msgstr "%d runtime a/nebo doplňky mají aktualizace.Přejete si je nainstalovat?"
 
 #: src/bz-update-dialog.c:142
 #, c-format
 msgid "Additionally, %d runtimes and/or addons will be updated."
 msgstr "Také následující %d runtime a/nebo dopňky budou aktualizované"
 
-#: src/bz-window.blp:80
+#: src/bz-window.blp:66
+msgid "Inspect UI Entry"
+msgstr ""
+
+#: src/bz-window.blp:73
+msgid "All Debug Actions"
+msgstr ""
+
+#: src/bz-window.blp:107
 msgid "Tasks"
 msgstr "Úlohy"
 
-#: src/bz-window.blp:99 src/bz-window.blp:418
-msgid "Toggle transaction sidebar"
-msgstr "Zobrazit/skrýt přehled translakcí"
-
-#: src/bz-window.blp:135
+#: src/bz-window.blp:162
 msgid "Stop Active Tasks"
 msgstr "Zastavit Aktivní Úlohy"
 
-#: src/bz-window.blp:143
+#: src/bz-window.blp:170
 #, fuzzy
 msgid "Clear History"
 msgstr "Historie verzí"
 
-#: src/bz-window.blp:159
+#: src/bz-window.blp:186
 msgid "No Tasks Yet"
 msgstr "Žádné úlohy"
 
-#: src/bz-window.blp:213 src/bz-window.blp:217
-msgid "Offline"
-msgstr "Offline"
-
-#: src/bz-window.blp:223
-msgid "Loading"
-msgstr "Načítání"
+#: src/bz-window.blp:257
+#, fuzzy
+msgid "Refreshing Store Content"
+msgstr "Obnovit"
 
 #: src/bz-window.blp:272
-msgid "Browse"
-msgstr "Prohlížet"
-
-#: src/bz-window.blp:282
-msgid "App View"
-msgstr "Aplikace"
-
-#: src/bz-window.blp:296 src/bz-window.blp:392
-msgid "Flathub"
-msgstr "Flathub"
-
-#: src/bz-window.blp:326
-msgid "Go Back"
-msgstr "Zpět"
-
-#: src/bz-window.blp:381
-msgid "View curated applications"
-msgstr "Zobraz vybrané aplikace"
-
-#: src/bz-window.blp:385
 msgid "Curated"
 msgstr "Vybrané"
 
-#: src/bz-window.blp:389
-msgid "View the latest on Flathub"
-msgstr "Zobrazit to nejnovější z Flathubu"
+#: src/bz-window.blp:285
+msgid "Flathub"
+msgstr "Flathub"
 
-#: src/bz-window.blp:396
-msgid "View installed applications"
-msgstr "Zobrazit nainstalované aplikace"
+#: src/bz-window.blp:329
+msgid "Sync"
+msgstr ""
 
-#: src/bz-window.blp:441
-msgid "Main Menu"
-msgstr "Hlavní Menu"
-
-#: src/bz-window.blp:475
-msgid "_Quit Service"
-msgstr "_Ukončit Službu"
-
-#: src/bz-window.blp:480
-#, fuzzy
-msgid "_Refresh Content"
-msgstr "Obnovit"
-
-#: src/bz-window.blp:485
-msgid "_Preferences"
-msgstr "Předvolby"
-
-#: src/bz-window.blp:490
-msgid "_Keyboard Shortcuts"
-msgstr "_Klávesové Zkratky"
-
-#: src/bz-window.blp:495
-msgid "_About Shuk"
-msgstr "_O Shuku"
-
-#: src/bz-window.blp:500
+#: src/bz-window.blp:464
 msgid "_Donate to Shuk ❤️"
 msgstr "_Podpořte Vývoj ❤️"
 
-#: src/bz-window.c:792
+#: src/bz-window.blp:471
+msgid "_Preferences"
+msgstr "Předvolby"
+
+#: src/bz-window.blp:476
+msgid "_Keyboard Shortcuts"
+msgstr "_Klávesové Zkratky"
+
+#: src/bz-window.blp:481
+msgid "_About Shuk"
+msgstr "_O Shuku"
+
+#: src/bz-window.blp:488
+#, fuzzy
+msgid "_Quit Shuk"
+msgstr "_O Shuku"
+
+#: src/bz-window.blp:497
+#, fuzzy
+msgid "Open Shuk Inspector"
+msgstr "Shuk Inspertor"
+
+#: src/bz-window.c:844
 msgid ""
 "The ability to inspect and install local .flatpak bundle files is coming "
 "soon! In the meantime, try running\n"
@@ -1084,33 +1710,37 @@ msgstr ""
 "\n"
 "v terminálu."
 
-#: src/bz-window.c:932
+#: src/bz-window.c:966
 msgid "Can't do that right now!"
 msgstr "Toto teď nelze provést!"
 
-#: src/bz-window.c:1061
+#: src/bz-window.c:1095
 #, fuzzy, c-format
 msgid "Install %s?"
 msgstr "Instalovat"
 
-#: src/bz-window.c:1064
+#: src/bz-window.c:1098
 msgid "May install additional shared components"
 msgstr "Může nainstalovat dodatečné sdílené komponenty"
 
-#: src/bz-window.c:1083
+#: src/bz-window.c:1117
 #, fuzzy, c-format
 msgid "Remove %s?"
 msgstr "Odstranit"
 
-#: src/bz-window.c:1086
-msgid "Settings & user data will be kept"
-msgstr "Nastavení a uživatelská data budou zachována"
+#: src/bz-window.c:1121
+#, c-format
+msgid ""
+"It will not be possible to use %s after it is uninstalled.\n"
+"\n"
+"Settings and user data will be kept."
+msgstr ""
 
-#: src/bz-window.c:1254
+#: src/bz-window.c:1286
 msgid "Resume Current Tasks"
 msgstr "Obnovit Aktivní Úlohy"
 
-#: src/bz-window.c:1260
+#: src/bz-window.c:1292
 msgid "Pause Current Tasks"
 msgstr "Pozastavit Aktivní Úlohy"
 
@@ -1154,241 +1784,3 @@ msgstr "Zobrazit Zkratky"
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Ukončit"
-
-#~ msgid "Calligraphy application page"
-#~ msgstr "Stránka aplikace Calligraphy"
-
-#~ msgid "Download graph for Blender"
-#~ msgstr "Graf stažení Blenderu"
-
-#~ msgid "Open this image in the default image viewer"
-#~ msgstr "Otevřít obrázek ve výchozím prohlížeči obrázků"
-
-#, fuzzy
-#~ msgid "Copy this image to the clipboard"
-#~ msgstr "Zkopírovat obrázek"
-
-#~ msgid "Categories"
-#~ msgstr "Kategorie"
-
-#, fuzzy
-#~ msgid "App Details"
-#~ msgstr "Podrobnosti"
-
-#~ msgid "License"
-#~ msgstr "Licence"
-
-#~ msgid "Download Statistics"
-#~ msgstr "Statistiky Stažení"
-
-#~ msgid "Show Downloads Over Time"
-#~ msgstr "Stažení za čas"
-
-#~ msgid "Remote repo name"
-#~ msgstr "Jméno remotu"
-
-#, c-format
-#~ msgid "%'d downloads in the last month"
-#~ msgstr "%'d stažení za poslední měsíc"
-
-#, fuzzy
-#~ msgid "Updated Size"
-#~ msgstr "Velikost aktualizace"
-
-#~ msgid "Freed Space"
-#~ msgstr "Uvolněné místo"
-
-#, fuzzy
-#~ msgid "Error Details"
-#~ msgstr "Podrobnosti chyby"
-
-#~ msgid "Transactions Will Appear Here"
-#~ msgstr "Translakce Se Zobrazí Zde"
-
-#~ msgid "Halt the execution of transactions"
-#~ msgstr "Zastavit přůběh translakcí"
-
-#~ msgid "Clear all finished transactions"
-#~ msgstr "Vymazat všechny dokončené translakce"
-
-#~ msgid "Up to date!"
-#~ msgstr "Vše je aktualizované"
-
-#~ msgid "Confirm Action"
-#~ msgstr "Potvrď akci"
-
-#, c-format
-#~ msgid ""
-#~ "You are about to remove the following Flatpak:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Are you sure?"
-#~ msgstr ""
-#~ "Budou se odstraňovat následující Flatpaky:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Jste si jistý?"
-
-#, c-format
-#~ msgid ""
-#~ "You are about to install the following Flatpak:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Are you sure?"
-#~ msgstr ""
-#~ "Budou se instalovat následující Flatpaky:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Jste si jistý?"
-
-#~ msgid "Resume the execution of transactions"
-#~ msgstr "Obnov prováděné translakce"
-
-#~ msgid "Pause the execution of transactions"
-#~ msgstr "Pozastav prováděné translakce"
-
-#~ msgid "Downloads Over Time"
-#~ msgstr "Stažení za čas"
-
-#~ msgid "Apps Of The Week"
-#~ msgstr "Aplikace týdne"
-
-#~ msgid "Show More"
-#~ msgstr "Zobrazit Zkratky"
-
-#, fuzzy
-#~ msgctxt "Project URL Type"
-#~ msgid "VCS Browser"
-#~ msgstr "VCS Prohlížeč"
-
-#, c-format
-#~ msgid "Released %x"
-#~ msgstr "Vydáno %x"
-
-#~ msgid "Full Application View"
-#~ msgstr "Plné zobrazení aplikace"
-
-#~ msgid "Change what content is shown when viewing applications"
-#~ msgstr "Změnit jaký obsah je zobrazen při prohlížení aplikací"
-
-#~ msgid ""
-#~ "If you do not have an access token, turning this setting on may cause "
-#~ "GitHub to eventually rate limit you."
-#~ msgstr ""
-#~ "Pokud nemáte přístupový token, zapínání tohoto nastavení může způsobit že "
-#~ "dosáhnete přístupového limitu (omezení) Githubu"
-
-#~ msgid "Type to filter"
-#~ msgstr "Pište pro filtrování"
-
-#~ msgid "Exclude results with proprietary licenses"
-#~ msgstr "Skrýt výsledky s proprietárními licencemi"
-
-#~ msgid "Exclude results not originating from Flathub"
-#~ msgstr "Skrýt výsledky mimo Flathub"
-
-#~ msgid "Advanced"
-#~ msgstr "Pokročilé"
-
-#~ msgid "Open this link externally"
-#~ msgstr "Otevřít externě"
-
-#~ msgid "Minimize Lower Bound"
-#~ msgstr "Minimalizuj dolní hranici"
-
-#~ msgid "Maximize Upper Bound"
-#~ msgstr "Maximalizuj horní hranici"
-
-#, c-format
-#~ msgid "Received %'d entries out of %'d (%0.1f seconds elapsed)"
-#~ msgstr "Získáno %'d položek z celkových %'d (%0.1f sekund uplynulo)"
-
-#~ msgid "Open in Image Viewer"
-#~ msgstr "Otevřít v prohlížeči obrázků"
-
-#~ msgid "VCS Forge Star Count"
-#~ msgstr "Počet Hvězd VCS Forge"
-
-#~ msgid "This application does not provide a donation link"
-#~ msgstr "Tato aplikace nemá odkaz na stránku s dary"
-
-#~ msgid "Edit Permissions"
-#~ msgstr "Správce oprávnění"
-
-#, c-format
-#~ msgid ""
-#~ "\"%s\" does not provide a donations link. This does not mean you cannot "
-#~ "support them! Try looking at their <a href=\"%s\">project page</a> for "
-#~ "more information."
-#~ msgstr ""
-#~ "\"%s\" nemá odkaz na stránku s dary. To znamená že je nemůžete podpořit! "
-#~ "Zkuste se podívat na jejich <a href=\"%s\">webové stránky</a> pro více "
-#~ "informací."
-
-#, c-format
-#~ msgid ""
-#~ "\"%s\" does not provide a donations link. This does not mean you cannot "
-#~ "support them! Try finding their project page for more information."
-#~ msgstr ""
-#~ "\"%s\" nemá odkaz na stránku s dary. To znamená že je nemůžete podpořit! "
-#~ "Zkuste najít jejich webovou stránku pro více infomací."
-
-#~ msgid "Installing"
-#~ msgstr "Instalace"
-
-#~ msgid "Updating"
-#~ msgstr "Aktualizace"
-
-#~ msgid "Removing"
-#~ msgstr "Odinstalace"
-
-#~ msgid "Show Animated Background"
-#~ msgstr "Ukázat animované pozadí"
-
-#~ msgid "Whether to show the animated icon background on the home page"
-#~ msgstr "Zda se mají na domovské stránce zobrazovat animované pozadí ikony"
-
-#~ msgid ""
-#~ "The number of downloads in the last 30 days. Click to view this "
-#~ "application's download statistics."
-#~ msgstr ""
-#~ "Počet staženích v posledních 30 dnech. Klikni pro zobrazení statistiky "
-#~ "stažení aplikace."
-
-#~ msgid "Support this developer"
-#~ msgstr "Podpořit tohoto vývojáře"
-
-#~ msgid "How the application looks"
-#~ msgstr "Jak aplikace vypadá"
-
-#~ msgid "Appearance"
-#~ msgstr "Vzhled"
-
-#~ msgid "Show animated background"
-#~ msgstr "Zobrazit animované pozadí"
-
-#~ msgid "Keep the summary shorter, between 10 and 35 characters"
-#~ msgstr "Nechej schnutí krátké, mezi 10 až 35 znaky"
-
-#~ msgid "No description"
-#~ msgstr "Bez popisu"
-
-#~ msgid "Main Shuk window showing Blender"
-#~ msgstr "Hlavní okno Shuku ukazující Blender"
-
-#~ msgid "BzInstalledPage"
-#~ msgstr "BzInstalledPage"
-
-#~ msgid "Match using regular expressions"
-#~ msgstr "Použít regulérní výrazy"
-
-#~ msgid "Hide filtering and sorting behind a crossfade effect"
-#~ msgstr "Skrýt filtrování a řazení za efekt prolínání"

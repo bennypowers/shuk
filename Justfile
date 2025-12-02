@@ -80,4 +80,40 @@ fix:
     echo "Checking syntax: Justfile"
     {{ just }} --unstable --fmt -f Justfile || { exit 1; }
 
+# Update translation (.po) files from source code
+update-po:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd po
+    # Generate .pot template from source files
+    xgettext --files-from=POTFILES.in \
+        --directory=.. \
+        --output=shuk.pot \
+        --from-code=UTF-8 \
+        --add-comments \
+        --keyword=_ \
+        --keyword=N_ \
+        --keyword=C_:1c,2 \
+        --keyword=NC_:1c,2 \
+        --package-name=shuk \
+        --msgid-bugs-address=''
+    # Update all .po files
+    for po in *.po; do
+        echo "Updating $po..."
+        msgmerge --update --backup=none "$po" shuk.pot
+    done
+    echo "✓ Translation files updated"
+
+# Clean obsolete entries from .po files
+clean-po:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd po
+    for po in *.po; do
+        echo "Cleaning $po..."
+        msgattrib --no-obsolete --output-file="$po.tmp" "$po"
+        mv "$po.tmp" "$po"
+    done
+    echo "✓ Obsolete entries removed"
+
 update-flatpak:

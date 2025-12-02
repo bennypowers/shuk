@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shuk\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-24 17:31+0900\n"
+"POT-Creation-Date: 2025-12-02 22:39+0200\n"
 "PO-Revision-Date: 2025-11-24 17:32+0900\n"
 "Last-Translator: camegone <hoge_huga@example.com>\n"
 "Language-Team: Japanese <kde-i18n-doc@kde.org>\n"
@@ -19,17 +19,17 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.8\n"
 
-#: data/dev.bennypowers.Shuk.desktop.in:3
+#: data/dev.bennypowers.Shuk.desktop.in:2
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:7 src/bz-window.blp:5
-#: src/bz-window.blp:234
+#: src/bz-window.blp:233
 msgid "Shuk"
 msgstr "Shuk"
 
-#: data/dev.bennypowers.Shuk.desktop.in:4
+#: data/dev.bennypowers.Shuk.desktop.in:3
 msgid "Add, remove or update flatpak software on this computer"
 msgstr "flatpakのソフトウェアをこのコンピューターに追加、削除します"
 
-#: data/dev.bennypowers.Shuk.desktop.in:10
+#: data/dev.bennypowers.Shuk.desktop.in:9
 msgid "GTK;System;PackageManager;Discover;Flatpak;Software;Store;"
 msgstr ""
 
@@ -76,19 +76,23 @@ msgid "Add a delay before searching to prevent instant replies while typing"
 msgstr ""
 "入力してから検索されるまでに遅延を設け、即座に結果が表示されないようにする"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:45
-msgid "Global Progress Bar Theme"
-msgstr "全体のプログレスバーのテーマ"
+#: data/dev.bennypowers.Shuk.gschema.xml:31 src/bz-preferences-dialog.blp:46
+#, fuzzy
+msgid "Prefer User Installation"
+msgstr "インストールの選択"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:46
-msgid "Describes the look of the global progress bar"
-msgstr "全体のプログレスバーの見た目を変更する"
+#: data/dev.bennypowers.Shuk.gschema.xml:32
+msgid ""
+"When installing new applications, prefer user installation over system-wide "
+"installation. User installations don't require administrator privileges and "
+"are isolated to your user account."
+msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:50
+#: data/dev.bennypowers.Shuk.gschema.xml:36
 msgid "Saved Window Dimensions"
 msgstr "保存したウィンドウサイズ"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:51
+#: data/dev.bennypowers.Shuk.gschema.xml:37
 msgid "The window dimensions to be used by the next Shuk window"
 msgstr "次回 Shuk のウィンドウを表示する時に使用されるウィンドウの寸法"
 
@@ -110,9 +114,9 @@ msgid ""
 "Shuk features a \"curated\" tab that can be configured by distributors to "
 "allow for a more localized experience."
 msgstr ""
-"Linux のデスクトップを開発している開発者たちを支援することは重要です。Shuk "
-"ではディストリビューターが管理できる「特選アプリ」タブによってユーザーの体験"
-"を最適化することを可能にします。"
+"Linux のデスクトップを開発している開発者たちを支援することは重要です。Shuk で"
+"はディストリビューターが管理できる「特選アプリ」タブによってユーザーの体験を"
+"最適化することを可能にします。"
 
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:54
 msgid "The home page displaying Flathub apps"
@@ -130,253 +134,38 @@ msgstr "検索ページ"
 msgid "Category page"
 msgstr "カテゴリーページ"
 
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:74
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:85
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:98
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:108
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:120
-msgid "This release comes with the following improvements:"
-msgstr "このリリースには以下の改善点が含まれています:"
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:73
+msgid "Shuk 0.5.10 - Initial hard fork from Bazaar"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:75
+msgid "Forked from Bazaar 0.5.10 by Adam Masciola"
+msgstr ""
 
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:76
-msgid ""
-"Add \"hide-eol\" preferences option to prevent Shuk from showing end-of-"
-"life applications or applications which depend on end-of-life runtimes"
+msgid "Renamed to Shuk with app ID dev.bennypowers.Shuk"
 msgstr ""
 
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:77
-msgid "Fix global progress bar theme sometimes not syncing with preferences"
+msgid "All Bazaar functionality preserved"
 msgstr ""
 
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:78
-msgid "Show version next to addon name in the addons dialog"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:87
-msgid "Add \"On the go\" section and mobile cateogry"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:88
-msgid "Greatly decrease reported memory usage"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:89
-msgid "Rework search UI"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:90
-msgid "Rework page stack navigation"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:91
-msgid "Change screenshot dialog to page"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:100
-msgid "Fix slow/inconsistent image loading"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:101
-msgid "Fix context row in full view"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:110
-msgid "Rework full view layout"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:111
-msgid "Improve progress bar theme selection"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:112
-msgid "Reduce quantity and improve quality of search results"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:113
-msgid "Allow the application window to fit on mobile screen sizes"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:122
-msgid "Add interactive screenshot dialog"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:123
-msgid "Fix empty update dialogs"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:124
-msgid "Greatly improve look of app description rendering"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:125
-msgid "Add pending state to the global progress bar"
-msgstr "全体のプログレスバーに中止の状態を追加しました"
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:126
-msgid "Add featured apps carousel"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:133
-msgid "More improvements:"
-msgstr "改善点:"
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:135
-msgid "Improve design of transaction dialog"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:136
-msgid "Update remove button pulse effect and comet size curve"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:137
-msgid "Reap and reload cached textures after a day"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:138
-msgid "Eliminate some crashes caused by race conditions"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:139
-msgid "Change preferences group to context bar in full view"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:140
-msgid "Switch side panels to sidebars and use flat header bar designs"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:141
-msgid "Add really useful app size dialog :)"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:148
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:160
-msgid "Some improvements:"
-msgstr "改善点:"
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:150
-msgid ""
-"Make the global progress bar customizable with pride flags! Check preferences"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:151
-msgid "Add a new world map page to the download statistics dialog"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:152
-msgid ""
-"Allow clicking on entries on transaction sidebar to navigate to the original "
-"store page"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:153
-msgid "Add Alexander Vanhee to the developer credits"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:162
-msgid "Overhaul download history graph; make it interactive"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:163
-msgid "Smarter \"back\" functionality"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:164
-msgid "Hide bottom bar more often on small window sizes"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:165
-msgid ""
-"Make \"light-banner\" and \"dark-banner\" keys available to curated configs"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:172
-msgid "This release includes:"
-msgstr "今回のリリースに含まれる変更:"
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:174
-msgid "553d041 * chore(po): update Ukrainian translation (#408)"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:175
-msgid "711732a * Rework Version History (#407)"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:176
-msgid ""
-"d2d3771 * Calculate detailed app tiles text color based on luminance of "
-"background accent color (#405)"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:177
-msgid "3787e6e * Save window size in gsettings"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:178
-msgid "18ba76c * AsyncTexture: increase HTTP timeout to 5 seconds"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:179
-msgid "980f752 * SearchWidget: prevent invalid item selection"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:180
-msgid "ab95593 * Add installed icons to app tiles (#404)"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:181
-msgid "203754b * (UI) Improve visiblility of add-on feature (#403)"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:182
-msgid "069ce61 * fix installed page list outline ring (#402)"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:183
-msgid ""
-"da9f7b8 * (UX) Refine the Flathub views to be denser and have less partial "
-"lines (#401)"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:184
-msgid "a6939ba * fix(po): fix Ukrainian translation (#400)"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:185
-msgid "35c9611 * decrease app-tile description width reqs"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:186
-msgid "6098be7 * chore(po): update Polish translation (#397)"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:187
-msgid "2944d1e * change per section limit to 12 from 9 (#396)"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:188
-msgid "0b04284 * Update Japanese Translation (#394)"
-msgstr ""
-
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:189
-msgid "fa60f4f * Move to brand new shiny Adw.ShortcutsDialog (#395)"
-msgstr ""
-
-#: src/bz-addons-dialog.blp:14 src/bz-full-view.blp:696
+#: src/bz-addons-dialog.blp:14 src/bz-full-view.blp:668
 msgid "Manage Add-ons"
 msgstr "アドオンを管理する"
 
-#: src/bz-addons-dialog.c:90 src/bz-full-view.blp:536
-#: src/bz-transaction-view.blp:212 src/bz-window.c:1100
+#: src/bz-addons-dialog.c:90 src/bz-full-view.blp:505
+#: src/bz-transaction-view.blp:212 src/bz-window.c:1125
 msgid "Remove"
 msgstr "削除する"
 
-#: src/bz-addons-dialog.c:95 src/bz-full-view.blp:304 src/bz-full-view.blp:523
-#: src/bz-transaction-view.blp:186 src/bz-window.c:1077
+#: src/bz-addons-dialog.c:95 src/bz-full-view.blp:277 src/bz-full-view.blp:492
+#: src/bz-transaction-view.blp:186 src/bz-window.c:1102
 msgid "Install"
 msgstr "インストール"
 
 #: src/bz-age-rating-dialog.blp:7 src/bz-age-rating-dialog.blp:50
-#: src/bz-full-view.c:362 src/bz-full-view.c:369
+#: src/bz-full-view.c:385 src/bz-full-view.c:392
 msgid "Age Rating"
 msgstr "年齢レーティング"
 
@@ -656,7 +445,7 @@ msgid "%s • %s"
 msgstr ""
 
 #. Translators: Age rating format, e.g. "12+" for ages 12 and up
-#: src/bz-age-rating-dialog.c:752 src/bz-full-view.c:352
+#: src/bz-age-rating-dialog.c:752 src/bz-full-view.c:375
 #, c-format
 msgid "%d+"
 msgstr ""
@@ -754,7 +543,7 @@ msgstr "Wikipedia のサイズに対する割合"
 msgid "Without any media"
 msgstr "画像や音声などを除いたサイズ"
 
-#: src/bz-application.c:493
+#: src/bz-application.c:556
 msgid ""
 "This functionality is currently disabled. It is recommended you download and "
 "install Flatseal to manage app permissions."
@@ -762,34 +551,34 @@ msgstr ""
 "この機能は現在無効になっています。アプリの権限を管理するためには、Flatseal を"
 "インストールすることを推奨します。"
 
-#: src/bz-application.c:558
+#: src/bz-application.c:638
 msgctxt "About Dialog Developer Credit"
 msgid "Adam Masciola <kolunmi@posteo.net>"
 msgstr ""
 
-#: src/bz-application.c:559
+#: src/bz-application.c:639
 msgctxt "About Dialog Developer Credit"
 msgid "Alexander Vanhee"
 msgstr ""
 
-#: src/bz-application.c:581
+#: src/bz-application.c:661
 msgid "Adam Masciola"
 msgstr ""
 
 #. Translators: Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
-#: src/bz-application.c:584
+#: src/bz-application.c:664
 msgid "translator-credits"
 msgstr "camegone, 2025"
 
-#: src/bz-application.c:1234
+#: src/bz-application.c:788
 msgid "Performing setup..."
 msgstr "セットアップの実行中..."
 
-#: src/bz-application.c:1265 src/bz-application.c:1274
+#: src/bz-application.c:817 src/bz-application.c:826
 msgid "Set Up Flathub"
 msgstr "Flathub をセットアップする"
 
-#: src/bz-application.c:1268
+#: src/bz-application.c:820
 msgid ""
 "Flathub is not set up on this system. You will not be able to browse and "
 "install applications in Shuk if its unavailable.\n"
@@ -800,25 +589,25 @@ msgstr ""
 "い場合、アプリを検索したりインストールすることができません。 あなたは引き続"
 "き Shuk でインストール済みのアプリを検索したり削除することができます。"
 
-#: src/bz-application.c:1273 src/bz-update-dialog.blp:6
+#: src/bz-application.c:825 src/bz-update-dialog.blp:6
 msgid "Later"
 msgstr "後で"
 
-#: src/bz-application.c:1629
+#: src/bz-application.c:1225
 msgid "Synchronizing..."
 msgstr "同期中..."
 
-#: src/bz-application.c:1768
+#: src/bz-application.c:1364
 #, c-format
 msgid "Receiving %d entries..."
 msgstr "%d 件のエントリを受信中..."
 
-#: src/bz-application.c:1773
+#: src/bz-application.c:1369
 msgid "Checking for updates..."
 msgstr "更新を確認中..."
 
 #: src/bz-curated-view.blp:11 src/bz-flathub-page.blp:19
-#: src/bz-full-view.blp:53 src/bz-installed-page.blp:15 src/bz-window.blp:183
+#: src/bz-full-view.blp:54 src/bz-installed-page.blp:15 src/bz-window.blp:182
 msgid "Empty"
 msgstr "空"
 
@@ -846,6 +635,41 @@ msgstr "オフライン"
 #: src/bz-curated-view.blp:39 src/bz-flathub-page.blp:40
 msgid "Browser"
 msgstr "ブラウザー"
+
+#: src/bz-developer-badge.c:131
+#, fuzzy
+msgid "Developer information not available."
+msgstr "年齢レーティングの情報がありません"
+
+#: src/bz-developer-badge.c:137 src/bz-developer-badge.c:151
+#, c-format
+msgid ""
+"The ownership of the %s app ID has not been verified and it may be a "
+"community package."
+msgstr ""
+
+#: src/bz-developer-badge.c:155
+#, c-format
+msgid ""
+"The ownership of the %s app ID has been manually verified by the Flathub "
+"team."
+msgstr ""
+
+#: src/bz-developer-badge.c:161
+#, c-format
+msgid ""
+"The ownership of the %s app ID has been verified by <b>%s</b> on <b>%s</b>."
+msgstr ""
+
+#: src/bz-developer-badge.c:168
+#, c-format
+msgid "The ownership of the %s app ID has been verified using %s."
+msgstr ""
+
+#: src/bz-developer-badge.c:172
+#, c-format
+msgid "The ownership of the %s app ID has been verified."
+msgstr ""
 
 #: src/bz-entry-inspector.blp:5
 msgid "Entry Inspector"
@@ -875,171 +699,165 @@ msgstr "コピーして閉じる"
 msgid "App of the Day"
 msgstr "今日のアプリ"
 
-#: src/bz-flathub-category-section.c:134 src/bz-search-widget.c:330
-#: src/bz-tag-list.c:110
-#, c-format
-msgid "%d applications"
-msgstr "アプリケーション総数: %d"
-
-#: src/bz-flathub-category.c:66
+#: src/bz-flathub-category.c:78
 msgid "Audio & Video"
 msgstr "映像や音楽"
 
-#: src/bz-flathub-category.c:66
+#: src/bz-flathub-category.c:78
 msgid "Media"
 msgstr "メディア"
 
-#: src/bz-flathub-category.c:66
+#: src/bz-flathub-category.c:78
 msgid "More Audio & Video"
 msgstr "映像や音楽をもっと見る"
 
-#: src/bz-flathub-category.c:67
+#: src/bz-flathub-category.c:79
 msgid "Developer Tools"
 msgstr "開発ツール"
 
-#: src/bz-flathub-category.c:67
+#: src/bz-flathub-category.c:79
 msgid "Develop"
 msgstr "開発"
 
-#: src/bz-flathub-category.c:67
+#: src/bz-flathub-category.c:79
 msgid "More Developer Tools"
 msgstr "開発ツールをもっと見る"
 
-#: src/bz-flathub-category.c:68
+#: src/bz-flathub-category.c:80
 msgid "Education"
 msgstr "教育"
 
-#: src/bz-flathub-category.c:68
+#: src/bz-flathub-category.c:80
 msgid "Learn"
 msgstr "学ぶ"
 
-#: src/bz-flathub-category.c:68
+#: src/bz-flathub-category.c:80
 msgid "More Education"
 msgstr "教育アプリをもっと見る"
 
-#: src/bz-flathub-category.c:69
+#: src/bz-flathub-category.c:81
 msgid "Gaming"
 msgstr "ゲーム"
 
-#: src/bz-flathub-category.c:69
+#: src/bz-flathub-category.c:81
 msgid "Play"
 msgstr "遊ぶ"
 
-#: src/bz-flathub-category.c:69
+#: src/bz-flathub-category.c:81
 msgid "More Gaming"
 msgstr "ゲームをもっと見る"
 
-#: src/bz-flathub-category.c:70
+#: src/bz-flathub-category.c:82
 msgid "Graphics & Photography"
 msgstr "画像や写真"
 
-#: src/bz-flathub-category.c:70
+#: src/bz-flathub-category.c:82
 msgid "Create"
 msgstr "創作する"
 
-#: src/bz-flathub-category.c:70
+#: src/bz-flathub-category.c:82
 msgid "More Graphics & Photography"
 msgstr "画像や写真関連のアプリをもっと見る"
 
-#: src/bz-flathub-category.c:71
+#: src/bz-flathub-category.c:83
 msgid "Networking"
 msgstr "ネットワーク"
 
-#: src/bz-flathub-category.c:71
+#: src/bz-flathub-category.c:83
 msgid "Internet"
 msgstr "インターネット"
 
-#: src/bz-flathub-category.c:71
+#: src/bz-flathub-category.c:83
 msgid "More Networking"
 msgstr "ネットワーク関連のアプリをもっと見る"
 
-#: src/bz-flathub-category.c:72
+#: src/bz-flathub-category.c:84
 msgid "Productivity"
 msgstr "生産性向上"
 
-#: src/bz-flathub-category.c:72
+#: src/bz-flathub-category.c:84
 msgid "Work"
 msgstr "働く"
 
-#: src/bz-flathub-category.c:72
+#: src/bz-flathub-category.c:84
 msgid "More Productivity"
 msgstr "生産性向上アプリをもっと見る"
 
-#: src/bz-flathub-category.c:73
+#: src/bz-flathub-category.c:85
 msgid "Science"
 msgstr "科学"
 
-#: src/bz-flathub-category.c:73
+#: src/bz-flathub-category.c:85
 msgid "More Science"
 msgstr "科学アプリをもっと見る"
 
-#: src/bz-flathub-category.c:74
+#: src/bz-flathub-category.c:86
 msgid "System"
 msgstr "システム"
 
-#: src/bz-flathub-category.c:74
+#: src/bz-flathub-category.c:86
 msgid "More System"
 msgstr "システムアプリをもっと見る"
 
-#: src/bz-flathub-category.c:75
+#: src/bz-flathub-category.c:87
 msgid "Utilities"
 msgstr "便利ツール"
 
-#: src/bz-flathub-category.c:75
+#: src/bz-flathub-category.c:87
 msgid "Tools"
 msgstr "ツール"
 
-#: src/bz-flathub-category.c:75
+#: src/bz-flathub-category.c:87
 msgid "More Utilities"
 msgstr "便利ツールをもっと見る"
 
-#: src/bz-flathub-category.c:76 src/bz-flathub-page.blp:110
+#: src/bz-flathub-category.c:88 src/bz-flathub-page.blp:110
 #: src/bz-flathub-page.blp:143
 msgid "Trending"
 msgstr "話題のアプリ"
 
-#: src/bz-flathub-category.c:76
+#: src/bz-flathub-category.c:88
 msgid "More Trending"
 msgstr "話題のアプリをもっと見る"
 
-#: src/bz-flathub-category.c:77 src/bz-flathub-page.blp:116
+#: src/bz-flathub-category.c:89 src/bz-flathub-page.blp:116
 #: src/bz-flathub-page.blp:176
 msgid "Popular"
 msgstr "人気のアプリ"
 
-#: src/bz-flathub-category.c:77
+#: src/bz-flathub-category.c:89
 msgid "More Popular"
 msgstr "人気アプリをもっと見る"
 
-#: src/bz-flathub-category.c:78 src/bz-flathub-page.blp:165
+#: src/bz-flathub-category.c:90 src/bz-flathub-page.blp:165
 msgid "Recently Added"
 msgstr "最近追加されたアプリ"
 
-#: src/bz-flathub-category.c:78 src/bz-flathub-page.blp:122
+#: src/bz-flathub-category.c:90 src/bz-flathub-page.blp:122
 msgid "New"
 msgstr "新しいアプリ"
 
-#: src/bz-flathub-category.c:78
+#: src/bz-flathub-category.c:90
 msgid "More New"
 msgstr "新着アプリをもっと見る"
 
-#: src/bz-flathub-category.c:79 src/bz-flathub-page.blp:154
+#: src/bz-flathub-category.c:91 src/bz-flathub-page.blp:154
 msgid "Recently Updated"
 msgstr "最近更新されたアプリ"
 
-#: src/bz-flathub-category.c:79 src/bz-flathub-page.blp:128
+#: src/bz-flathub-category.c:91 src/bz-flathub-page.blp:128
 msgid "Updated"
 msgstr "更新されたアプリ"
 
-#: src/bz-flathub-category.c:79
+#: src/bz-flathub-category.c:91
 msgid "More Updated"
 msgstr "更新されたものをもっと見る"
 
-#: src/bz-flathub-category.c:80
+#: src/bz-flathub-category.c:92
 msgid "Mobile"
 msgstr "モバイル"
 
-#: src/bz-flathub-category.c:80
+#: src/bz-flathub-category.c:92
 msgid "More Mobile"
 msgstr "モバイル対応アプリをもっと見る"
 
@@ -1068,137 +886,142 @@ msgstr ""
 msgid "Search Apps"
 msgstr "アプリ検索"
 
-#: src/bz-flathub-page.blp:264
+#: src/bz-flathub-page.blp:261
 msgid "On the Go"
 msgstr "どこでも一緒"
 
-#: src/bz-flathub-page.blp:276
+#: src/bz-flathub-page.blp:273
 msgid "Apps for your Linux phones and tablets"
 msgstr "Linux フォンやタブレット向けのアプリ"
 
-#: src/bz-flathub-page.blp:287
+#: src/bz-flathub-page.blp:284
 msgid "More Mobile Apps"
 msgstr "モバイル対応アプリをもっと見る"
 
-#: src/bz-flathub-page.blp:322
+#: src/bz-flathub-page.blp:319
 msgid "More Mobile apps"
 msgstr "モバイル対応アプリをもっと見る"
 
-#: src/bz-flathub-page.c:204
-msgid "Mobile Apps"
-msgstr "モバイル対応アプリ"
+#: src/bz-flathub-page.blp:379
+msgid "We​ ♥​ Games"
+msgstr ""
 
-#: src/bz-flatpak-entry.c:572
+#: src/bz-flathub-page.blp:392
+msgid "Games and apps to run your favorite titles"
+msgstr ""
+
+#: src/bz-flathub-page.blp:426
+#, fuzzy
+msgid "More Games"
+msgstr "ゲームをもっと見る"
+
+#: src/bz-flatpak-entry.c:574
 msgctxt "Project URL Type"
 msgid "Flathub Page"
 msgstr "Flathub ページ"
 
-#: src/bz-flatpak-entry.c:593
+#: src/bz-flatpak-entry.c:595
 msgctxt "Project URL Type"
 msgid "Project Website"
 msgstr "プロジェクトのウェブサイト"
 
-#: src/bz-flatpak-entry.c:597
+#: src/bz-flatpak-entry.c:599
 msgctxt "Project URL Type"
 msgid "Issue Tracker"
 msgstr "バグトラッカー"
 
-#: src/bz-flatpak-entry.c:601
+#: src/bz-flatpak-entry.c:603
 msgctxt "Project URL Type"
 msgid "FAQ"
 msgstr "よくある質問"
 
-#: src/bz-flatpak-entry.c:605
+#: src/bz-flatpak-entry.c:607
 msgctxt "Project URL Type"
 msgid "Help"
 msgstr "ヘルプ"
 
-#: src/bz-flatpak-entry.c:609
+#: src/bz-flatpak-entry.c:611
 msgctxt "Project URL Type"
 msgid "Donate"
 msgstr "寄付"
 
-#: src/bz-flatpak-entry.c:615
+#: src/bz-flatpak-entry.c:617
 msgctxt "Project URL Type"
 msgid "Translate"
 msgstr "翻訳"
 
-#: src/bz-flatpak-entry.c:619
+#: src/bz-flatpak-entry.c:621
 msgctxt "Project URL Type"
 msgid "Contact"
 msgstr "連絡先"
 
-#: src/bz-flatpak-entry.c:623
+#: src/bz-flatpak-entry.c:625
 msgctxt "Project URL Type"
 msgid "Source Code"
 msgstr "ソースコード"
 
-#: src/bz-flatpak-entry.c:629
+#: src/bz-flatpak-entry.c:631
 msgctxt "Project URL Type"
 msgid "Contribute"
 msgstr "貢献する"
 
-#: src/bz-full-view.blp:20 src/bz-window.blp:126 src/bz-window.blp:368
+#: src/bz-full-view.blp:21 src/bz-window.blp:126 src/bz-window.blp:379
 msgid "Toggle transaction sidebar"
 msgstr "ダウンロードのサイドバーを表示/非表示"
 
-#: src/bz-full-view.blp:43 src/bz-window.blp:391
+#: src/bz-full-view.blp:44 src/bz-window.blp:401
 msgid "Main Menu"
 msgstr "メインメニュー"
 
-#: src/bz-full-view.blp:57
+#: src/bz-full-view.blp:58
 msgid "No Results"
 msgstr "結果無し"
 
-#: src/bz-full-view.blp:58
+#: src/bz-full-view.blp:59
 msgid "Try a different search query"
 msgstr "別の語句で検索してみてください"
 
-#: src/bz-full-view.blp:64 src/bz-window.blp:193
+#: src/bz-full-view.blp:65 src/bz-window.blp:192
 msgid "Content"
 msgstr "内容"
 
 #: src/bz-full-view.blp:211
-msgid "Verified by the original developers"
-msgstr "オリジナルの開発者によって検証済みです"
-
-#: src/bz-full-view.blp:238
 msgid "Support"
 msgstr "支援する"
 
-#: src/bz-full-view.blp:258
+#: src/bz-full-view.blp:231
 msgid "Repository Star Count"
 msgstr "リポジトリーのスター数"
 
-#: src/bz-full-view.blp:288 src/bz-full-view.blp:547
+#: src/bz-full-view.blp:261 src/bz-full-view.blp:516
 msgid "Open"
 msgstr "開く"
 
-#: src/bz-full-view.blp:301 src/bz-full-view.blp:520
+#: src/bz-full-view.blp:274 src/bz-full-view.blp:489
 msgid "Download & Install Application"
 msgstr "アプリケーションをダウンロードしてインストールする"
 
-#: src/bz-full-view.blp:316
+#: src/bz-full-view.blp:289
 msgid "Uninstall Application"
 msgstr "このアプリケーションをアンインストール"
 
-#: src/bz-full-view.blp:331 src/bz-full-view.blp:562
+#: src/bz-full-view.blp:304 src/bz-full-view.blp:531
 msgid "Install Other Version"
 msgstr "ほかのバージョンをインストール"
 
-#: src/bz-full-view.blp:355
+#: src/bz-full-view.blp:328
 msgid "Size"
 msgstr "サイズ"
 
-#: src/bz-full-view.blp:464
+#: src/bz-full-view.blp:433
 msgid "Downloads /mo"
 msgstr "月間ダウンロード数"
 
-#: src/bz-full-view.blp:581
+#: src/bz-full-view.blp:550
 msgid "Stopped Receiving Core Updates"
 msgstr "アップデートの提供終了"
 
-#: src/bz-full-view.blp:595
+#: src/bz-full-view.blp:564
 msgid ""
 "This app uses a runtime that no longer receives updates or security fixes. "
 "It may become unsafe to use."
@@ -1206,95 +1029,95 @@ msgstr ""
 "このアプリは更新やセキュリティ修正の提供が終了したランタイムを使用していま"
 "す。 使用することが安全でなくなる可能性があります。"
 
-#: src/bz-full-view.blp:758
+#: src/bz-full-view.blp:735
 msgid "Tags:"
 msgstr "タグ:"
 
-#: src/bz-full-view.c:297
+#: src/bz-full-view.c:301
 msgid "---"
 msgstr ""
 
 #. Translators: M is the suffix for millions
-#: src/bz-full-view.c:301
+#: src/bz-full-view.c:308
 #, c-format
-msgid "%.2fM"
+msgid "%.*fM"
 msgstr ""
 
 #. Translators: K is the suffix for thousands
-#: src/bz-full-view.c:304
+#: src/bz-full-view.c:315
 #, c-format
-msgid "%.2fK"
+msgid "%.*fK"
 msgstr ""
 
-#: src/bz-full-view.c:313
+#: src/bz-full-view.c:325
 #, c-format
 msgid "%d downloads in the last 30 days"
 msgstr "過去1ヶ月の間に %d ダウンロード"
 
-#: src/bz-full-view.c:334
+#: src/bz-full-view.c:357
 #, c-format
 msgid "Download size of %s"
 msgstr "ダウンロードサイズ: %s"
 
-#: src/bz-full-view.c:367
+#: src/bz-full-view.c:390
 msgid "All Ages"
 msgstr "全年齢"
 
-#: src/bz-full-view.c:379
+#: src/bz-full-view.c:402
 msgid "Age rating information unavailable"
 msgstr "年齢レーティングの情報がありません"
 
-#: src/bz-full-view.c:384
+#: src/bz-full-view.c:407
 msgid "Suitable for all ages"
 msgstr "全ての年齢のユーザーに適している"
 
-#: src/bz-full-view.c:386
+#: src/bz-full-view.c:409
 #, c-format
 msgid "Suitable for ages %d and up"
 msgstr "%d 歳以上のユーザーに適している"
 
-#: src/bz-full-view.c:417
+#: src/bz-full-view.c:440
 msgid "Unknown"
 msgstr "不明"
 
-#: src/bz-full-view.c:420
+#: src/bz-full-view.c:443
 msgid "Proprietary Software"
 msgstr "プロプライエタリ ソフトウェア"
 
-#: src/bz-full-view.c:424
+#: src/bz-full-view.c:447
 #, c-format
 msgid "Free software licensed under %s"
 msgstr "%s ライセンスのもと公開されているフリーソフト"
 
-#: src/bz-full-view.c:432
+#: src/bz-full-view.c:455
 msgid "Free"
 msgstr "フリー"
 
-#: src/bz-full-view.c:432 src/bz-license-dialog.blp:135
+#: src/bz-full-view.c:455 src/bz-license-dialog.blp:135
 msgid "Proprietary"
 msgstr "プロプライエタリ"
 
-#: src/bz-full-view.c:452
+#: src/bz-full-view.c:475
 msgid "Adaptive"
 msgstr "幅広いデバイスに対応"
 
-#: src/bz-full-view.c:452
+#: src/bz-full-view.c:475
 msgid "Desktop Only"
 msgstr "デスクトップのみ"
 
-#: src/bz-full-view.c:458
+#: src/bz-full-view.c:481
 msgid "Works on desktop, tablets, and phones"
 msgstr "デスクトップ、タブレット、携帯電話で動きます"
 
-#: src/bz-full-view.c:459
+#: src/bz-full-view.c:482
 msgid "May not work on mobile devices"
 msgstr "モバイル端末では動かない可能性があります"
 
-#: src/bz-full-view.c:470
+#: src/bz-full-view.c:493
 msgid "No URL"
 msgstr "URL がありません"
 
-#: src/bz-full-view.c:488
+#: src/bz-full-view.c:511
 msgid ""
 "This application has a FLOSS license, meaning the source code can be audited "
 "for safety."
@@ -1302,7 +1125,7 @@ msgstr ""
 "このアプリケーションはフリーのOSSライセンスで公開されており、安全のためにソー"
 "スコードを確認することができます。"
 
-#: src/bz-full-view.c:489
+#: src/bz-full-view.c:512
 msgid ""
 "This application has a proprietary license, meaning the source code is "
 "developed privately and cannot be audited by an independent third party."
@@ -1311,39 +1134,39 @@ msgstr ""
 "コードはプライベートで開発されているため、独立した第三者による検査を受けるこ"
 "とができません。"
 
-#: src/bz-full-view.c:496
+#: src/bz-full-view.c:519
 msgid "More Apps"
 msgstr "アプリをもっと見る"
 
-#: src/bz-full-view.c:497
+#: src/bz-full-view.c:520
 #, c-format
 msgid "More Apps by %s"
 msgstr "%s のアプリをもっと見る"
 
-#: src/bz-full-view.c:504
+#: src/bz-full-view.c:527
 msgid "Other Apps by this Developer"
 msgstr "この開発者の別のアプリ"
 
-#: src/bz-full-view.c:506 src/bz-full-view.c:606
+#: src/bz-full-view.c:529 src/bz-full-view.c:629
 #, c-format
 msgid "Other Apps by %s"
 msgstr "%s の別のアプリ"
 
-#: src/bz-full-view.c:608
+#: src/bz-full-view.c:631
 msgid "Other Apps"
 msgstr "他のアプリ"
 
-#: src/bz-full-view.c:610
-#, c-format
-msgid "%d application"
-msgid_plural "%d applications"
+#: src/bz-full-view.c:633
+#, fuzzy, c-format
+msgid "%d Application"
+msgid_plural "%d Applications"
 msgstr[0] "アプリケーション総数: %d"
 
-#: src/bz-full-view.c:951
+#: src/bz-full-view.c:972
 msgid "Show Less"
 msgstr "折り畳む"
 
-#: src/bz-full-view.c:951
+#: src/bz-full-view.c:972
 msgid "Show More"
 msgstr "もっと見る"
 
@@ -1477,7 +1300,7 @@ msgstr ""
 msgid "No Flatpaks Installed"
 msgstr "Flatpak がインストールされていません"
 
-#: src/bz-installed-page.blp:25 src/bz-window.blp:298
+#: src/bz-installed-page.blp:25 src/bz-window.blp:297
 msgid "Installed"
 msgstr "インストール済み"
 
@@ -1493,7 +1316,7 @@ msgstr ""
 "あなたはこのアプリの複数のバージョンをインストールしています。どれを選択して"
 "続けますか?"
 
-#: src/bz-installed-page.c:402 src/bz-window.c:1076 src/bz-window.c:1099
+#: src/bz-installed-page.c:402 src/bz-window.c:1101 src/bz-window.c:1124
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -1543,129 +1366,84 @@ msgstr ""
 "\n"
 "あなたは開発に参加してより良くする手助けができます。"
 
-#: src/bz-preferences-dialog.blp:19
+#: src/bz-preferences-dialog.blp:11
 msgid "Preferences"
 msgstr "設定"
 
-#: src/bz-preferences-dialog.blp:23
+#: src/bz-preferences-dialog.blp:15
 msgid "Content Filters"
 msgstr "コンテンツフィルター"
 
-#: src/bz-preferences-dialog.blp:26
+#: src/bz-preferences-dialog.blp:18
 msgid "Free Software Only"
 msgstr "フリーのソフトウェアのみ表示"
 
-#: src/bz-preferences-dialog.blp:27
+#: src/bz-preferences-dialog.blp:19
 msgid "Hide proprietary applications when browsing and searching"
 msgstr "プロプライエタリのソフトウェアを検索結果から除外する"
 
-#: src/bz-preferences-dialog.blp:31
+#: src/bz-preferences-dialog.blp:23
 msgid "Flathub Results Only"
 msgstr "Flathub からの検索結果のみ表示"
 
-#: src/bz-preferences-dialog.blp:32
+#: src/bz-preferences-dialog.blp:24
 msgid ""
 "Limit search and browse results to applications only available on Flathub"
 msgstr "検索結果を Flathub で利用可能なアプリのみに限定する"
 
-#: src/bz-preferences-dialog.blp:36
+#: src/bz-preferences-dialog.blp:28
 msgid "Hide EOL Apps"
 msgstr "更新終了のアプリを非表示"
 
-#: src/bz-preferences-dialog.blp:37
+#: src/bz-preferences-dialog.blp:29
 msgid "Hide apps which are no longer supported by their developers"
 msgstr "開発者によるサポートが終了したアプリを非表示にする"
 
-#: src/bz-preferences-dialog.blp:42 src/bz-window.blp:313
+#: src/bz-preferences-dialog.blp:34 src/bz-window.blp:312
 msgid "Search"
 msgstr "検索"
 
-#: src/bz-preferences-dialog.blp:45
+#: src/bz-preferences-dialog.blp:37
 msgid "Delay Search Results"
 msgstr "検索の遅延"
 
-#: src/bz-preferences-dialog.blp:46
+#: src/bz-preferences-dialog.blp:38
 msgid "Improve results performance by debouncing search terms"
 msgstr ""
 "入力から検索までをわずかに遅延させることで検索のパフォーマンスを向上させる"
 
-#: src/bz-preferences-dialog.blp:51
+#: src/bz-preferences-dialog.blp:43
+#, fuzzy
+msgid "Installation"
+msgstr "インストール"
+
+#: src/bz-preferences-dialog.blp:47
+msgid ""
+"Install apps for your user account only. Doesn't require administrator "
+"privileges."
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:52
 msgid "Application Details"
 msgstr "アプリケーションの詳細"
 
-#: src/bz-preferences-dialog.blp:54
+#: src/bz-preferences-dialog.blp:55
 msgid "Display Star Count"
 msgstr "スターの数を表示"
 
-#: src/bz-preferences-dialog.blp:55
+#: src/bz-preferences-dialog.blp:56
 msgid "Show the star count of an application's source code repository"
 msgstr "アプリのソースコードがあるリポジトリのスターの数を表示する"
 
-#: src/bz-preferences-dialog.blp:80
-msgid "Progress Bar"
-msgstr "プログレスバー"
-
-#: src/bz-preferences-dialog.blp:81
-msgid "Choose a theme for the progress bar!"
-msgstr "プログレスバーを好きなテーマで彩りましょう!"
-
-#: src/bz-preferences-dialog.blp:116
+#: src/bz-preferences-dialog.blp:90
 msgid ""
-"Shuk can fetch and display the star count from an application's source "
-"code repository on a remote Git forge. \n"
+"Shuk can fetch and display the star count from an application's source code "
+"repository on a remote Git forge. \n"
 " For projects on GitHub, rate limits may cause them not to appear."
 msgstr ""
 "Bazzarは Git forge のリモートにあるアプリケーションのリポジトリに付けられたス"
 "ターの数を取得して、表示できます。\n"
 "GitHub のプロジェクトでは、レート制限により表示されないことがあります。"
-
-#: src/bz-preferences-dialog.c:32
-msgid "Accent Color"
-msgstr "アクセントカラー"
-
-#: src/bz-preferences-dialog.c:33
-msgid "Pride Colors"
-msgstr "プライドカラー"
-
-#: src/bz-preferences-dialog.c:34
-msgid "Lesbian Pride Colors"
-msgstr "レズビアン プライド カラー"
-
-#: src/bz-preferences-dialog.c:35
-msgid "Transgender Pride Colors"
-msgstr "トランスジェンダー プライド カラー"
-
-#: src/bz-preferences-dialog.c:36
-msgid "Nonbinary Pride Colors"
-msgstr "ノンバイナリー プライド カラー"
-
-#: src/bz-preferences-dialog.c:37
-msgid "Bisexual Pride Colors"
-msgstr "バイセクシュアル プライド カラー"
-
-#: src/bz-preferences-dialog.c:38
-msgid "Asexual Pride Colors"
-msgstr "アセクシュアル プライド カラー"
-
-#: src/bz-preferences-dialog.c:39
-msgid "Pansexual Pride Colors"
-msgstr "パンセクシュアル プライド カラー"
-
-#: src/bz-preferences-dialog.c:40
-msgid "Aromantic Pride Colors"
-msgstr "アロマンティック プライド カラー"
-
-#: src/bz-preferences-dialog.c:41
-msgid "Genderfluid Pride Colors"
-msgstr "ジェンダーフルイド プライド カラー"
-
-#: src/bz-preferences-dialog.c:42
-msgid "Polysexual Pride Colors"
-msgstr "ポリセクシュアル プライド カラー"
-
-#: src/bz-preferences-dialog.c:43
-msgid "Omnisexual Pride Colors"
-msgstr "オムニセクシュアル プライド カラー"
 
 #: src/bz-releases-dialog.blp:5 src/bz-releases-list.blp:26
 msgid "Version History"
@@ -1680,11 +1458,11 @@ msgstr "バージョン %s"
 msgid "No details for this release"
 msgstr "このリリースの詳細情報がありません"
 
-#: src/bz-rich-app-tile.blp:125
+#: src/bz-rich-app-tile.blp:137
 msgid "Stopped Receiving Updates"
 msgstr "更新の提供終了"
 
-#: src/bz-rich-app-tile.blp:142
+#: src/bz-rich-app-tile.blp:154
 msgid "Get"
 msgstr "入手"
 
@@ -1721,28 +1499,33 @@ msgstr "リンクをコピーする"
 msgid "Open Link"
 msgstr "リンクを開く"
 
-#: src/bz-stats-dialog.blp:26
+#: src/bz-stats-dialog.blp:28
 msgid "Timeline"
 msgstr "時系列"
 
-#: src/bz-stats-dialog.blp:44
+#: src/bz-stats-dialog.blp:46
 msgid "Installs:"
 msgstr "インストール数:"
 
-#: src/bz-stats-dialog.blp:53
+#: src/bz-stats-dialog.blp:55
 msgid "World"
 msgstr "地域別"
 
-#: src/bz-tag-list.c:97
+#: src/bz-tag-list.c:96
 msgid "No Results Found"
 msgstr "検索結果無し"
 
-#: src/bz-tag-list.c:109
+#: src/bz-tag-list.c:108
 #, c-format
 msgid "Apps Tagged \"%s\""
 msgstr "\"%s\" タグのついたアプリ"
 
-#: src/bz-tag-list.c:125
+#: src/bz-tag-list.c:109
+#, fuzzy, c-format
+msgid "%d Applications"
+msgstr "アプリケーション総数: %d"
+
+#: src/bz-tag-list.c:124
 msgid "Search failed"
 msgstr "検索に失敗しました"
 
@@ -1763,7 +1546,7 @@ msgstr "ランタイム"
 msgid "Install Size"
 msgstr "インストールサイズ"
 
-#: src/bz-transaction-view.blp:199 src/bz-window.blp:334
+#: src/bz-transaction-view.blp:199 src/bz-window.blp:345
 msgid "Update"
 msgstr "更新"
 
@@ -1818,55 +1601,59 @@ msgstr "すべてのデバッグオプション"
 msgid "Tasks"
 msgstr "タスク"
 
-#: src/bz-window.blp:163
+#: src/bz-window.blp:162
 msgid "Stop Active Tasks"
 msgstr "現在進行中のタスクを停止"
 
-#: src/bz-window.blp:171
+#: src/bz-window.blp:170
 msgid "Clear History"
 msgstr "履歴を削除"
 
-#: src/bz-window.blp:187
+#: src/bz-window.blp:186
 msgid "No Tasks Yet"
 msgstr "タスクがありません"
 
-#: src/bz-window.blp:258
+#: src/bz-window.blp:257
 msgid "Refreshing Store Content"
 msgstr "ストアの内容を再読み込み"
 
-#: src/bz-window.blp:273
+#: src/bz-window.blp:272
 msgid "Curated"
 msgstr "特選アプリ"
 
-#: src/bz-window.blp:286
+#: src/bz-window.blp:285
 msgid "Flathub"
 msgstr "Flathub"
 
-#: src/bz-window.blp:454
+#: src/bz-window.blp:329
+msgid "Sync"
+msgstr ""
+
+#: src/bz-window.blp:464
 msgid "_Donate to Shuk ❤️"
 msgstr "Shuk に寄付する❤️(_D)"
 
-#: src/bz-window.blp:461
+#: src/bz-window.blp:471
 msgid "_Preferences"
 msgstr "設定(_P)"
 
-#: src/bz-window.blp:466
+#: src/bz-window.blp:476
 msgid "_Keyboard Shortcuts"
 msgstr "キーボードショートカット(_K)"
 
-#: src/bz-window.blp:471
+#: src/bz-window.blp:481
 msgid "_About Shuk"
 msgstr "Shuk について(_A)"
 
-#: src/bz-window.blp:478
+#: src/bz-window.blp:488
 msgid "_Quit Shuk"
 msgstr "Shuk を終了(_Q)"
 
-#: src/bz-window.blp:487
+#: src/bz-window.blp:497
 msgid "Open Shuk Inspector"
 msgstr "Shuk インスペクターを開く"
 
-#: src/bz-window.c:819
+#: src/bz-window.c:844
 msgid ""
 "The ability to inspect and install local .flatpak bundle files is coming "
 "soon! In the meantime, try running\n"
@@ -1882,25 +1669,25 @@ msgstr ""
 "\n"
 "をコマンドラインで実行してください。"
 
-#: src/bz-window.c:941
+#: src/bz-window.c:966
 msgid "Can't do that right now!"
 msgstr "今すぐにはできません!"
 
-#: src/bz-window.c:1070
+#: src/bz-window.c:1095
 #, c-format
 msgid "Install %s?"
 msgstr "%s をインストールしますか?"
 
-#: src/bz-window.c:1073
+#: src/bz-window.c:1098
 msgid "May install additional shared components"
 msgstr "追加の共有のコンポーネントがインストールされることがあります"
 
-#: src/bz-window.c:1092
+#: src/bz-window.c:1117
 #, c-format
 msgid "Remove %s?"
 msgstr "%s を削除しますか?"
 
-#: src/bz-window.c:1096
+#: src/bz-window.c:1121
 #, c-format
 msgid ""
 "It will not be possible to use %s after it is uninstalled.\n"
@@ -1911,11 +1698,11 @@ msgstr ""
 "\n"
 "設定とユーザーデータは保持されます。"
 
-#: src/bz-window.c:1261
+#: src/bz-window.c:1286
 msgid "Resume Current Tasks"
 msgstr "中止中のタスクを再開"
 
-#: src/bz-window.c:1267
+#: src/bz-window.c:1292
 msgid "Pause Current Tasks"
 msgstr "現在のタスクを一時停止"
 
@@ -1958,311 +1745,3 @@ msgstr "ショートカットを表示"
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "アプリを閉じる"
-
-#~ msgid "Hide proprietary software when searching"
-#~ msgstr "検索結果からプロプライエタリのソフトウェアを除外します"
-
-#~ msgid "Filter search results to only show applications available on Flathub"
-#~ msgstr "検索結果を Flathub で利用可能なアプリのみに限定する"
-
-#~ msgid "Constructing Flatpak instance..."
-#~ msgstr "Flatpak のインスタンスを生成中..."
-
-#~ msgid "Reusing last Flatpak instance..."
-#~ msgstr "Flatpak のインスタンスを再利用中..."
-
-#~ msgid "Flathub is not registered on this system"
-#~ msgstr "Flathub がシステムに登録されていません"
-
-#~ msgid ""
-#~ "Would you like to add Flathub as a remote? If you decline, the Flathub "
-#~ "page will not be available. You can change this later."
-#~ msgstr ""
-#~ "Flathub をリモートのリポジトリに追加しますか? 拒否した場合、Flathub ページ"
-#~ "は利用できません。これは、あとから変更可能です。"
-
-#~ msgid "Add Flathub"
-#~ msgstr "Flathub を追加"
-
-#, c-format
-#~ msgid "Identifying installed entries..."
-#~ msgstr "インストール済みのエントリを特定中..."
-
-#, c-format
-#~ msgid ""
-#~ "Beginning remote entry retrieval while referencing %d blocklist(s)..."
-#~ msgstr ""
-#~ "%d 件のブロックリストを参照しながらリモートのエントリの取得開始中..."
-
-#, c-format
-#~ msgid "%'d of %'d"
-#~ msgstr "%'d / %'d"
-
-#, c-format
-#~ msgid "Waiting for background indexing tasks to catch up..."
-#~ msgstr "バックグラウンドのインデックス処理が終了するのを待っています..."
-
-#, c-format
-#~ msgid "Completed initialization in %0.2f seconds"
-#~ msgstr "%0.2f で初期化を完了しました"
-
-#~ msgid ""
-#~ "Shuk was not provided a curated content configuration. Contact your "
-#~ "operating system's support channels for assistance."
-#~ msgstr ""
-#~ "Shuk が読み込める特選アプリの情報がありませんでした。あなたが使用してい"
-#~ "る OS のサポートチャンネルに連絡してください。"
-
-#~ msgid "Download"
-#~ msgstr "ダウンロード"
-
-#~ msgid "Support this application"
-#~ msgstr "このアプリケーションを支援する"
-
-#~ msgid "More actions"
-#~ msgstr "詳細コマンド"
-
-#~ msgid "Run this application"
-#~ msgstr "このアプリケーションを実行する"
-
-#~ msgid "Run"
-#~ msgstr "実行"
-
-#~ msgid "View Store Page"
-#~ msgstr "ストアページを表示"
-
-#~ msgid "Git Forge Star Counts"
-#~ msgstr "Git Forge のスター数"
-
-#~ msgid "Not having a GitHub access token may trigger rate limits"
-#~ msgstr ""
-#~ "GitHub のアクセストークン無しではレート制限の原因となる可能性があります"
-
-#~ msgid "Show Only Flathub Apps"
-#~ msgstr "Flathub のアプリのみ表示"
-
-#~ msgid "Wait for a brief pause to reduce system load"
-#~ msgstr "システムの負荷を減らすため、少しの待ち時間を追加する"
-
-#~ msgid "Go Home"
-#~ msgstr "ホームに戻る"
-
-#~ msgid "Loading"
-#~ msgstr "読み込み中"
-
-#~ msgid "Browse"
-#~ msgstr "ブラウズ"
-
-#~ msgid "App View"
-#~ msgstr "アプリ表示"
-
-#~ msgid "Go Back"
-#~ msgstr "戻る"
-
-#~ msgid "View curated applications"
-#~ msgstr "厳選されたアプリケーションを表示する"
-
-#~ msgid "View the latest on Flathub"
-#~ msgstr "Flathub の最新のアプリを表示する"
-
-#~ msgid "View installed applications"
-#~ msgstr "インストール済みのアプリケーションを表示する"
-
-#~ msgid "Settings & user data will be kept"
-#~ msgstr "設定とユーザーデータは保持されます"
-
-#~ msgid "Pride Rainbow Flag"
-#~ msgstr "プライドレインボー フラッグ"
-
-#~ msgid "Bisexual Flag"
-#~ msgstr "バイセクシュアル フラッグ"
-
-#~ msgid "Asexual Flag"
-#~ msgstr "アセクシュアル フラッグ"
-
-#~ msgid "_Quit Service"
-#~ msgstr "_サービスの停止"
-
-#~ msgid "Games"
-#~ msgstr "ゲーム"
-
-#~ msgid "Graphics"
-#~ msgstr "グラフィック"
-
-#~ msgid "Office"
-#~ msgstr "オフィス"
-
-#~ msgctxt "Project URL Type"
-#~ msgid "Homepage"
-#~ msgstr "ホームページ"
-
-#~ msgid "Share this application"
-#~ msgstr "このアプリケーションを共有する"
-
-#~ msgid "Excludes shared components"
-#~ msgstr "共有のコンポーネントを除く"
-
-#~ msgid "Source code may not be available"
-#~ msgstr "ソースコードを入手できないことがあります"
-
-#~ msgid "Click for details"
-#~ msgstr "クリックで詳細を開く"
-
-#~ msgid "Repositories"
-#~ msgstr "リポジトリー"
-
-#~ msgid "Open in browser"
-#~ msgstr "ブラウザーで開く"
-
-#, c-format
-#~ msgid "%'d Monthly Downloads"
-#~ msgstr "月間 %'d ダウンロード"
-
-#~ msgid "Theme"
-#~ msgstr "テーマ"
-
-#~ msgid "Share"
-#~ msgstr "共有"
-
-#~ msgid "Manage Addons"
-#~ msgstr "アドオンを管理する"
-
-#~ msgid "%B %-d, %Y"
-#~ msgstr "%Y/%0m/%0d"
-
-#~ msgid "%B %-d"
-#~ msgstr "%0m/%0d"
-
-#~ msgid "Transactions"
-#~ msgstr "ファイル操作"
-
-#~ msgid "Up to date!"
-#~ msgstr "最新です!"
-
-#~ msgid "Calligraphy application page"
-#~ msgstr "カリグラフィーのアプリケーションページ"
-
-#~ msgid "Download graph for Blender"
-#~ msgstr "Blender のグラフをダウンロード"
-
-#~ msgid "Open this image in the default image viewer"
-#~ msgstr "この画像をデフォルトの画像ビューアーで開く"
-
-#~ msgid "Copy this image to the clipboard"
-#~ msgstr "この画像をクリップボードにコピーする"
-
-#~ msgid "App Details"
-#~ msgstr "アプリの詳細"
-
-#~ msgid "License"
-#~ msgstr "ライセンス"
-
-#~ msgid "Download Statistics"
-#~ msgstr "ダウンロードの統計"
-
-#~ msgid "Show Downloads Over Time"
-#~ msgstr "過去の期間に対するダウンロード数のグラフを表示する"
-
-#~ msgid "Remote repo name"
-#~ msgstr "リモートのリポジトリーの名前"
-
-#~ msgid "Updated Size"
-#~ msgstr "更新後のサイズ"
-
-#~ msgid "Freed Space"
-#~ msgstr "解放された容量"
-
-#~ msgid "Transactions Will Appear Here"
-#~ msgstr "ダウンロードはここに表示されます"
-
-#~ msgid "Halt the execution of transactions"
-#~ msgstr "現在進行中のダウンロードを停止"
-
-#~ msgid "Clear all finished transactions"
-#~ msgstr "ダウンロード済みのものを全て非表示"
-
-#~ msgid "Resume the execution of transactions"
-#~ msgstr "ダウンロードを再開する"
-
-#~ msgid "Pause the execution of transactions"
-#~ msgstr "実行中のダウンロードを一時停止する"
-
-#~ msgid "Downloads Over Time"
-#~ msgstr "ダウンロード数の推移"
-
-#~ msgid "Minimize Lower Bound"
-#~ msgstr "グラフの下限を最小化"
-
-#~ msgid "Maximize Upper Bound"
-#~ msgstr "グラフの上限を最大化"
-
-#~ msgid "Confirm Action"
-#~ msgstr "操作の確認"
-
-#, c-format
-#~ msgid ""
-#~ "You are about to remove the following Flatpak:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Are you sure?"
-#~ msgstr ""
-#~ "あなたは以下の Flatpak をアンインストールしようとしています:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "アンインストールしてもよろしいですか?"
-
-#, c-format
-#~ msgid ""
-#~ "You are about to install the following Flatpak:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Are you sure?"
-#~ msgstr ""
-#~ "あなたは以下の Flatpak をインストールしようとしています:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "インストールしてもよろしいですか?"
-
-#~ msgid "Apps Of The Week"
-#~ msgstr "今週のアプリ"
-
-#, c-format
-#~ msgid "Released %x"
-#~ msgstr "リリース日 %x"
-
-#~ msgctxt "Project URL Type"
-#~ msgid "VCS Browser"
-#~ msgstr "VCS ブラウザー"
-
-#~ msgid "Full Application View"
-#~ msgstr "アプリケーションページの表示"
-
-#~ msgid "Change what content is shown when viewing applications"
-#~ msgstr "アプリケーションを見ているときに表示される内容を変更します"
-
-#~ msgid ""
-#~ "If you do not have an access token, turning this setting on may cause "
-#~ "GitHub to eventually rate limit you."
-#~ msgstr ""
-#~ "あなたがアクセストークンを持っていない場合、この設定をオンにしていると "
-#~ "Github からレート制限をされる恐れがあります。"
-
-#~ msgid "Type to filter"
-#~ msgstr "入力して検索"
-
-#~ msgid "Exclude results with proprietary licenses"
-#~ msgstr "プロプライエタリなライセンスの結果を除外"
-
-#~ msgid "Advanced"
-#~ msgstr "高度なオプション"
-
-#~ msgid "Open this link externally"
-#~ msgstr "このリンクを外部で開く"

@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shuk\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-28 06:38+0700\n"
+"POT-Creation-Date: 2025-12-02 22:39+0200\n"
 "PO-Revision-Date: 2025-11-28 23:12+0700\n"
 "Last-Translator: KiKaraage <kikaraage@tuta.io>\n"
 "Language-Team: Indonesian\n"
@@ -23,7 +23,7 @@ msgstr ""
 
 #: data/dev.bennypowers.Shuk.desktop.in:2
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:7 src/bz-window.blp:5
-#: src/bz-window.blp:234
+#: src/bz-window.blp:233
 msgid "Shuk"
 msgstr "Shuk"
 
@@ -83,19 +83,23 @@ msgstr ""
 "Tunda masukan saat mengetik untuk mencegah hasil pencarian muncul terlalu "
 "cepat"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:45
-msgid "Global Progress Bar Theme"
-msgstr "Tema Bilah Kemajuan"
+#: data/dev.bennypowers.Shuk.gschema.xml:31 src/bz-preferences-dialog.blp:46
+#, fuzzy
+msgid "Prefer User Installation"
+msgstr "Pilih Pemasangan"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:46
-msgid "Describes the look of the global progress bar"
-msgstr "Pilih tampilan bilah kemajuan Shuk"
+#: data/dev.bennypowers.Shuk.gschema.xml:32
+msgid ""
+"When installing new applications, prefer user installation over system-wide "
+"installation. User installations don't require administrator privileges and "
+"are isolated to your user account."
+msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:50
+#: data/dev.bennypowers.Shuk.gschema.xml:36
 msgid "Saved Window Dimensions"
 msgstr "Dimensi Jendela Tersimpan"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:51
+#: data/dev.bennypowers.Shuk.gschema.xml:37
 msgid "The window dimensions to be used by the next Shuk window"
 msgstr "Dimensi jendela saat membuka jendela Shuk berikutnya"
 
@@ -122,10 +126,6 @@ msgstr ""
 "desktop Linux. Shuk juga memberi ruang distributor untuk melakukan kurasi "
 "aplikasi \"pilihan\" untuk pengguna. "
 
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:29 src/bz-application.c:666
-msgid "Adam Masciola"
-msgstr "Adam Masciola"
-
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:54
 msgid "The home page displaying Flathub apps"
 msgstr "Tampilan muka dengan daftar aplikasi dari Flathub"
@@ -142,22 +142,38 @@ msgstr "Tampilan pencarian aplikasi"
 msgid "Category page"
 msgstr "Tampilan kategori aplikasi"
 
-#: src/bz-addons-dialog.blp:14 src/bz-full-view.blp:665
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:73
+msgid "Shuk 0.5.10 - Initial hard fork from Bazaar"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:75
+msgid "Forked from Bazaar 0.5.10 by Adam Masciola"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:76
+msgid "Renamed to Shuk with app ID dev.bennypowers.Shuk"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:77
+msgid "All Bazaar functionality preserved"
+msgstr ""
+
+#: src/bz-addons-dialog.blp:14 src/bz-full-view.blp:668
 msgid "Manage Add-ons"
 msgstr "Kelola Modul Tambahan"
 
 #: src/bz-addons-dialog.c:90 src/bz-full-view.blp:505
-#: src/bz-transaction-view.blp:212 src/bz-window.c:1107
+#: src/bz-transaction-view.blp:212 src/bz-window.c:1125
 msgid "Remove"
 msgstr "Hapus"
 
-#: src/bz-addons-dialog.c:95 src/bz-full-view.blp:272 src/bz-full-view.blp:492
-#: src/bz-transaction-view.blp:186 src/bz-window.c:1084
+#: src/bz-addons-dialog.c:95 src/bz-full-view.blp:277 src/bz-full-view.blp:492
+#: src/bz-transaction-view.blp:186 src/bz-window.c:1102
 msgid "Install"
 msgstr "Pasang"
 
 #: src/bz-age-rating-dialog.blp:7 src/bz-age-rating-dialog.blp:50
-#: src/bz-full-view.c:363 src/bz-full-view.c:370
+#: src/bz-full-view.c:385 src/bz-full-view.c:392
 msgid "Age Rating"
 msgstr "Peringkat Usia"
 
@@ -442,7 +458,7 @@ msgid "%s • %s"
 msgstr "%s • %s"
 
 #. Translators: Age rating format, e.g. "12+" for ages 12 and up
-#: src/bz-age-rating-dialog.c:752 src/bz-full-view.c:353
+#: src/bz-age-rating-dialog.c:752 src/bz-full-view.c:375
 #, c-format
 msgid "%d+"
 msgstr "%d+"
@@ -540,7 +556,7 @@ msgstr "Dari ukuran seluruh artikel Wikipedia"
 msgid "Without any media"
 msgstr "Tanpa file media sama sekali"
 
-#: src/bz-application.c:561
+#: src/bz-application.c:556
 msgid ""
 "This functionality is currently disabled. It is recommended you download and "
 "install Flatseal to manage app permissions."
@@ -548,30 +564,34 @@ msgstr ""
 "Fitur ini sedang dinonaktifkan. Silahkan unduh dan pasang Flatseal untuk "
 "mengatur perizinan aplikasi. "
 
-#: src/bz-application.c:643
+#: src/bz-application.c:638
 msgctxt "About Dialog Developer Credit"
 msgid "Adam Masciola <kolunmi@posteo.net>"
 msgstr "Adam Masciola <kolunmi@posteo.net>"
 
-#: src/bz-application.c:644
+#: src/bz-application.c:639
 msgctxt "About Dialog Developer Credit"
 msgid "Alexander Vanhee"
 msgstr "Alexander Vanhee"
 
+#: src/bz-application.c:661
+msgid "Adam Masciola"
+msgstr "Adam Masciola"
+
 #. Translators: Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
-#: src/bz-application.c:669
+#: src/bz-application.c:664
 msgid "translator-credits"
 msgstr "KiKaraage <kikaraage@tuta.io>, 2025"
 
-#: src/bz-application.c:793
+#: src/bz-application.c:788
 msgid "Performing setup..."
 msgstr "Melakukan pengaturan..."
 
-#: src/bz-application.c:822 src/bz-application.c:831
+#: src/bz-application.c:817 src/bz-application.c:826
 msgid "Set Up Flathub"
 msgstr "Atur Flathub"
 
-#: src/bz-application.c:825
+#: src/bz-application.c:820
 msgid ""
 "Flathub is not set up on this system. You will not be able to browse and "
 "install applications in Shuk if its unavailable.\n"
@@ -584,25 +604,25 @@ msgstr ""
 "Anda masih dapat menggunakan Shuk untuk mencari dan menghapus aplikasi "
 "terpasang."
 
-#: src/bz-application.c:830 src/bz-update-dialog.blp:6
+#: src/bz-application.c:825 src/bz-update-dialog.blp:6
 msgid "Later"
 msgstr "Nanti"
 
-#: src/bz-application.c:1229
+#: src/bz-application.c:1225
 msgid "Synchronizing..."
 msgstr "Mengsinkronkan..."
 
-#: src/bz-application.c:1368
+#: src/bz-application.c:1364
 #, c-format
 msgid "Receiving %d entries..."
 msgstr "Menerima %d entri..."
 
-#: src/bz-application.c:1373
+#: src/bz-application.c:1369
 msgid "Checking for updates..."
 msgstr "Memeriksa pemutakhiran..."
 
 #: src/bz-curated-view.blp:11 src/bz-flathub-page.blp:19
-#: src/bz-full-view.blp:53 src/bz-installed-page.blp:15 src/bz-window.blp:183
+#: src/bz-full-view.blp:54 src/bz-installed-page.blp:15 src/bz-window.blp:182
 msgid "Empty"
 msgstr "Kosong"
 
@@ -901,8 +921,8 @@ msgid "More Mobile apps"
 msgstr "Aplikasi Ponsel lainnya"
 
 #: src/bz-flathub-page.blp:379
-msgid "We ♥ Games"
-msgstr "Kami ♥ Main"
+msgid "We​ ♥​ Games"
+msgstr ""
 
 #: src/bz-flathub-page.blp:392
 msgid "Games and apps to run your favorite titles"
@@ -962,51 +982,51 @@ msgctxt "Project URL Type"
 msgid "Contribute"
 msgstr "Berkontribusi"
 
-#: src/bz-full-view.blp:20 src/bz-window.blp:126 src/bz-window.blp:378
+#: src/bz-full-view.blp:21 src/bz-window.blp:126 src/bz-window.blp:379
 msgid "Toggle transaction sidebar"
 msgstr "Tampil/sembunyikan bilah samping transaksi"
 
-#: src/bz-full-view.blp:43 src/bz-window.blp:401
+#: src/bz-full-view.blp:44 src/bz-window.blp:401
 msgid "Main Menu"
 msgstr "Menu Utama"
 
-#: src/bz-full-view.blp:57
+#: src/bz-full-view.blp:58
 msgid "No Results"
 msgstr "Tidak Ada Hasil"
 
-#: src/bz-full-view.blp:58
+#: src/bz-full-view.blp:59
 msgid "Try a different search query"
 msgstr "Coba gunakan kata kunci lainnya"
 
-#: src/bz-full-view.blp:64 src/bz-window.blp:193
+#: src/bz-full-view.blp:65 src/bz-window.blp:192
 msgid "Content"
 msgstr "Konten"
 
-#: src/bz-full-view.blp:206
+#: src/bz-full-view.blp:211
 msgid "Support"
 msgstr "Dukung"
 
-#: src/bz-full-view.blp:226
+#: src/bz-full-view.blp:231
 msgid "Repository Star Count"
 msgstr "Jumlah Bintang Repositori"
 
-#: src/bz-full-view.blp:256 src/bz-full-view.blp:516
+#: src/bz-full-view.blp:261 src/bz-full-view.blp:516
 msgid "Open"
 msgstr "Buka"
 
-#: src/bz-full-view.blp:269 src/bz-full-view.blp:489
+#: src/bz-full-view.blp:274 src/bz-full-view.blp:489
 msgid "Download & Install Application"
 msgstr "Unduh & Pasang Aplikasi"
 
-#: src/bz-full-view.blp:284
+#: src/bz-full-view.blp:289
 msgid "Uninstall Application"
 msgstr "Hapus Pemasangan Aplikasi"
 
-#: src/bz-full-view.blp:299 src/bz-full-view.blp:531
+#: src/bz-full-view.blp:304 src/bz-full-view.blp:531
 msgid "Install Other Version"
 msgstr "Pasang Versi Lain"
 
-#: src/bz-full-view.blp:323
+#: src/bz-full-view.blp:328
 msgid "Size"
 msgstr "Ukuran"
 
@@ -1027,95 +1047,95 @@ msgstr ""
 "pemutakhiran maupun perbaikan keamanan. Aplikasi ini mungkin tidak aman saat "
 "digunakan."
 
-#: src/bz-full-view.blp:732
+#: src/bz-full-view.blp:735
 msgid "Tags:"
 msgstr "Label:"
 
-#: src/bz-full-view.c:298
+#: src/bz-full-view.c:301
 msgid "---"
 msgstr "---"
 
 #. Translators: M is the suffix for millions
-#: src/bz-full-view.c:302
+#: src/bz-full-view.c:308
 #, c-format
-msgid "%.2fM"
-msgstr "%.2fM"
+msgid "%.*fM"
+msgstr ""
 
 #. Translators: K is the suffix for thousands
-#: src/bz-full-view.c:305
+#: src/bz-full-view.c:315
 #, c-format
-msgid "%.2fK"
-msgstr "%.2fK"
+msgid "%.*fK"
+msgstr ""
 
-#: src/bz-full-view.c:314
+#: src/bz-full-view.c:325
 #, c-format
 msgid "%d downloads in the last 30 days"
 msgstr "%d unduhan dalam 30 hari terakhir"
 
-#: src/bz-full-view.c:335
+#: src/bz-full-view.c:357
 #, c-format
 msgid "Download size of %s"
 msgstr "Ukuran unduhan %s"
 
-#: src/bz-full-view.c:368
+#: src/bz-full-view.c:390
 msgid "All Ages"
 msgstr "Semua Usia"
 
-#: src/bz-full-view.c:380
+#: src/bz-full-view.c:402
 msgid "Age rating information unavailable"
 msgstr "Info panduan usia tidak tersedia"
 
-#: src/bz-full-view.c:385
+#: src/bz-full-view.c:407
 msgid "Suitable for all ages"
 msgstr "Cocok untuk semua usia"
 
-#: src/bz-full-view.c:387
+#: src/bz-full-view.c:409
 #, c-format
 msgid "Suitable for ages %d and up"
 msgstr "Cocok untuk usia %d ke atas"
 
-#: src/bz-full-view.c:418
+#: src/bz-full-view.c:440
 msgid "Unknown"
 msgstr "Tidak Diketahui"
 
-#: src/bz-full-view.c:421
+#: src/bz-full-view.c:443
 msgid "Proprietary Software"
 msgstr "Aplikasi dengan hak cipta khusus"
 
-#: src/bz-full-view.c:425
+#: src/bz-full-view.c:447
 #, c-format
 msgid "Free software licensed under %s"
 msgstr "Aplikasi bebas di bawah lisensi %s"
 
-#: src/bz-full-view.c:433
+#: src/bz-full-view.c:455
 msgid "Free"
 msgstr "Bebas"
 
-#: src/bz-full-view.c:433 src/bz-license-dialog.blp:135
+#: src/bz-full-view.c:455 src/bz-license-dialog.blp:135
 msgid "Proprietary"
 msgstr "Proprietari"
 
-#: src/bz-full-view.c:453
+#: src/bz-full-view.c:475
 msgid "Adaptive"
 msgstr "Adaptif"
 
-#: src/bz-full-view.c:453
+#: src/bz-full-view.c:475
 msgid "Desktop Only"
 msgstr "Hanya Desktop"
 
-#: src/bz-full-view.c:459
+#: src/bz-full-view.c:481
 msgid "Works on desktop, tablets, and phones"
 msgstr "Bekerja di desktop, tablet dan ponsel"
 
-#: src/bz-full-view.c:460
+#: src/bz-full-view.c:482
 msgid "May not work on mobile devices"
 msgstr "Mungkin tidak bekerja optimal di ponsel"
 
-#: src/bz-full-view.c:471
+#: src/bz-full-view.c:493
 msgid "No URL"
 msgstr "Tidak ada URL"
 
-#: src/bz-full-view.c:489
+#: src/bz-full-view.c:511
 msgid ""
 "This application has a FLOSS license, meaning the source code can be audited "
 "for safety."
@@ -1123,7 +1143,7 @@ msgstr ""
 "Aplikasi ini memiliki lisensi FLOSS, sehingga kode sumbernya dapat diaudit "
 "secara bebas dan terbuka."
 
-#: src/bz-full-view.c:490
+#: src/bz-full-view.c:512
 msgid ""
 "This application has a proprietary license, meaning the source code is "
 "developed privately and cannot be audited by an independent third party."
@@ -1131,39 +1151,39 @@ msgstr ""
 "Aplikasi ini memiliki lisensi proprietari, dikembangkan secara tertutup "
 "dengan kode sumber aplikasi yang tidak bisa diaudit secara independen."
 
-#: src/bz-full-view.c:497
+#: src/bz-full-view.c:519
 msgid "More Apps"
 msgstr "Lebih Banyak Aplikasi"
 
-#: src/bz-full-view.c:498
+#: src/bz-full-view.c:520
 #, c-format
 msgid "More Apps by %s"
 msgstr "Lebih Banyak Apl oleh %s"
 
-#: src/bz-full-view.c:505
+#: src/bz-full-view.c:527
 msgid "Other Apps by this Developer"
 msgstr "Aplikasi Lain oleh Pengembang Ini"
 
-#: src/bz-full-view.c:507 src/bz-full-view.c:607
+#: src/bz-full-view.c:529 src/bz-full-view.c:629
 #, c-format
 msgid "Other Apps by %s"
 msgstr "Aplikasi Lain oleh %s"
 
-#: src/bz-full-view.c:609
+#: src/bz-full-view.c:631
 msgid "Other Apps"
 msgstr "Aplikasi Lain"
 
-#: src/bz-full-view.c:611
+#: src/bz-full-view.c:633
 #, c-format
 msgid "%d Application"
 msgid_plural "%d Applications"
 msgstr[0] "%d Aplikasi"
 
-#: src/bz-full-view.c:952
+#: src/bz-full-view.c:972
 msgid "Show Less"
 msgstr "Sembunyikan"
 
-#: src/bz-full-view.c:952
+#: src/bz-full-view.c:972
 msgid "Show More"
 msgstr "Tampilkan Lebih Banyak"
 
@@ -1297,7 +1317,7 @@ msgstr "Hapus Cache dan Periksa"
 msgid "No Flatpaks Installed"
 msgstr "Tidak Ada Flatpak Terpasang"
 
-#: src/bz-installed-page.blp:25 src/bz-window.blp:298
+#: src/bz-installed-page.blp:25 src/bz-window.blp:297
 msgid "Installed"
 msgstr "Terpasang"
 
@@ -1313,7 +1333,7 @@ msgstr ""
 "Anda telah memasang beberapa versi dari aplikasi ini. Versi mana yang ingin "
 "Anda gunakan?"
 
-#: src/bz-installed-page.c:402 src/bz-window.c:1083 src/bz-window.c:1106
+#: src/bz-installed-page.c:402 src/bz-window.c:1101 src/bz-window.c:1124
 msgid "Cancel"
 msgstr "Batal"
 
@@ -1362,130 +1382,85 @@ msgstr ""
 "\n"
 "Anda dapat berpartisipasi dan ikut membuatnya lebih baik."
 
-#: src/bz-preferences-dialog.blp:19
+#: src/bz-preferences-dialog.blp:11
 msgid "Preferences"
 msgstr "Preferensi"
 
-#: src/bz-preferences-dialog.blp:23
+#: src/bz-preferences-dialog.blp:15
 msgid "Content Filters"
 msgstr "Saringan Konten"
 
-#: src/bz-preferences-dialog.blp:26
+#: src/bz-preferences-dialog.blp:18
 msgid "Free Software Only"
 msgstr "Sembunyikan Aplikasi Sumber Tertutup"
 
-#: src/bz-preferences-dialog.blp:27
+#: src/bz-preferences-dialog.blp:19
 msgid "Hide proprietary applications when browsing and searching"
 msgstr "Hanya tampilkan aplikasi bersumber terbuka pada hasil cari/jelajah"
 
-#: src/bz-preferences-dialog.blp:31
+#: src/bz-preferences-dialog.blp:23
 msgid "Flathub Results Only"
 msgstr "Hanya Tampilkan Aplikasi Flathub"
 
-#: src/bz-preferences-dialog.blp:32
+#: src/bz-preferences-dialog.blp:24
 msgid ""
 "Limit search and browse results to applications only available on Flathub"
 msgstr "Batasi hasil cari/jelajah hanya pada aplikasi yang tersedia di Flathub"
 
-#: src/bz-preferences-dialog.blp:36
+#: src/bz-preferences-dialog.blp:28
 msgid "Hide EOL Apps"
 msgstr "Sembunyikan Aplikasi Tanpa Dukungan"
 
-#: src/bz-preferences-dialog.blp:37
+#: src/bz-preferences-dialog.blp:29
 msgid "Hide apps which are no longer supported by their developers"
 msgstr "Sembunyikan aplikasi yang sudah tidak didukung oleh para pengembangnya"
 
-#: src/bz-preferences-dialog.blp:42 src/bz-window.blp:313
+#: src/bz-preferences-dialog.blp:34 src/bz-window.blp:312
 msgid "Search"
 msgstr "Pencarian"
 
-#: src/bz-preferences-dialog.blp:45
+#: src/bz-preferences-dialog.blp:37
 msgid "Delay Search Results"
 msgstr "Tunda Hasil Pencarian"
 
-#: src/bz-preferences-dialog.blp:46
+#: src/bz-preferences-dialog.blp:38
 msgid "Improve results performance by debouncing search terms"
 msgstr ""
 "Tingkatkan performa pencarian dengan menunda pemuatan istilah pencarian"
 
-#: src/bz-preferences-dialog.blp:51
+#: src/bz-preferences-dialog.blp:43
+#, fuzzy
+msgid "Installation"
+msgstr "Sedang dipasang"
+
+#: src/bz-preferences-dialog.blp:47
+msgid ""
+"Install apps for your user account only. Doesn't require administrator "
+"privileges."
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:52
 msgid "Application Details"
 msgstr "Detail Aplikasi"
 
-#: src/bz-preferences-dialog.blp:54
+#: src/bz-preferences-dialog.blp:55
 msgid "Display Star Count"
 msgstr "Tunjukkan Jumlah Bintang Repo"
 
-#: src/bz-preferences-dialog.blp:55
+#: src/bz-preferences-dialog.blp:56
 msgid "Show the star count of an application's source code repository"
 msgstr "Tunjukkan jumlah bintang dari repositori sumber aplikasi"
 
-#: src/bz-preferences-dialog.blp:80
-msgid "Progress Bar"
-msgstr "Bilah Kemajuan"
-
-#: src/bz-preferences-dialog.blp:81
-msgid "Choose a theme for the progress bar!"
-msgstr "Pilihlah tema untuk bilah kemajuan!"
-
-#: src/bz-preferences-dialog.blp:116
+#: src/bz-preferences-dialog.blp:90
 msgid ""
-"Shuk can fetch and display the star count from an application's source "
-"code repository on a remote Git forge. \n"
+"Shuk can fetch and display the star count from an application's source code "
+"repository on a remote Git forge. \n"
 " For projects on GitHub, rate limits may cause them not to appear."
 msgstr ""
 "Shuk dapat mengambil dan menampilkan jumlah bintang dari repositori Git "
 "sumber kode aplikasi.\n"
 "Untuk aplikasi dari GitHub, terdapat potensi terbatasnya muatan yang mungkin "
 "menghambat munculnya data ini."
-
-#: src/bz-preferences-dialog.c:32
-msgid "Accent Color"
-msgstr "Warna Aksen"
-
-#: src/bz-preferences-dialog.c:33
-msgid "Pride Colors"
-msgstr "Warna Kebanggaan"
-
-#: src/bz-preferences-dialog.c:34
-msgid "Lesbian Pride Colors"
-msgstr "Warna Bangga Lesbian"
-
-#: src/bz-preferences-dialog.c:35
-msgid "Transgender Pride Colors"
-msgstr "Warna Bangga Transgender"
-
-#: src/bz-preferences-dialog.c:36
-msgid "Nonbinary Pride Colors"
-msgstr "Warna Bangga Non-biner"
-
-#: src/bz-preferences-dialog.c:37
-msgid "Bisexual Pride Colors"
-msgstr "Warna Bangga Biseksual"
-
-#: src/bz-preferences-dialog.c:38
-msgid "Asexual Pride Colors"
-msgstr "Warna Bangga Aseksual"
-
-#: src/bz-preferences-dialog.c:39
-msgid "Pansexual Pride Colors"
-msgstr "Warna Bangga Panseksual"
-
-#: src/bz-preferences-dialog.c:40
-msgid "Aromantic Pride Colors"
-msgstr "Warna Bangga Aromantik"
-
-#: src/bz-preferences-dialog.c:41
-msgid "Genderfluid Pride Colors"
-msgstr "Warna Bangga Fluiditas Gender "
-
-#: src/bz-preferences-dialog.c:42
-msgid "Polysexual Pride Colors"
-msgstr "Warna Bangga Poliseksual"
-
-#: src/bz-preferences-dialog.c:43
-msgid "Omnisexual Pride Colors"
-msgstr "Warna Bangga Omniseksual"
 
 #: src/bz-releases-dialog.blp:5 src/bz-releases-list.blp:26
 msgid "Version History"
@@ -1541,15 +1516,15 @@ msgstr "Salin Tautan"
 msgid "Open Link"
 msgstr "Buka Tautan"
 
-#: src/bz-stats-dialog.blp:26
+#: src/bz-stats-dialog.blp:28
 msgid "Timeline"
 msgstr "Linimasa"
 
-#: src/bz-stats-dialog.blp:44
+#: src/bz-stats-dialog.blp:46
 msgid "Installs:"
 msgstr "Pemasangan:"
 
-#: src/bz-stats-dialog.blp:53
+#: src/bz-stats-dialog.blp:55
 msgid "World"
 msgstr "Dunia"
 
@@ -1588,7 +1563,7 @@ msgstr "Tempokerja (Runtime)"
 msgid "Install Size"
 msgstr "Ukuran Terpasang"
 
-#: src/bz-transaction-view.blp:199 src/bz-window.blp:344
+#: src/bz-transaction-view.blp:199 src/bz-window.blp:345
 msgid "Update"
 msgstr "Pemutakhiran"
 
@@ -1641,31 +1616,31 @@ msgstr "Semua Tindakan Debug"
 msgid "Tasks"
 msgstr "Proses"
 
-#: src/bz-window.blp:163
+#: src/bz-window.blp:162
 msgid "Stop Active Tasks"
 msgstr "Hentikan Proses Aktif"
 
-#: src/bz-window.blp:171
+#: src/bz-window.blp:170
 msgid "Clear History"
 msgstr "Hapus Riwayat"
 
-#: src/bz-window.blp:187
+#: src/bz-window.blp:186
 msgid "No Tasks Yet"
 msgstr "Tidak ada proses berlangsung"
 
-#: src/bz-window.blp:258
+#: src/bz-window.blp:257
 msgid "Refreshing Store Content"
 msgstr "Memuat Ulang Konten Shuk"
 
-#: src/bz-window.blp:273
+#: src/bz-window.blp:272
 msgid "Curated"
 msgstr "Pilihan"
 
-#: src/bz-window.blp:286
+#: src/bz-window.blp:285
 msgid "Flathub"
 msgstr "Flathub"
 
-#: src/bz-window.blp:330
+#: src/bz-window.blp:329
 msgid "Sync"
 msgstr "Sinkronisasi"
 
@@ -1693,7 +1668,7 @@ msgstr "_Tutup Shuk"
 msgid "Open Shuk Inspector"
 msgstr "Buka Pemeriksa Shuk"
 
-#: src/bz-window.c:826
+#: src/bz-window.c:844
 msgid ""
 "The ability to inspect and install local .flatpak bundle files is coming "
 "soon! In the meantime, try running\n"
@@ -1709,25 +1684,25 @@ msgstr ""
 "\n"
 "pada baris perintah."
 
-#: src/bz-window.c:948
+#: src/bz-window.c:966
 msgid "Can't do that right now!"
 msgstr "Tunggu hingga Shuk selesai memuat"
 
-#: src/bz-window.c:1077
+#: src/bz-window.c:1095
 #, c-format
 msgid "Install %s?"
 msgstr "Pasang %s?"
 
-#: src/bz-window.c:1080
+#: src/bz-window.c:1098
 msgid "May install additional shared components"
 msgstr "Mungkin membutuhkan pemasangan komponen tambahan"
 
-#: src/bz-window.c:1099
+#: src/bz-window.c:1117
 #, c-format
 msgid "Remove %s?"
 msgstr "Hapus %s?"
 
-#: src/bz-window.c:1103
+#: src/bz-window.c:1121
 #, c-format
 msgid ""
 "It will not be possible to use %s after it is uninstalled.\n"
@@ -1738,11 +1713,11 @@ msgstr ""
 "\n"
 "Setelan dan data Anda akan tetap tersimpan."
 
-#: src/bz-window.c:1268
+#: src/bz-window.c:1286
 msgid "Resume Current Tasks"
 msgstr "Lanjutkan Proses Ini"
 
-#: src/bz-window.c:1274
+#: src/bz-window.c:1292
 msgid "Pause Current Tasks"
 msgstr "Jeda Proses Ini"
 
@@ -1785,209 +1760,3 @@ msgstr "Tampilkan Pintasan"
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Keluar"
-
-#~ msgid "Show Animated Background"
-#~ msgstr "Tampilkan Animasi Latar Belakang"
-
-#~ msgid "Whether to show the animated icon background on the home page"
-#~ msgstr "Tampilkan animasi ikon latar belakang pada halaman utama"
-
-#~ msgid "Keep the summary shorter, between 10 and 35 characters"
-#~ msgstr "Buat ringkasan pendek berkisar antara 10-35 karakter"
-
-#~ msgid "Main Shuk window showing Blender"
-#~ msgstr "Jendela utama Shuk yang menampilkan Blender"
-
-#~ msgid "This flatpak is verified by the original developers of the software."
-#~ msgstr "Flatpak ini telah diverifikasi oleh pengembang perangkat lunak asli"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Ahmed Najmawi"
-#~ msgstr "Ahmed Najmawi"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "AtomHare"
-#~ msgstr "AtomHare"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Jill Fiore"
-#~ msgstr "Jill Fiore"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Lucosec"
-#~ msgstr "Lucosec"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Shihfu Juan"
-#~ msgstr "Shihfu Juan"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Vlastimil Dědek"
-#~ msgstr "Vlastimil Dědek"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "asen23"
-#~ msgstr "asen23"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "renner"
-#~ msgstr "renner"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "robotta"
-#~ msgstr "robotta"
-
-#~ msgid ""
-#~ "Shuk was not provided a curated content configuration. Contact your "
-#~ "operating system's support channels for assistance."
-#~ msgstr ""
-#~ "Konfigurasi kurasi konten Shuk saat ini belum tersedia. Hubungi sistem "
-#~ "operasi anda untuk mendukung fitur ini."
-
-#~ msgid "Apps Of The Week"
-#~ msgstr "Aplikasi Minggu Ini"
-
-#~ msgid "Run this application"
-#~ msgstr "Jalankan aplikasi ini"
-
-#~ msgid "Share this application"
-#~ msgstr "Bagikan aplikasi ini"
-
-#~ msgid ""
-#~ "The number of downloads in the last 30 days. Click to view this "
-#~ "application's download statistics."
-#~ msgstr ""
-#~ "Jumlah unduhan pada 30 hari terakhir. Klik untuk melihat statistik "
-#~ "unduhan aplikasi ini."
-
-#~ msgid "Remote repo name"
-#~ msgstr "Nama repo remote"
-
-#, c-format
-#~ msgid "Released %x"
-#~ msgstr "Dirilis pada %x"
-
-#~ msgid "Edit Permissions"
-#~ msgstr "Sunting izin"
-
-#~ msgid "How the application looks"
-#~ msgstr "Tampilan aplikasi"
-
-#~ msgid "Appearance"
-#~ msgstr "Tampilan"
-
-#~ msgid "Show animated background"
-#~ msgstr "Tampilkan animasi latar belakang"
-
-#~ msgid "Type to filter"
-#~ msgstr "Ketik untuk mencari"
-
-#~ msgid "Exclude results with proprietary licenses"
-#~ msgstr "Sembunyikan aplikasi berlisensi proprietari"
-
-#~ msgid "Advanced"
-#~ msgstr "Opsi Lanjutan"
-
-#~ msgid "Match using regular expressions"
-#~ msgstr "Cocokkan dengan ekspresi reguler (regex)"
-
-#~ msgid "Hide filtering and sorting behind a crossfade effect"
-#~ msgstr "Sembunyikan hasil pencarian dan sortir di balik transisi pemuatan"
-
-#~ msgid "Share"
-#~ msgstr "Bagikan"
-
-#~ msgid "Open this link externally"
-#~ msgstr "Buka tautan ini secara eksternal"
-
-#~ msgid "Downloads Over Time"
-#~ msgstr "Unduhan seiring waktu"
-
-#~ msgid "Minimize Lower Bound"
-#~ msgstr "Perkecil batas bawah"
-
-#~ msgid "Maximize Upper Bound"
-#~ msgstr "Perbesar batas atas"
-
-#~ msgid "Installing"
-#~ msgstr "Sedang dipasang"
-
-#~ msgid "Updating"
-#~ msgstr "Sedang dimutakhirkan"
-
-#~ msgid "Removing"
-#~ msgstr "Sedang dihapus"
-
-#~ msgid "Transactions Will Appear Here"
-#~ msgstr "Transaksi akan muncul di sini"
-
-#~ msgid "Halt the execution of transactions"
-#~ msgstr "Hentikan proses transaksi"
-
-#~ msgid "Clear all finished transactions"
-#~ msgstr "Bersihkan semua transaksi yang sudah selesai"
-
-#~ msgid "Loading"
-#~ msgstr "Memuat"
-
-#~ msgid "Browse"
-#~ msgstr "Telusuri"
-
-#~ msgid "App View"
-#~ msgstr "Tampilan Aplikasi"
-
-#~ msgid "Go Back"
-#~ msgstr "Kembali"
-
-#~ msgid "Refresh"
-#~ msgstr "Muat ulang"
-
-#~ msgid "View curated applications"
-#~ msgstr "Lihat aplikasi pilihan"
-
-#~ msgid "View the latest on Flathub"
-#~ msgstr "Lihat yang terbaru dari Flathub"
-
-#~ msgid "Up to date!"
-#~ msgstr "Versi terkini sudah dimuat!"
-
-#~ msgid "Confirm Action"
-#~ msgstr "Konfirmasi Aksi"
-
-#, c-format
-#~ msgid ""
-#~ "You are about to remove the following Flatpak:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Are you sure?"
-#~ msgstr ""
-#~ "Anda akan menghapus Flatpak berikut:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Apakah Anda yakin?"
-
-#, c-format
-#~ msgid ""
-#~ "You are about to install the following Flatpak:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Are you sure?"
-#~ msgstr ""
-#~ "Anda akan memasang Flatpak berikut:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Apakah Anda yakin?"
-
-#~ msgid "Resume the execution of transactions"
-#~ msgstr "Lanjutkan proses transaksi"
-
-#~ msgid "Pause the execution of transactions"
-#~ msgstr "Hentikan sementara proses transaksi"

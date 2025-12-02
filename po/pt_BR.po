@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shuk\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-29 11:22-0400\n"
+"POT-Creation-Date: 2025-12-02 22:39+0200\n"
 "PO-Revision-Date: 2025-11-29 18:18-0400\n"
 "Last-Translator: Rin Koito <mouichidouryuuseigun@gmail.com>\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -22,7 +22,7 @@ msgstr ""
 
 #: data/dev.bennypowers.Shuk.desktop.in:2
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:7 src/bz-window.blp:5
-#: src/bz-window.blp:234
+#: src/bz-window.blp:233
 msgid "Shuk"
 msgstr "Shuk"
 
@@ -82,22 +82,25 @@ msgstr ""
 "Adiciona um delay antes de pesquisar para evitar múltiplas respostas "
 "enquanto digita"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:45
-msgid "Global Progress Bar Theme"
-msgstr "Tema da Barra de Progresso Global"
+#: data/dev.bennypowers.Shuk.gschema.xml:31 src/bz-preferences-dialog.blp:46
+#, fuzzy
+msgid "Prefer User Installation"
+msgstr "Escolha uma Instalação"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:46
-msgid "Describes the look of the global progress bar"
-msgstr "Descreve a aparência da barra de progresso global"
+#: data/dev.bennypowers.Shuk.gschema.xml:32
+msgid ""
+"When installing new applications, prefer user installation over system-wide "
+"installation. User installations don't require administrator privileges and "
+"are isolated to your user account."
+msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:50
+#: data/dev.bennypowers.Shuk.gschema.xml:36
 msgid "Saved Window Dimensions"
 msgstr "Dimensões da Janela Salvas"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:51
+#: data/dev.bennypowers.Shuk.gschema.xml:37
 msgid "The window dimensions to be used by the next Shuk window"
-msgstr ""
-"As dimensões da janela a serem utilizadas pela próxima janela do Shuk"
+msgstr "As dimensões da janela a serem utilizadas pela próxima janela do Shuk"
 
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:8
 msgid "Discover and install applications"
@@ -119,8 +122,8 @@ msgid ""
 "allow for a more localized experience."
 msgstr ""
 "Isso enfatiza o apoio aos desenvolvedores que tornam o desktop Linux "
-"possível. Shuk provê uma seção de \"recomendados\" que pode ser "
-"configurada por distribuidores para entregar uma experiência mais localizada."
+"possível. Shuk provê uma seção de \"recomendados\" que pode ser configurada "
+"por distribuidores para entregar uma experiência mais localizada."
 
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:54
 msgid "The home page displaying Flathub apps"
@@ -138,22 +141,38 @@ msgstr "Página de pesquisa"
 msgid "Category page"
 msgstr "Página de catergorias"
 
-#: src/bz-addons-dialog.blp:14 src/bz-full-view.blp:665
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:73
+msgid "Shuk 0.5.10 - Initial hard fork from Bazaar"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:75
+msgid "Forked from Bazaar 0.5.10 by Adam Masciola"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:76
+msgid "Renamed to Shuk with app ID dev.bennypowers.Shuk"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:77
+msgid "All Bazaar functionality preserved"
+msgstr ""
+
+#: src/bz-addons-dialog.blp:14 src/bz-full-view.blp:668
 msgid "Manage Add-ons"
 msgstr "Gerenciar Extensões"
 
 #: src/bz-addons-dialog.c:90 src/bz-full-view.blp:505
-#: src/bz-transaction-view.blp:212 src/bz-window.c:1107
+#: src/bz-transaction-view.blp:212 src/bz-window.c:1125
 msgid "Remove"
 msgstr "Remover"
 
-#: src/bz-addons-dialog.c:95 src/bz-full-view.blp:272 src/bz-full-view.blp:492
-#: src/bz-transaction-view.blp:186 src/bz-window.c:1084
+#: src/bz-addons-dialog.c:95 src/bz-full-view.blp:277 src/bz-full-view.blp:492
+#: src/bz-transaction-view.blp:186 src/bz-window.c:1102
 msgid "Install"
 msgstr "Instalar"
 
 #: src/bz-age-rating-dialog.blp:7 src/bz-age-rating-dialog.blp:50
-#: src/bz-full-view.c:363 src/bz-full-view.c:370
+#: src/bz-full-view.c:385 src/bz-full-view.c:392
 msgid "Age Rating"
 msgstr "Classificação Indicativa"
 
@@ -445,7 +464,7 @@ msgid "%s • %s"
 msgstr "%s • %s"
 
 #. Translators: Age rating format, e.g. "12+" for ages 12 and up
-#: src/bz-age-rating-dialog.c:752 src/bz-full-view.c:353
+#: src/bz-age-rating-dialog.c:752 src/bz-full-view.c:375
 #, c-format
 msgid "%d+"
 msgstr "%d+"
@@ -543,7 +562,7 @@ msgstr "Do tamanho da Wikipedia"
 msgid "Without any media"
 msgstr "Sem nenhuma mídia"
 
-#: src/bz-application.c:561
+#: src/bz-application.c:556
 msgid ""
 "This functionality is currently disabled. It is recommended you download and "
 "install Flatseal to manage app permissions."
@@ -551,34 +570,34 @@ msgstr ""
 "Esta funcionalidade está atualmente desativada. É recomendado baixar e "
 "instalar o Flatseal para gerenciar permissões de aplicativos."
 
-#: src/bz-application.c:643
+#: src/bz-application.c:638
 msgctxt "About Dialog Developer Credit"
 msgid "Adam Masciola <kolunmi@posteo.net>"
 msgstr "Adam Masciola <kolunmi@posteo.net>"
 
-#: src/bz-application.c:644
+#: src/bz-application.c:639
 msgctxt "About Dialog Developer Credit"
 msgid "Alexander Vanhee"
 msgstr "Alexander Vanhee"
 
-#: src/bz-application.c:666
+#: src/bz-application.c:661
 msgid "Adam Masciola"
 msgstr "Adam Masciola"
 
 #. Translators: Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
-#: src/bz-application.c:669
+#: src/bz-application.c:664
 msgid "translator-credits"
 msgstr "João Victor <victorsouzaleal@gmail.com>, 2025"
 
-#: src/bz-application.c:793
+#: src/bz-application.c:788
 msgid "Performing setup..."
 msgstr "Realizando configuração"
 
-#: src/bz-application.c:822 src/bz-application.c:831
+#: src/bz-application.c:817 src/bz-application.c:826
 msgid "Set Up Flathub"
 msgstr "Configurando Flathub"
 
-#: src/bz-application.c:825
+#: src/bz-application.c:820
 msgid ""
 "Flathub is not set up on this system. You will not be able to browse and "
 "install applications in Shuk if its unavailable.\n"
@@ -591,25 +610,25 @@ msgstr ""
 "Você ainda pode utilizar o Shuk para navegador e remover aplicativos já "
 "instalados."
 
-#: src/bz-application.c:830 src/bz-update-dialog.blp:6
+#: src/bz-application.c:825 src/bz-update-dialog.blp:6
 msgid "Later"
 msgstr "Depois"
 
-#: src/bz-application.c:1229
+#: src/bz-application.c:1225
 msgid "Synchronizing..."
 msgstr "Sincronizando..."
 
-#: src/bz-application.c:1368
+#: src/bz-application.c:1364
 #, c-format
 msgid "Receiving %d entries..."
 msgstr "Obtendo %d entradas"
 
-#: src/bz-application.c:1373
+#: src/bz-application.c:1369
 msgid "Checking for updates..."
 msgstr "Verificando atualizações..."
 
 #: src/bz-curated-view.blp:11 src/bz-flathub-page.blp:19
-#: src/bz-full-view.blp:53 src/bz-installed-page.blp:15 src/bz-window.blp:183
+#: src/bz-full-view.blp:54 src/bz-installed-page.blp:15 src/bz-window.blp:182
 msgid "Empty"
 msgstr "Vazio"
 
@@ -911,8 +930,8 @@ msgid "More Mobile apps"
 msgstr "Mais Aplicativos Móveis"
 
 #: src/bz-flathub-page.blp:379
-msgid "We ♥ Games"
-msgstr "Nós ♥ Jogos"
+msgid "We​ ♥​ Games"
+msgstr ""
 
 #: src/bz-flathub-page.blp:392
 msgid "Games and apps to run your favorite titles"
@@ -972,51 +991,51 @@ msgctxt "Project URL Type"
 msgid "Contribute"
 msgstr "Contribuir"
 
-#: src/bz-full-view.blp:20 src/bz-window.blp:126 src/bz-window.blp:378
+#: src/bz-full-view.blp:21 src/bz-window.blp:126 src/bz-window.blp:379
 msgid "Toggle transaction sidebar"
 msgstr "Alternar barra lateral de transações"
 
-#: src/bz-full-view.blp:43 src/bz-window.blp:401
+#: src/bz-full-view.blp:44 src/bz-window.blp:401
 msgid "Main Menu"
 msgstr "Menu Principal"
 
-#: src/bz-full-view.blp:57
+#: src/bz-full-view.blp:58
 msgid "No Results"
 msgstr "Sem Resultados"
 
-#: src/bz-full-view.blp:58
+#: src/bz-full-view.blp:59
 msgid "Try a different search query"
 msgstr "Tente outro termo de pesquisa"
 
-#: src/bz-full-view.blp:64 src/bz-window.blp:193
+#: src/bz-full-view.blp:65 src/bz-window.blp:192
 msgid "Content"
 msgstr "Conteúdo"
 
-#: src/bz-full-view.blp:206
+#: src/bz-full-view.blp:211
 msgid "Support"
 msgstr "Apoiar"
 
-#: src/bz-full-view.blp:226
+#: src/bz-full-view.blp:231
 msgid "Repository Star Count"
 msgstr "Contagem de Estrelas do Repositório"
 
-#: src/bz-full-view.blp:256 src/bz-full-view.blp:516
+#: src/bz-full-view.blp:261 src/bz-full-view.blp:516
 msgid "Open"
 msgstr "Abrir"
 
-#: src/bz-full-view.blp:269 src/bz-full-view.blp:489
+#: src/bz-full-view.blp:274 src/bz-full-view.blp:489
 msgid "Download & Install Application"
 msgstr "Baixar & Instalar Aplicativo"
 
-#: src/bz-full-view.blp:284
+#: src/bz-full-view.blp:289
 msgid "Uninstall Application"
 msgstr "Desinstalar Aplicativo"
 
-#: src/bz-full-view.blp:299 src/bz-full-view.blp:531
+#: src/bz-full-view.blp:304 src/bz-full-view.blp:531
 msgid "Install Other Version"
 msgstr "Instalar Outra Versão"
 
-#: src/bz-full-view.blp:323
+#: src/bz-full-view.blp:328
 msgid "Size"
 msgstr "Tamanho"
 
@@ -1036,95 +1055,95 @@ msgstr ""
 "Este aplicativo utiliza um runtime que não recebe mais atualizações ou "
 "atualizações de segurança. Talvez se torne inseguro para uso."
 
-#: src/bz-full-view.blp:732
+#: src/bz-full-view.blp:735
 msgid "Tags:"
 msgstr "Etiquetas:"
 
-#: src/bz-full-view.c:298
+#: src/bz-full-view.c:301
 msgid "---"
 msgstr "---"
 
 #. Translators: M is the suffix for millions
-#: src/bz-full-view.c:302
+#: src/bz-full-view.c:308
 #, c-format
-msgid "%.2fM"
-msgstr "%.2fM"
+msgid "%.*fM"
+msgstr ""
 
 #. Translators: K is the suffix for thousands
-#: src/bz-full-view.c:305
+#: src/bz-full-view.c:315
 #, c-format
-msgid "%.2fK"
-msgstr "%.2fK"
+msgid "%.*fK"
+msgstr ""
 
-#: src/bz-full-view.c:314
+#: src/bz-full-view.c:325
 #, c-format
 msgid "%d downloads in the last 30 days"
 msgstr "%d downloads nos últimos 30 dias"
 
-#: src/bz-full-view.c:335
+#: src/bz-full-view.c:357
 #, c-format
 msgid "Download size of %s"
 msgstr "Tamanho do download de %s"
 
-#: src/bz-full-view.c:368
+#: src/bz-full-view.c:390
 msgid "All Ages"
 msgstr "Todas as idades"
 
-#: src/bz-full-view.c:380
+#: src/bz-full-view.c:402
 msgid "Age rating information unavailable"
 msgstr "Classificação indicativa indisponível"
 
-#: src/bz-full-view.c:385
+#: src/bz-full-view.c:407
 msgid "Suitable for all ages"
 msgstr "Adequado para todas as idades"
 
-#: src/bz-full-view.c:387
+#: src/bz-full-view.c:409
 #, c-format
 msgid "Suitable for ages %d and up"
 msgstr "Adequado para idades de %d anos ou mais"
 
-#: src/bz-full-view.c:418
+#: src/bz-full-view.c:440
 msgid "Unknown"
 msgstr "Desconhecido"
 
-#: src/bz-full-view.c:421
+#: src/bz-full-view.c:443
 msgid "Proprietary Software"
 msgstr "Software Proprietário"
 
-#: src/bz-full-view.c:425
+#: src/bz-full-view.c:447
 #, c-format
 msgid "Free software licensed under %s"
 msgstr "Software livre sob a licença %s"
 
-#: src/bz-full-view.c:433
+#: src/bz-full-view.c:455
 msgid "Free"
 msgstr "Livre"
 
-#: src/bz-full-view.c:433 src/bz-license-dialog.blp:135
+#: src/bz-full-view.c:455 src/bz-license-dialog.blp:135
 msgid "Proprietary"
 msgstr "Proprietário"
 
-#: src/bz-full-view.c:453
+#: src/bz-full-view.c:475
 msgid "Adaptive"
 msgstr "Adaptativo"
 
-#: src/bz-full-view.c:453
+#: src/bz-full-view.c:475
 msgid "Desktop Only"
 msgstr "Somente Desktop"
 
-#: src/bz-full-view.c:459
+#: src/bz-full-view.c:481
 msgid "Works on desktop, tablets, and phones"
 msgstr "Funciona em desktops, tablets e celulares"
 
-#: src/bz-full-view.c:460
+#: src/bz-full-view.c:482
 msgid "May not work on mobile devices"
 msgstr "Talvez não funcione em dispositivos móveis"
 
-#: src/bz-full-view.c:471
+#: src/bz-full-view.c:493
 msgid "No URL"
 msgstr "Sem URL"
 
-#: src/bz-full-view.c:489
+#: src/bz-full-view.c:511
 msgid ""
 "This application has a FLOSS license, meaning the source code can be audited "
 "for safety."
@@ -1132,7 +1151,7 @@ msgstr ""
 "Este aplicativo tem uma licença livre e de código aberto, o que significa "
 "que o código fonte pode ser auditável por segurança."
 
-#: src/bz-full-view.c:490
+#: src/bz-full-view.c:512
 msgid ""
 "This application has a proprietary license, meaning the source code is "
 "developed privately and cannot be audited by an independent third party."
@@ -1141,40 +1160,40 @@ msgstr ""
 "fonte é desenvolvido de maneira privada e não pode ser auditável por "
 "terceiros."
 
-#: src/bz-full-view.c:497
+#: src/bz-full-view.c:519
 msgid "More Apps"
 msgstr "Mais Aplicativos"
 
-#: src/bz-full-view.c:498
+#: src/bz-full-view.c:520
 #, c-format
 msgid "More Apps by %s"
 msgstr "Mais Aplicativos de %s"
 
-#: src/bz-full-view.c:505
+#: src/bz-full-view.c:527
 msgid "Other Apps by this Developer"
 msgstr "Outros Aplicativos Deste Desenvolvedor"
 
-#: src/bz-full-view.c:507 src/bz-full-view.c:607
+#: src/bz-full-view.c:529 src/bz-full-view.c:629
 #, c-format
 msgid "Other Apps by %s"
 msgstr "Outros Aplicativos de %s"
 
-#: src/bz-full-view.c:609
+#: src/bz-full-view.c:631
 msgid "Other Apps"
 msgstr "Outros Aplicativos"
 
-#: src/bz-full-view.c:611
+#: src/bz-full-view.c:633
 #, c-format
 msgid "%d Application"
 msgid_plural "%d Applications"
 msgstr[0] "%d Aplicativo"
 msgstr[1] "%d Aplicativos"
 
-#: src/bz-full-view.c:952
+#: src/bz-full-view.c:972
 msgid "Show Less"
 msgstr "Mostrar Menos"
 
-#: src/bz-full-view.c:952
+#: src/bz-full-view.c:972
 msgid "Show More"
 msgstr "Mostrar Mais"
 
@@ -1308,7 +1327,7 @@ msgstr "Limpar Cache e Inspecionar"
 msgid "No Flatpaks Installed"
 msgstr "Sem Flatpaks Instalados"
 
-#: src/bz-installed-page.blp:25 src/bz-window.blp:298
+#: src/bz-installed-page.blp:25 src/bz-window.blp:297
 msgid "Installed"
 msgstr "Instalados"
 
@@ -1324,7 +1343,7 @@ msgstr ""
 "Você tem várias versões deste aplicativo instaladas. Com qual você gostaria "
 "de prosseguir? "
 
-#: src/bz-installed-page.c:402 src/bz-window.c:1083 src/bz-window.c:1106
+#: src/bz-installed-page.c:402 src/bz-window.c:1101 src/bz-window.c:1124
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -1373,136 +1392,91 @@ msgstr ""
 "\n"
 "Você pode participar e ajudar a o tornar ainda melhor."
 
-#: src/bz-preferences-dialog.blp:19
+#: src/bz-preferences-dialog.blp:11
 msgid "Preferences"
 msgstr "Preferências"
 
-#: src/bz-preferences-dialog.blp:23
+#: src/bz-preferences-dialog.blp:15
 msgid "Content Filters"
 msgstr "Filtros de Conteúdo"
 
-#: src/bz-preferences-dialog.blp:26
+#: src/bz-preferences-dialog.blp:18
 msgid "Free Software Only"
 msgstr "Somente Software Livre"
 
-#: src/bz-preferences-dialog.blp:27
+#: src/bz-preferences-dialog.blp:19
 msgid "Hide proprietary applications when browsing and searching"
 msgstr ""
 "Ocultar aplicativos proprietários dos resultados de navegação e pesquisa"
 
-#: src/bz-preferences-dialog.blp:31
+#: src/bz-preferences-dialog.blp:23
 msgid "Flathub Results Only"
 msgstr "Somente Resultados do Flathub"
 
-#: src/bz-preferences-dialog.blp:32
+#: src/bz-preferences-dialog.blp:24
 msgid ""
 "Limit search and browse results to applications only available on Flathub"
 msgstr ""
 "Limitar resultados de navegação e pesquisa aos aplicativos disponíveis no "
 "Flathub"
 
-#: src/bz-preferences-dialog.blp:36
+#: src/bz-preferences-dialog.blp:28
 msgid "Hide EOL Apps"
 msgstr "Ocultar Aplicativos em fim de vida (EOL)"
 
-#: src/bz-preferences-dialog.blp:37
+#: src/bz-preferences-dialog.blp:29
 msgid "Hide apps which are no longer supported by their developers"
 msgstr ""
 "Ocultar aplicativos que não são mais suportados por seus desenvolvedores"
 
-#: src/bz-preferences-dialog.blp:42 src/bz-window.blp:313
+#: src/bz-preferences-dialog.blp:34 src/bz-window.blp:312
 msgid "Search"
 msgstr "Pesquisar"
 
-#: src/bz-preferences-dialog.blp:45
+#: src/bz-preferences-dialog.blp:37
 msgid "Delay Search Results"
 msgstr "Atrasar Resultados de Pesquisa"
 
-#: src/bz-preferences-dialog.blp:46
+#: src/bz-preferences-dialog.blp:38
 msgid "Improve results performance by debouncing search terms"
 msgstr ""
 "Melhorar resultados de performance utilizando debouncing nos termos "
 "pesquisados"
 
-#: src/bz-preferences-dialog.blp:51
+#: src/bz-preferences-dialog.blp:43
+#, fuzzy
+msgid "Installation"
+msgstr "Instalando"
+
+#: src/bz-preferences-dialog.blp:47
+msgid ""
+"Install apps for your user account only. Doesn't require administrator "
+"privileges."
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:52
 msgid "Application Details"
 msgstr "Detalhes do Aplicativo"
 
-#: src/bz-preferences-dialog.blp:54
+#: src/bz-preferences-dialog.blp:55
 msgid "Display Star Count"
 msgstr "Mostrar Contagem de Estrelas"
 
-#: src/bz-preferences-dialog.blp:55
+#: src/bz-preferences-dialog.blp:56
 msgid "Show the star count of an application's source code repository"
 msgstr ""
 "Mostrar a contagem de estrelas do repositório código fonte da aplicação"
 
-#: src/bz-preferences-dialog.blp:80
-msgid "Progress Bar"
-msgstr "Barra de Progresso"
-
-#: src/bz-preferences-dialog.blp:81
-msgid "Choose a theme for the progress bar!"
-msgstr "Escolha um tema para a barra de progresso!"
-
-#: src/bz-preferences-dialog.blp:116
+#: src/bz-preferences-dialog.blp:90
 msgid ""
-"Shuk can fetch and display the star count from an application's source "
-"code repository on a remote Git forge. \n"
+"Shuk can fetch and display the star count from an application's source code "
+"repository on a remote Git forge. \n"
 " For projects on GitHub, rate limits may cause them not to appear."
 msgstr ""
 "Shuk pode verificar e mostrar a contagem de estrelas do repositório código "
 "fonte da aplicação em uma forja git externa.\n"
 " Para projetos no GitHub, limites de taxa talvez façam com que elas não "
 "apareçam."
-
-#: src/bz-preferences-dialog.c:32
-msgid "Accent Color"
-msgstr "Cor de destaque"
-
-#: src/bz-preferences-dialog.c:33
-msgid "Pride Colors"
-msgstr "Cores de Orgulho"
-
-#: src/bz-preferences-dialog.c:34
-msgid "Lesbian Pride Colors"
-msgstr "Cores do Orgulho Lésbico"
-
-#: src/bz-preferences-dialog.c:35
-msgid "Transgender Pride Colors"
-msgstr "Cores do Orgulho Transgênero"
-
-#: src/bz-preferences-dialog.c:36
-msgid "Nonbinary Pride Colors"
-msgstr "Cores do Orgulho Não Binário"
-
-#: src/bz-preferences-dialog.c:37
-msgid "Bisexual Pride Colors"
-msgstr "Cores do Orgulho Bisexual"
-
-#: src/bz-preferences-dialog.c:38
-msgid "Asexual Pride Colors"
-msgstr "Cores do Orgulho Asexual"
-
-#: src/bz-preferences-dialog.c:39
-msgid "Pansexual Pride Colors"
-msgstr "Cores do Orgulho Pansexual"
-
-#: src/bz-preferences-dialog.c:40
-msgid "Aromantic Pride Colors"
-msgstr "Cores do Orgulho Arromântico"
-
-#: src/bz-preferences-dialog.c:41
-msgid "Genderfluid Pride Colors"
-msgstr "Cores do Orgulho Gênero Fluído"
-
-#: src/bz-preferences-dialog.c:42
-msgid "Polysexual Pride Colors"
-msgstr "Cores do Orgulho Polissexual"
-
-#: src/bz-preferences-dialog.c:43
-msgid "Omnisexual Pride Colors"
-msgstr "Cores do Orgulho Omnissexual"
 
 #: src/bz-releases-dialog.blp:5 src/bz-releases-list.blp:26
 msgid "Version History"
@@ -1558,15 +1532,15 @@ msgstr "Copiar Link"
 msgid "Open Link"
 msgstr "Abrir Link"
 
-#: src/bz-stats-dialog.blp:26
+#: src/bz-stats-dialog.blp:28
 msgid "Timeline"
 msgstr "Linha do tempo"
 
-#: src/bz-stats-dialog.blp:44
+#: src/bz-stats-dialog.blp:46
 msgid "Installs:"
 msgstr "Instalações:"
 
-#: src/bz-stats-dialog.blp:53
+#: src/bz-stats-dialog.blp:55
 msgid "World"
 msgstr "Mundo"
 
@@ -1605,7 +1579,7 @@ msgstr "Runtime"
 msgid "Install Size"
 msgstr "Tamanho da Instalação"
 
-#: src/bz-transaction-view.blp:199 src/bz-window.blp:344
+#: src/bz-transaction-view.blp:199 src/bz-window.blp:345
 msgid "Update"
 msgstr "Atualizar"
 
@@ -1659,31 +1633,31 @@ msgstr "Depurar todas as ações"
 msgid "Tasks"
 msgstr "Tarefas"
 
-#: src/bz-window.blp:163
+#: src/bz-window.blp:162
 msgid "Stop Active Tasks"
 msgstr "Parar Tarefas Ativas"
 
-#: src/bz-window.blp:171
+#: src/bz-window.blp:170
 msgid "Clear History"
 msgstr "Limpar Histórico"
 
-#: src/bz-window.blp:187
+#: src/bz-window.blp:186
 msgid "No Tasks Yet"
 msgstr "Nenhuma Tarefa Ainda"
 
-#: src/bz-window.blp:258
+#: src/bz-window.blp:257
 msgid "Refreshing Store Content"
 msgstr "Recarregando o Conteúdo da Loja"
 
-#: src/bz-window.blp:273
+#: src/bz-window.blp:272
 msgid "Curated"
 msgstr "Recomendados"
 
-#: src/bz-window.blp:286
+#: src/bz-window.blp:285
 msgid "Flathub"
 msgstr "Flathub"
 
-#: src/bz-window.blp:330
+#: src/bz-window.blp:329
 msgid "Sync"
 msgstr "Sincronizar"
 
@@ -1711,7 +1685,7 @@ msgstr "_Sair do Shuk"
 msgid "Open Shuk Inspector"
 msgstr "Abrir Inspetor do Shuk"
 
-#: src/bz-window.c:826
+#: src/bz-window.c:844
 msgid ""
 "The ability to inspect and install local .flatpak bundle files is coming "
 "soon! In the meantime, try running\n"
@@ -1727,25 +1701,25 @@ msgstr ""
 "\n"
 "em seu terminal."
 
-#: src/bz-window.c:948
+#: src/bz-window.c:966
 msgid "Can't do that right now!"
 msgstr "Não consigo fazer isso agora!"
 
-#: src/bz-window.c:1077
+#: src/bz-window.c:1095
 #, c-format
 msgid "Install %s?"
 msgstr "Instalar %s?"
 
-#: src/bz-window.c:1080
+#: src/bz-window.c:1098
 msgid "May install additional shared components"
 msgstr "Pode instalar componentes compartilhados adicionais"
 
-#: src/bz-window.c:1099
+#: src/bz-window.c:1117
 #, c-format
 msgid "Remove %s?"
 msgstr "Remover %s?"
 
-#: src/bz-window.c:1103
+#: src/bz-window.c:1121
 #, c-format
 msgid ""
 "It will not be possible to use %s after it is uninstalled.\n"
@@ -1756,11 +1730,11 @@ msgstr ""
 "\n"
 "Configurações e dados de usuário permanecerão."
 
-#: src/bz-window.c:1268
+#: src/bz-window.c:1286
 msgid "Resume Current Tasks"
 msgstr "Retomar Tarefas Atuais"
 
-#: src/bz-window.c:1274
+#: src/bz-window.c:1292
 msgid "Pause Current Tasks"
 msgstr "Pausar Tarefas Atuais"
 
@@ -1803,465 +1777,3 @@ msgstr "Mostrar Atalhos"
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Sair"
-
-#~ msgid "Filter search results to only show applications available on Flathub"
-#~ msgstr ""
-#~ "Filtra resultados de pesquisa para exibir apenas aplicativos disponíveis "
-#~ "no Flathub"
-
-#~ msgid "Manage Addons"
-#~ msgstr "Gerenciar Extensões"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Ahmed Najmawi"
-#~ msgstr "Ahmed Najmawi"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "AtomHare"
-#~ msgstr "AtomHare"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Azenyr"
-#~ msgstr "Azenyr"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Goudarz Jafari"
-#~ msgstr "Goudarz Jafari"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Jill Fiore (Lumaeris)"
-#~ msgstr "Jill Fiore (Lumaeris)"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "João Victor (Leal)"
-#~ msgstr "João Victor (Leal)"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "KiKaraage"
-#~ msgstr "KiKaraage"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Lucosec"
-#~ msgstr "Lucosec"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Léane GRASSER"
-#~ msgstr "Léane GRASSER"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Marcel Mrówka (Microwave)"
-#~ msgstr "Marcel Mrówka (Microwave)"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Peter Dave Hello"
-#~ msgstr "Peter Dave Hello"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Pietro F."
-#~ msgstr "Pietro F."
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Sabri Ünal"
-#~ msgstr "Sabri Ünal"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Shihfu Juan"
-#~ msgstr "Shihfu Juan"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Shinsei"
-#~ msgstr "Shinsei"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "Vlastimil Dědek"
-#~ msgstr "Vlastimil Dědek"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "asen23"
-#~ msgstr "asen23"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "camegone"
-#~ msgstr "camegone"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "renner"
-#~ msgstr "renner"
-
-#~ msgctxt "About Dialog Translator Credit"
-#~ msgid "robotta"
-#~ msgstr "robotta"
-
-#~ msgid "Constructing Flatpak instance..."
-#~ msgstr "Construindo instância de Flatpak..."
-
-#~ msgid "Reusing last Flatpak instance..."
-#~ msgstr "Reutilizando última instância de Flatpak..."
-
-#~ msgid "Flathub is not registered on this system"
-#~ msgstr "Flathub não está registrado neste sistema"
-
-#~ msgid ""
-#~ "Would you like to add Flathub as a remote? If you decline, the Flathub "
-#~ "page will not be available. You can change this later."
-#~ msgstr ""
-#~ "Você gostaria de adicionar o repositório do Flathub? Se recusar, a página "
-#~ "do Flathub não estará disponível. Você pode alterar isso depois."
-
-#~ msgid "Add Flathub"
-#~ msgstr "Adicionar Flathub"
-
-#, c-format
-#~ msgid "Identifying installed entries..."
-#~ msgstr "Identificando entradas instaladas..."
-
-#, c-format
-#~ msgid ""
-#~ "Beginning remote entry retrieval while referencing %d blocklist(s)..."
-#~ msgstr ""
-#~ "Iniciando a obtenção de entradas remotas, consultando %d lista(s) de "
-#~ "bloqueio..."
-
-#, c-format
-#~ msgid "%'d of %'d"
-#~ msgstr "%'d de %'d"
-
-#, c-format
-#~ msgid "Waiting for background indexing tasks to catch up..."
-#~ msgstr "Aguardando tarefas de indexação em segundo plano..."
-
-#, c-format
-#~ msgid "Completed initialization in %0.2f seconds"
-#~ msgstr "Inicialização completada em %0.2f segundos"
-
-#~ msgid ""
-#~ "Shuk was not provided a curated content configuration. Contact your "
-#~ "operating system's support channels for assistance."
-#~ msgstr ""
-#~ "O Shuk não recebeu uma configuração de conteúdo recomendado. Contate os "
-#~ "canais de suporte do seu sistema operacional para receber assistência."
-
-#~ msgid "Graphics"
-#~ msgstr "Gráficos"
-
-#~ msgid "Office"
-#~ msgstr "Produtividade"
-
-#~ msgctxt "Project URL Type"
-#~ msgid "Homepage"
-#~ msgstr "Página Inicial"
-
-#~ msgid "This flatpak is verified by the original developers of the software."
-#~ msgstr ""
-#~ "Este flatpak foi verificado pelos desenvolvedores originais do software."
-
-#~ msgid "Share this application"
-#~ msgstr "Compartilhar este aplicativo"
-
-#~ msgid "Excludes shared components"
-#~ msgstr "Exclui componentes compartilhados"
-
-#~ msgid "Source code may not be available"
-#~ msgstr "O código-fonte pode não estar disponível"
-
-#~ msgid "Click for details"
-#~ msgstr "Clique para mais detalhes"
-
-#~ msgid "Repositories"
-#~ msgstr "Repositórios"
-
-#~ msgid "Open in browser"
-#~ msgstr "Abrir no navegador"
-
-#, c-format
-#~ msgid "%'d Monthly Downloads"
-#~ msgstr "%'d Downloads Mensais"
-
-#~ msgid "%B %-d, %Y"
-#~ msgstr "%-d de %B , %Y"
-
-#~ msgid "%B %-d"
-#~ msgstr "%-d de %B"
-
-#~ msgid "Support this application"
-#~ msgstr "Apoiar este aplicativo"
-
-#~ msgid "Run this application"
-#~ msgstr "Executar este aplicativo"
-
-#~ msgid "Run"
-#~ msgstr "Executar"
-
-#~ msgid "View Store Page"
-#~ msgstr "Visualizar Página na Loja"
-
-#~ msgid "Git Forge Star Counts"
-#~ msgstr "Contagem de Estrelas de Plataformas Git"
-
-#~ msgid "Not having a GitHub access token may trigger rate limits"
-#~ msgstr "Não ter um token de acesso do GitHub pode acionar limites de taxa"
-
-#~ msgid "Show Only Flathub Apps"
-#~ msgstr "Mostrar Apenas Apps Flathub"
-
-#~ msgid "Wait for a brief pause to reduce system load"
-#~ msgstr "Aguarde uma breve pausa para reduzir a carga do sistema"
-
-#~ msgid "Theme"
-#~ msgstr "Tema"
-
-#~ msgid "Pride Rainbow Flag"
-#~ msgstr "Bandeira do Orgulho Arco-Íris"
-
-#~ msgid "Bisexual Flag"
-#~ msgstr "Bandeira Bissexual"
-
-#~ msgid "Asexual Flag"
-#~ msgstr "Bandeira Assexual"
-
-#~ msgid "Share"
-#~ msgstr "Compartilhar"
-
-#~ msgid "Loading"
-#~ msgstr "Carregando"
-
-#~ msgid "Browse"
-#~ msgstr "Navegar"
-
-#~ msgid "App View"
-#~ msgstr "Visualização de Aplicativo"
-
-#~ msgid "Go Back"
-#~ msgstr "Voltar"
-
-#~ msgid "View curated applications"
-#~ msgstr "Ver aplicativos recomendados"
-
-#~ msgid "View the latest on Flathub"
-#~ msgstr "Ver os últimos do Flathub"
-
-#~ msgid "View installed applications"
-#~ msgstr "Ver aplicativos instalados"
-
-#~ msgid "_Quit Service"
-#~ msgstr "_Sair do Serviço"
-
-#~ msgid "Settings & user data will be kept"
-#~ msgstr "As configurações e os dados do usuário serão mantidos"
-
-#~ msgid "Calligraphy application page"
-#~ msgstr "Página de aplicativo de caligragia"
-
-#~ msgid "Download graph for Blender"
-#~ msgstr "Gráfico de Downloads para o Blender"
-
-#~ msgid "Open this image in the default image viewer"
-#~ msgstr "Abra essa imagem no visualizador de imagens padrão"
-
-#~ msgid "Copy this image to the clipboard"
-#~ msgstr "Copiar para área de transferência"
-
-#~ msgid "Apps Of The Week"
-#~ msgstr "Aplicativos da Semana"
-
-#~ msgid "App Details"
-#~ msgstr "Detalhes do App"
-
-#~ msgid "License"
-#~ msgstr "Licença"
-
-#~ msgid "Download Statistics"
-#~ msgstr "Estatísticas de Download"
-
-#~ msgid "Show Downloads Over Time"
-#~ msgstr "Mostrar downloads ao longo do tempo"
-
-#~ msgid "Remote repo name"
-#~ msgstr "Nome do repositório remoto"
-
-#, c-format
-#~ msgid "Released %x"
-#~ msgstr "Lançado em %x"
-
-#~ msgid "Downloads Over Time"
-#~ msgstr "Downloads ao Longo do Tempo"
-
-#~ msgid "Minimize Lower Bound"
-#~ msgstr "Minimizar o Limite Inferior"
-
-#~ msgid "Maximize Upper Bound"
-#~ msgstr "Maximizar o Limite Superior"
-
-#~ msgid "Updated Size"
-#~ msgstr "Tamanho Atualizado"
-
-#~ msgid "Freed Space"
-#~ msgstr "Espaço Liberado"
-
-#~ msgid "Transactions Will Appear Here"
-#~ msgstr "As Transações Aparecerão Aqui"
-
-#~ msgid "Halt the execution of transactions"
-#~ msgstr "Interromper a execução das transações"
-
-#~ msgid "Clear all finished transactions"
-#~ msgstr "Limpar todas as transações finalizadas"
-
-#~ msgid "Up to date!"
-#~ msgstr "Já está atualizado!"
-
-#~ msgid "Confirm Action"
-#~ msgstr "Confirmar Ação"
-
-#, c-format
-#~ msgid ""
-#~ "You are about to remove the following Flatpak:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Are you sure?"
-#~ msgstr ""
-#~ "Você está prestes a remover o seguinte Flatpak:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Você tem certeza?"
-
-#, c-format
-#~ msgid ""
-#~ "You are about to install the following Flatpak:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Are you sure?"
-#~ msgstr ""
-#~ "Você está prestes a instalar o seguinte Flatpak:\n"
-#~ "\n"
-#~ "<b>%s</b>\n"
-#~ "<tt>%s</tt>\n"
-#~ "\n"
-#~ "Você tem certeza?"
-
-#~ msgid "Resume the execution of transactions"
-#~ msgstr "Retomar a execução de transações"
-
-#~ msgid "Pause the execution of transactions"
-#~ msgstr "Pausar a execução de transações"
-
-#~ msgctxt "Project URL Type"
-#~ msgid "VCS Browser"
-#~ msgstr "Navegador"
-
-#~ msgid "Full Application View"
-#~ msgstr "Visualização Completa do Aplicativo"
-
-#~ msgid "Change what content is shown when viewing applications"
-#~ msgstr "Mudar qual conteúdo é mostrado ao visualizar aplicativos"
-
-#~ msgid ""
-#~ "If you do not have an access token, turning this setting on may cause "
-#~ "GitHub to eventually rate limit you."
-#~ msgstr ""
-#~ "Se você não tiver um token de acesso, ativar esta configuração pode fazer "
-#~ "com que o GitHub eventualmente limite suas requisições."
-
-#~ msgid "Type to filter"
-#~ msgstr "Digite para filtrar"
-
-#~ msgid "Exclude results with proprietary licenses"
-#~ msgstr "Excluir resultados com licenças proprietárias"
-
-#~ msgid "Advanced"
-#~ msgstr "Avançado"
-
-#~ msgid "Open this link externally"
-#~ msgstr "Abrir este link externamente"
-
-#~ msgid "Finished Tasks"
-#~ msgstr "Tarefas finalizadas"
-
-#, c-format
-#~ msgid "%s to install"
-#~ msgstr "%s para instalar"
-
-#, c-format
-#~ msgid "Received %'d entries out of %'d (%0.1f seconds elapsed)"
-#~ msgstr ""
-#~ "%'d entradas recebidas de um total de %'d (%0.1f segundos decorridos)"
-
-#~ msgid "Open in Image Viewer"
-#~ msgstr "Abrir no Visualizador de Imagens"
-
-#~ msgid "VCS Forge Star Count"
-#~ msgstr "Contagem de Estrelas da Plataforma de VCS"
-
-#~ msgid "This application does not provide a donation link"
-#~ msgstr "Este aplicativo não provê um link para doações"
-
-#~ msgid "Edit Permissions"
-#~ msgstr "Editar Permissões"
-
-#, c-format
-#~ msgid ""
-#~ "\"%s\" does not provide a donations link. This does not mean you cannot "
-#~ "support them! Try looking at their <a href=\"%s\">project page</a> for "
-#~ "more information."
-#~ msgstr ""
-#~ "\"%s\" não provê um link para doações. Isso não quer dizer que você não "
-#~ "possá apoiá-lo! Tente procurar na <a href=\"%s\">página do projeto</a> "
-#~ "para mais informações."
-
-#, c-format
-#~ msgid ""
-#~ "\"%s\" does not provide a donations link. This does not mean you cannot "
-#~ "support them! Try finding their project page for more information."
-#~ msgstr ""
-#~ "\"%s\" não provê um link para doações. Isso não quer dizer que você não "
-#~ "possá apoiá-lo! Tente procurar na página do projeto para mais informações."
-
-#~ msgid "Installing"
-#~ msgstr "Instalando"
-
-#~ msgid "Updating"
-#~ msgstr "Atualizando"
-
-#~ msgid "Removing"
-#~ msgstr "Removendo"
-
-#~ msgid "Show Animated Background"
-#~ msgstr "Mostrar Plano de Fundo Animado"
-
-#~ msgid "Whether to show the animated icon background on the home page"
-#~ msgstr "Se deseja mostrar ícone de plano de fundo animado na página inicial"
-
-#~ msgid "Keep the summary shorter, between 10 and 35 characters"
-#~ msgstr "Mantenha o resumo curto, entre 10 e 35 caracteres"
-
-#~ msgid "Main Shuk window showing Blender"
-#~ msgstr "Janela principal do Shuk mostrando o Blender"
-
-#~ msgid ""
-#~ "The number of downloads in the last 30 days. Click to view this "
-#~ "application's download statistics."
-#~ msgstr ""
-#~ "O número de downloads dos últimos 30 dias. Clique para ver as "
-#~ "estatísticas de download deste aplicativo."
-
-#~ msgid "How the application looks"
-#~ msgstr "Como o aplicativo se parece"
-
-#~ msgid "Appearance"
-#~ msgstr "Aparência"
-
-#~ msgid "Show animated background"
-#~ msgstr "Mostrar plano de fundo animado"
-
-#~ msgid "Match using regular expressions"
-#~ msgstr "Corresponder utilizando expressões regulares"
-
-#~ msgid "Hide filtering and sorting behind a crossfade effect"
-#~ msgstr ""
-#~ "Ocultar filtragem e ordenação usando um efeito de transição crossfade"

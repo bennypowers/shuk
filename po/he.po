@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shuk\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-30 01:38+0100\n"
+"POT-Creation-Date: 2025-12-02 22:39+0200\n"
 "PO-Revision-Date: 2025-12-02 21:20+0200\n"
 "Last-Translator: Benny Powers <web@bennypowers.com>\n"
 "Language-Team: Hebrew\n"
@@ -21,7 +21,7 @@ msgstr ""
 
 #: data/dev.bennypowers.Shuk.desktop.in:2
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:7 src/bz-window.blp:5
-#: src/bz-window.blp:56
+#: src/bz-window.blp:233
 msgid "Shuk"
 msgstr "Shuk"
 
@@ -34,52 +34,65 @@ msgid "GTK;System;PackageManager;Discover;Flatpak;Software;Store;"
 msgstr "GTK;System;PackageManager;Discover;Flatpak;חנות;תוכנה;"
 
 #: data/dev.bennypowers.Shuk.gschema.xml:6
+msgid "Hide EOL Entries"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.gschema.xml:7
+msgid "Hide EOL entries and entries depending on them"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.gschema.xml:11
 msgid "Show Git Forge Star Counts"
 msgstr "הצגת ספירת כוכבים מאתר הגיט"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:7
+#: data/dev.bennypowers.Shuk.gschema.xml:12
 msgid ""
 "Whether to attempt to detect and show \"star counts\" for projects in the "
 "full view"
 msgstr "האם לנסות לזהות ולהציג \"ספירת כוכבים\" עבור פרויקטים בתצוגה המלאה"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:11 src/bz-preferences-dialog.blp:35
+#: data/dev.bennypowers.Shuk.gschema.xml:16
 msgid "Only Show Free Software"
 msgstr "הצגת תוכנה חופשית בלבד"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:12
-msgid "Hide proprietary software when searching"
-msgstr "הסתרת תוכנה סגורה בחיפוש"
+#: data/dev.bennypowers.Shuk.gschema.xml:17
+#, fuzzy
+msgid "Hide proprietary software"
+msgstr "תוכנה קניינית"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:16
+#: data/dev.bennypowers.Shuk.gschema.xml:21
 msgid "Show Only Flathub Content"
 msgstr "הצגת תוכן מ-Flathub בלבד"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:17
-msgid "Filter search results to only show applications available on Flathub"
-msgstr "סינון תוצאות החיפוש להצגת יישומים הזמינים ב-Flathub בלבד"
+#: data/dev.bennypowers.Shuk.gschema.xml:22
+msgid "Hide applications which do not originate from Flathub"
+msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:21
+#: data/dev.bennypowers.Shuk.gschema.xml:26
 msgid "Debounce Search Inputs"
 msgstr "השהיית קלט חיפוש"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:22
+#: data/dev.bennypowers.Shuk.gschema.xml:27
 msgid "Add a delay before searching to prevent instant replies while typing"
 msgstr "הוספת השהיה לפני החיפוש למניעת תגובות מיידיות בזמן ההקלדה"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:40
-msgid "Global Progress Bar Theme"
-msgstr "ערכת נושא לסרגל התקדמות גלובלי"
+#: data/dev.bennypowers.Shuk.gschema.xml:31 src/bz-preferences-dialog.blp:46
+#, fuzzy
+msgid "Prefer User Installation"
+msgstr "בחירת התקנה"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:41
-msgid "Describes the look of the global progress bar"
-msgstr "מתאר את המראה של סרגל ההתקדמות הגלובלי"
+#: data/dev.bennypowers.Shuk.gschema.xml:32
+msgid ""
+"When installing new applications, prefer user installation over system-wide "
+"installation. User installations don't require administrator privileges and "
+"are isolated to your user account."
+msgstr ""
 
-#: data/dev.bennypowers.Shuk.gschema.xml:45
+#: data/dev.bennypowers.Shuk.gschema.xml:36
 msgid "Saved Window Dimensions"
 msgstr "ממדי חלון שמורים"
 
-#: data/dev.bennypowers.Shuk.gschema.xml:46
+#: data/dev.bennypowers.Shuk.gschema.xml:37
 msgid "The window dimensions to be used by the next Shuk window"
 msgstr "ממדי החלון לשימוש בחלון שוק הבא"
 
@@ -105,12 +118,9 @@ msgstr ""
 "כוללת לשונית \"מומלצים\" הניתנת להגדרה על ידי מפיצים כדי לאפשר חוויה מקומית "
 "יותר."
 
-#: data/dev.bennypowers.Shuk.metainfo.xml.in:29 src/bz-application.c:505
-msgid "Adam Masciola"
-msgstr "Adam Masciola"
-
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:54
-msgid "The home view displaying Flathub apps"
+#, fuzzy
+msgid "The home page displaying Flathub apps"
 msgstr "תצוגת הבית המציגה יישומי Flathub"
 
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:58
@@ -118,23 +128,382 @@ msgid "Nucleus app page"
 msgstr "דף היישום Nucleus"
 
 #: data/dev.bennypowers.Shuk.metainfo.xml.in:62
-msgid "Searching for Blender"
-msgstr "חיפוש עבור Blender"
+#, fuzzy
+msgid "Search page"
+msgstr "חיפוש יישומים"
 
-#: src/bz-addons-dialog.blp:14 src/bz-full-view.blp:271
-#: src/bz-installed-page.blp:132
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:66
+msgid "Category page"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:73
+msgid "Shuk 0.5.10 - Initial hard fork from Bazaar"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:75
+msgid "Forked from Bazaar 0.5.10 by Adam Masciola"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:76
+msgid "Renamed to Shuk with app ID dev.bennypowers.Shuk"
+msgstr ""
+
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:77
+msgid "All Bazaar functionality preserved"
+msgstr ""
+
+#: src/bz-addons-dialog.blp:14 src/bz-full-view.blp:668
 msgid "Manage Add-ons"
 msgstr "ניהול תוספים"
 
-#: src/bz-addons-dialog.c:88 src/bz-installed-page.blp:158
+#: src/bz-addons-dialog.c:90 src/bz-full-view.blp:505
 #: src/bz-transaction-view.blp:212 src/bz-window.c:1125
 msgid "Remove"
 msgstr "הסרה"
 
-#: src/bz-addons-dialog.c:95 src/bz-full-view.blp:244
-#: src/bz-transaction-view.blp:186 src/bz-window.c:1103
+#: src/bz-addons-dialog.c:95 src/bz-full-view.blp:277 src/bz-full-view.blp:492
+#: src/bz-transaction-view.blp:186 src/bz-window.c:1102
 msgid "Install"
 msgstr "התקנה"
+
+#: src/bz-age-rating-dialog.blp:7 src/bz-age-rating-dialog.blp:50
+#: src/bz-full-view.c:385 src/bz-full-view.c:392
+msgid "Age Rating"
+msgstr "דירוג גיל"
+
+#: src/bz-age-rating-dialog.blp:40 src/bz-age-rating-dialog.c:790
+msgid "?"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:139
+msgid "Cartoon Violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:140
+msgid "No information regarding cartoon violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:143
+msgid "Fantasy Violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:144
+msgid "No information regarding fantasy violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:147
+msgid "Realistic Violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:148
+msgid "No information regarding realistic violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:151
+msgid "Violence Depicting Bloodshed"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:152
+msgid "No information regarding bloodshed"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:155
+msgid "Sexual Violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:156
+msgid "No information regarding sexual violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:159
+msgid "Alcohol"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:160
+msgid "No information regarding references to alcohol"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:163
+msgid "Narcotics"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:164
+msgid "No information regarding references to illicit drugs"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:167
+msgid "Tobacco"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:168
+msgid "No information regarding references to tobacco products"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:171 src/bz-age-rating-dialog.c:358
+msgid "Nudity"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:172
+msgid "No information regarding nudity of any sort"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:175
+msgid "Sexual Themes"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:176
+msgid "No information regarding references to or depictions of sexual nature"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:179
+msgid "Profanity"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:180
+msgid "No information regarding profanity of any kind"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:183
+msgid "Inappropriate Humor"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:184
+msgid "No information regarding inappropriate humor"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:187
+msgid "Discrimination"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:188
+msgid "No information regarding discriminatory language of any kind"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:191
+msgid "Advertising"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:192
+msgid "No information regarding advertising of any kind"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:195
+msgid "Gambling"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:196
+msgid "No information regarding gambling of any kind"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:199
+msgid "Purchasing"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:200
+msgid "No information regarding the ability to spend money"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:203
+msgid "Chat Between Users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:204
+msgid "No information regarding ways to chat with other users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:207
+msgid "Audio Chat Between Users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:208
+msgid "No information regarding ways to talk with other users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:211
+#, fuzzy
+msgid "Contact Details"
+msgstr "יצירת קשר"
+
+#: src/bz-age-rating-dialog.c:212
+msgid ""
+"No information regarding sharing of social network usernames or email "
+"addresses"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:215
+msgid "Identifying Information"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:216
+msgid "No information regarding sharing of user information with third parties"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:219
+msgid "Location Sharing"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:220
+msgid "No information regarding sharing of physical location with other users"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:223
+msgid "Prostitution"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:224
+msgid "No information regarding references to prostitution"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:227
+msgid "Adultery"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:228
+msgid "No information regarding references to adultery"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:231
+msgid "Sexualized Characters"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:232
+msgid "No information regarding sexualized characters"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:235
+#, fuzzy
+msgid "Desecration"
+msgstr "חינוך"
+
+#: src/bz-age-rating-dialog.c:236
+msgid "No information regarding references to desecration"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:239
+msgid "Human Remains"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:240
+msgid "No information regarding visible dead human remains"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:243
+msgid "Slavery"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:244
+msgid "No information regarding references to slavery"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:307
+msgid "Does not include references to drugs"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:309
+msgid ""
+"Does not include swearing, profanity, and other kinds of strong language"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:311
+msgid "Does not include ads or monetary transactions"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:313
+msgid "Does not include sex or nudity"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:315
+msgid "Does not include uncontrolled chat functionality"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:317
+msgid "Does not include violence"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:352
+msgid "Drugs"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:354
+msgid "Strong Language"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:356
+msgid "Money"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:360
+msgid "Social"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:362
+#, fuzzy
+msgid "Violence"
+msgstr "מדע"
+
+#: src/bz-age-rating-dialog.c:564
+#, c-format
+msgid "%s • %s"
+msgstr ""
+
+#. Translators: Age rating format, e.g. "12+" for ages 12 and up
+#: src/bz-age-rating-dialog.c:752 src/bz-full-view.c:375
+#, c-format
+msgid "%d+"
+msgstr "%d+"
+
+#: src/bz-age-rating-dialog.c:782
+msgctxt "Age rating"
+msgid "All"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:846
+#, c-format
+msgid "%s has an unknown age rating"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:854
+#, c-format
+msgid "%s is suitable for everyone"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:857
+#, fuzzy, c-format
+msgid "%s is suitable for toddlers"
+msgstr "מתאים לכל הגילאים"
+
+#: src/bz-age-rating-dialog.c:860
+#, c-format
+msgid "%s is suitable for young children"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:863
+#, c-format
+msgid "%s is suitable for children"
+msgstr ""
+
+#: src/bz-age-rating-dialog.c:866
+#, fuzzy, c-format
+msgid "%s is suitable for teenagers"
+msgstr "מתאים לכל הגילאים"
+
+#: src/bz-age-rating-dialog.c:869
+#, fuzzy, c-format
+msgid "%s is suitable for adults"
+msgstr "מתאים לכל הגילאים"
+
+#: src/bz-age-rating-dialog.c:872
+#, fuzzy, c-format
+msgid "%s is suitable for %s"
+msgstr "מתאים לכל הגילאים"
+
+#: src/bz-app-size-dialog.blp:43
+msgid "--- MB"
+msgstr "--- מ\"ב"
+
+#: src/bz-app-size-dialog.blp:53
+msgid "Download Size"
+msgstr "גודל הורדה"
 
 #: src/bz-app-size-dialog.c:55
 msgid "Of the size of human DNA"
@@ -176,15 +545,7 @@ msgstr "מהגודל של ויקיפדיה"
 msgid "Without any media"
 msgstr "ללא מדיה"
 
-#: src/bz-app-size-dialog.blp:43
-msgid "--- MB"
-msgstr "--- מ\"ב"
-
-#: src/bz-app-size-dialog.blp:53
-msgid "Download Size"
-msgstr "גודל הורדה"
-
-#: src/bz-application.c:400
+#: src/bz-application.c:556
 msgid ""
 "This functionality is currently disabled. It is recommended you download and "
 "install Flatseal to manage app permissions."
@@ -192,107 +553,122 @@ msgstr ""
 "פונקציונליות זו מושבתת כרגע. מומלץ להוריד ולהתקין את Flatseal לניהול הרשאות "
 "יישומים."
 
-#: src/bz-application.c:464
+#: src/bz-application.c:638
 msgctxt "About Dialog Developer Credit"
 msgid "Adam Masciola <kolunmi@posteo.net>"
 msgstr "Adam Masciola <kolunmi@posteo.net>"
 
-#: src/bz-application.c:465
+#: src/bz-application.c:639
 msgctxt "About Dialog Developer Credit"
 msgid "Alexander Vanhee"
 msgstr "Alexander Vanhee"
 
+#: src/bz-application.c:661
+msgid "Adam Masciola"
+msgstr "Adam Masciola"
+
 #. Translators: Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
-#: src/bz-application.c:481
+#: src/bz-application.c:664
 msgid "translator-credits"
 msgstr "Benny Powers <web@bennypowers.com>, 2025"
 
-#: src/bz-application.c:1032
-msgid "Constructing Flatpak instance..."
-msgstr "בונה מופע Flatpak..."
-
-#: src/bz-application.c:1049
-msgid "Reusing last Flatpak instance..."
-msgstr "משתמש מחדש במופע Flatpak האחרון..."
-
-#: src/bz-application.c:1074
-msgid "Flathub is not registered on this system"
-msgstr "Flathub אינו רשום במערכת זו"
-
-#: src/bz-application.c:1077
-msgid ""
-"Would you like to add Flathub as a remote? If you decline, the Flathub page "
-"will not be available. You can change this later."
+#: src/bz-application.c:788
+msgid "Performing setup..."
 msgstr ""
-"האם ברצונך להוסיף את Flathub כמאגר מרוחק? אם תסרב, דף Flathub לא יהיה זמין. "
-"תוכל לשנות זאת מאוחר יותר."
 
-#: src/bz-application.c:1082 src/bz-update-dialog.blp:6
+#: src/bz-application.c:817 src/bz-application.c:826
+#, fuzzy
+msgid "Set Up Flathub"
+msgstr "Flathub"
+
+#: src/bz-application.c:820
+msgid ""
+"Flathub is not set up on this system. You will not be able to browse and "
+"install applications in Shuk if its unavailable.\n"
+"\n"
+"You can still use Shuk to browse and remove already installed apps."
+msgstr ""
+
+#: src/bz-application.c:825 src/bz-update-dialog.blp:6
 msgid "Later"
 msgstr "מאוחר יותר"
 
-#: src/bz-application.c:1083
-msgid "Add Flathub"
-msgstr "הוספת Flathub"
-
-#: src/bz-application.c:1115
-#, c-format
-msgid "Identifying installed entries..."
-msgstr "מזהה רשומות מותקנות..."
-
-#: src/bz-application.c:1127
-#, c-format
-msgid "Beginning remote entry retrieval while referencing %d blocklist(s)..."
-msgstr "מתחיל באחזור רשומות מרוחקות תוך התייחסות ל-%d רשימות חסימה..."
-
-#: src/bz-application.c:1275
-#, c-format
-msgid "Receiving Entries"
-msgstr "מקבל רשומות"
-
-#: src/bz-application.c:1276
-#, c-format
-msgid "%d of %d"
-msgstr "%d מתוך %d"
-
-#: src/bz-application.c:1286
-#, c-format
-msgid "Waiting for background indexing tasks to catch up..."
-msgstr "ממתין למשימות מפתחות ברקע להדביק את הקצב..."
-
-#: src/bz-application.c:1322
-#, c-format
-msgid "Completed initialization in %0.2f seconds"
-msgstr "האתחול הושלם תוך %0.2f שניות"
-
-#: src/bz-application.c:1327 src/bz-application.c:1482
-msgid "Checking for updates..."
-msgstr "בודק עדכונים..."
-
-#: src/bz-application.c:1366
+#: src/bz-application.c:1225
 msgid "Synchronizing..."
 msgstr "מסנכרן..."
 
-#: src/bz-browse-widget.blp:11 src/bz-flathub-page.blp:15
-#: src/bz-full-view.blp:10 src/bz-installed-page.blp:15 src/bz-window.blp:161
+#: src/bz-application.c:1364
+#, fuzzy, c-format
+msgid "Receiving %d entries..."
+msgstr "מקבל רשומות"
+
+#: src/bz-application.c:1369
+msgid "Checking for updates..."
+msgstr "בודק עדכונים..."
+
+#: src/bz-curated-view.blp:11 src/bz-flathub-page.blp:19
+#: src/bz-full-view.blp:54 src/bz-installed-page.blp:15 src/bz-window.blp:182
 msgid "Empty"
 msgstr "ריק"
 
-#: src/bz-browse-widget.blp:15
-msgid "No Curated Applications"
+#: src/bz-curated-view.blp:15
+#, fuzzy
+msgid "No Curation"
 msgstr "אין יישומים מומלצים"
 
-#: src/bz-browse-widget.blp:16
+#: src/bz-curated-view.blp:16
 msgid ""
-"Shuk was not provided a curated content configuration. Contact your "
-"operating system's support channels for assistance."
+"There is no curation information provided on this system. You can still "
+"browse applications on Flathub"
 msgstr ""
-"לשוק לא סופקה תצורת תוכן מומלץ. צור קשר עם ערוצי התמיכה של מערכת ההפעלה שלך "
-"לקבלת עזרה."
 
-#: src/bz-browse-widget.blp:22 src/bz-flathub-page.blp:26
+#: src/bz-curated-view.blp:18
+#, fuzzy
+msgid "Browse Flathub"
+msgstr "Flathub"
+
+#: src/bz-curated-view.blp:29 src/bz-curated-view.blp:33
+#: src/bz-flathub-page.blp:30 src/bz-flathub-page.blp:34
+msgid "Offline"
+msgstr "לא מקוון"
+
+#: src/bz-curated-view.blp:39 src/bz-flathub-page.blp:40
 msgid "Browser"
 msgstr "דפדפן"
+
+#: src/bz-developer-badge.c:131
+msgid "Developer information not available."
+msgstr ""
+
+#: src/bz-developer-badge.c:137 src/bz-developer-badge.c:151
+#, c-format
+msgid ""
+"The ownership of the %s app ID has not been verified and it may be a "
+"community package."
+msgstr ""
+
+#: src/bz-developer-badge.c:155
+#, c-format
+msgid ""
+"The ownership of the %s app ID has been manually verified by the Flathub "
+"team."
+msgstr ""
+
+#: src/bz-developer-badge.c:161
+#, c-format
+msgid ""
+"The ownership of the %s app ID has been verified by <b>%s</b> on <b>%s</b>."
+msgstr ""
+
+#: src/bz-developer-badge.c:168
+#, c-format
+msgid "The ownership of the %s app ID has been verified using %s."
+msgstr ""
+
+#: src/bz-developer-badge.c:172
+#, c-format
+msgid "The ownership of the %s app ID has been verified."
+msgstr ""
 
 #: src/bz-entry-inspector.blp:5
 msgid "Entry Inspector"
@@ -318,309 +694,499 @@ msgstr "סגירה"
 msgid "Copy and Close"
 msgstr "העתקה וסגירה"
 
-#: src/bz-featured-tile.blp:89
+#: src/bz-featured-tile.blp:88
 msgid "App of the Day"
 msgstr "יישום היום"
 
-#: src/bz-flathub-category.c:325
+#: src/bz-flathub-category.c:78
 msgid "Audio & Video"
 msgstr "אודיו ווידאו"
 
-#: src/bz-flathub-category.c:327
+#: src/bz-flathub-category.c:78
+msgid "Media"
+msgstr ""
+
+#: src/bz-flathub-category.c:78
+#, fuzzy
+msgid "More Audio & Video"
+msgstr "אודיו ווידאו"
+
+#: src/bz-flathub-category.c:79
 msgid "Developer Tools"
 msgstr "כלי פיתוח"
 
-#: src/bz-flathub-category.c:329
+#: src/bz-flathub-category.c:79
+#, fuzzy
+msgid "Develop"
+msgstr "כלי פיתוח"
+
+#: src/bz-flathub-category.c:79
+#, fuzzy
+msgid "More Developer Tools"
+msgstr "כלי פיתוח"
+
+#: src/bz-flathub-category.c:80
 msgid "Education"
 msgstr "חינוך"
 
-#: src/bz-flathub-category.c:331
+#: src/bz-flathub-category.c:80
+msgid "Learn"
+msgstr ""
+
+#: src/bz-flathub-category.c:80
+#, fuzzy
+msgid "More Education"
+msgstr "חינוך"
+
+#: src/bz-flathub-category.c:81
 msgid "Gaming"
 msgstr "משחקים"
 
-#: src/bz-flathub-category.c:333
+#: src/bz-flathub-category.c:81
+msgid "Play"
+msgstr ""
+
+#: src/bz-flathub-category.c:81
+#, fuzzy
+msgid "More Gaming"
+msgstr "משחקים"
+
+#: src/bz-flathub-category.c:82
 msgid "Graphics & Photography"
 msgstr "גרפיקה וצילום"
 
-#: src/bz-flathub-category.c:335
+#: src/bz-flathub-category.c:82
+msgid "Create"
+msgstr ""
+
+#: src/bz-flathub-category.c:82
+#, fuzzy
+msgid "More Graphics & Photography"
+msgstr "גרפיקה וצילום"
+
+#: src/bz-flathub-category.c:83
 msgid "Networking"
 msgstr "רשתות"
 
-#: src/bz-flathub-category.c:337
+#: src/bz-flathub-category.c:83
+msgid "Internet"
+msgstr ""
+
+#: src/bz-flathub-category.c:83
+#, fuzzy
+msgid "More Networking"
+msgstr "רשתות"
+
+#: src/bz-flathub-category.c:84
 msgid "Productivity"
 msgstr "פרודוקטיביות"
 
-#: src/bz-flathub-category.c:339
+#: src/bz-flathub-category.c:84
+msgid "Work"
+msgstr ""
+
+#: src/bz-flathub-category.c:84
+#, fuzzy
+msgid "More Productivity"
+msgstr "פרודוקטיביות"
+
+#: src/bz-flathub-category.c:85
 msgid "Science"
 msgstr "מדע"
 
-#: src/bz-flathub-category.c:341
+#: src/bz-flathub-category.c:85
+#, fuzzy
+msgid "More Science"
+msgstr "מדע"
+
+#: src/bz-flathub-category.c:86
 msgid "System"
 msgstr "מערכת"
 
-#: src/bz-flathub-category.c:343
+#: src/bz-flathub-category.c:86
+#, fuzzy
+msgid "More System"
+msgstr "מערכת"
+
+#: src/bz-flathub-category.c:87
 msgid "Utilities"
 msgstr "עזרים"
 
-#: src/bz-flathub-category-section.c:137
-#, c-format
-msgid "%d applications"
-msgstr "%d יישומים"
+#: src/bz-flathub-category.c:87
+msgid "Tools"
+msgstr ""
 
-#: src/bz-flathub-category-section.c:336
-#, c-format
-msgid "More %s"
-msgstr "עוד %s"
+#: src/bz-flathub-category.c:87
+#, fuzzy
+msgid "More Utilities"
+msgstr "עזרים"
 
-#: src/bz-flathub-page.blp:19
-msgid "Flathub Not Added"
-msgstr "Flathub לא נוסף"
-
-#: src/bz-flathub-page.blp:20
-msgid "The Flathub remote was not found on any of your Flatpak installations"
-msgstr "המאגר המרוחק של Flathub לא נמצא באף אחת מהתקנות Flatpak שלך"
-
-#: src/bz-flathub-page.blp:71 src/bz-flathub-page.blp:99
-#: src/bz-flathub-page.c:168
+#: src/bz-flathub-category.c:88 src/bz-flathub-page.blp:110
+#: src/bz-flathub-page.blp:143
 msgid "Trending"
 msgstr "מגמות"
 
-#: src/bz-flathub-page.blp:76 src/bz-flathub-page.blp:225
-#: src/bz-flathub-page.c:198
-msgid "Popular"
-msgstr "פופולרי"
-
-#: src/bz-flathub-page.blp:81
-msgid "New"
-msgstr "חדש"
-
-#: src/bz-flathub-page.blp:86
-msgid "Updated"
-msgstr "מעודכן"
-
-#: src/bz-flathub-page.blp:131
+#: src/bz-flathub-category.c:88
 msgid "More Trending"
 msgstr "עוד במגמות"
 
-#: src/bz-flathub-page.blp:141 src/bz-flathub-page.c:178
-msgid "Recently Updated"
-msgstr "עודכן לאחרונה"
+#: src/bz-flathub-category.c:89 src/bz-flathub-page.blp:116
+#: src/bz-flathub-page.blp:176
+msgid "Popular"
+msgstr "פופולרי"
 
-#: src/bz-flathub-page.blp:173
-msgid "More Updated"
-msgstr "עוד שעודכנו"
-
-#: src/bz-flathub-page.blp:183 src/bz-flathub-page.c:188
-msgid "Recently Added"
-msgstr "נוסף לאחרונה"
-
-#: src/bz-flathub-page.blp:215
-msgid "More New"
-msgstr "עוד חדשים"
-
-#: src/bz-flathub-page.blp:257
+#: src/bz-flathub-category.c:89
 msgid "More Popular"
 msgstr "עוד פופולריים"
 
-#: src/bz-flatpak-entry.c:552
+#: src/bz-flathub-category.c:90 src/bz-flathub-page.blp:165
+msgid "Recently Added"
+msgstr "נוסף לאחרונה"
+
+#: src/bz-flathub-category.c:90 src/bz-flathub-page.blp:122
+msgid "New"
+msgstr "חדש"
+
+#: src/bz-flathub-category.c:90
+msgid "More New"
+msgstr "עוד חדשים"
+
+#: src/bz-flathub-category.c:91 src/bz-flathub-page.blp:154
+msgid "Recently Updated"
+msgstr "עודכן לאחרונה"
+
+#: src/bz-flathub-category.c:91 src/bz-flathub-page.blp:128
+msgid "Updated"
+msgstr "מעודכן"
+
+#: src/bz-flathub-category.c:91
+msgid "More Updated"
+msgstr "עוד שעודכנו"
+
+#: src/bz-flathub-category.c:92
+#, fuzzy
+msgid "Mobile"
+msgstr "תמיכה בנייד"
+
+#: src/bz-flathub-category.c:92
+#, fuzzy
+msgid "More Mobile"
+msgstr "עוד חדשים"
+
+#: src/bz-flathub-page.blp:23
+msgid "Flathub Not Added"
+msgstr "Flathub לא נוסף"
+
+#: src/bz-flathub-page.blp:24
+msgid "The Flathub remote was not found on any of your Flatpak installations"
+msgstr "המאגר המרוחק של Flathub לא נמצא באף אחת מהתקנות Flatpak שלך"
+
+#: src/bz-flathub-page.blp:48
+#, fuzzy
+msgid "Flathub Unavailable"
+msgstr "דף Flathub"
+
+#: src/bz-flathub-page.blp:49
+msgid ""
+"We could not connect to Flathub. You can still manage and search for "
+"applications."
+msgstr ""
+
+#: src/bz-flathub-page.blp:52
+msgid "Search Apps"
+msgstr "חיפוש יישומים"
+
+#: src/bz-flathub-page.blp:261
+#, fuzzy
+msgid "On the Go"
+msgstr "ב-NES"
+
+#: src/bz-flathub-page.blp:273
+msgid "Apps for your Linux phones and tablets"
+msgstr ""
+
+#: src/bz-flathub-page.blp:284
+#, fuzzy
+msgid "More Mobile Apps"
+msgstr "תמיכה בנייד"
+
+#: src/bz-flathub-page.blp:319
+#, fuzzy
+msgid "More Mobile apps"
+msgstr "תמיכה בנייד"
+
+#: src/bz-flathub-page.blp:379
+msgid "We​ ♥​ Games"
+msgstr ""
+
+#: src/bz-flathub-page.blp:392
+msgid "Games and apps to run your favorite titles"
+msgstr ""
+
+#: src/bz-flathub-page.blp:426
+#, fuzzy
+msgid "More Games"
+msgstr "עוד %s"
+
+#: src/bz-flatpak-entry.c:574
 msgctxt "Project URL Type"
 msgid "Flathub Page"
 msgstr "דף Flathub"
 
-#: src/bz-flatpak-entry.c:573
+#: src/bz-flatpak-entry.c:595
 msgctxt "Project URL Type"
 msgid "Project Website"
 msgstr "אתר הפרויקט"
 
-#: src/bz-flatpak-entry.c:577
+#: src/bz-flatpak-entry.c:599
 msgctxt "Project URL Type"
 msgid "Issue Tracker"
 msgstr "מעקב תקלות"
 
-#: src/bz-flatpak-entry.c:581
+#: src/bz-flatpak-entry.c:603
 msgctxt "Project URL Type"
 msgid "FAQ"
 msgstr "שאלות ותשובות"
 
-#: src/bz-flatpak-entry.c:585
+#: src/bz-flatpak-entry.c:607
 msgctxt "Project URL Type"
 msgid "Help"
 msgstr "עזרה"
 
-#: src/bz-flatpak-entry.c:589
+#: src/bz-flatpak-entry.c:611
 msgctxt "Project URL Type"
 msgid "Donate"
 msgstr "תרומה"
 
-#: src/bz-flatpak-entry.c:595
+#: src/bz-flatpak-entry.c:617
 msgctxt "Project URL Type"
 msgid "Translate"
 msgstr "תרגום"
 
-#: src/bz-flatpak-entry.c:599
+#: src/bz-flatpak-entry.c:621
 msgctxt "Project URL Type"
 msgid "Contact"
 msgstr "יצירת קשר"
 
-#: src/bz-flatpak-entry.c:603
+#: src/bz-flatpak-entry.c:625
 msgctxt "Project URL Type"
 msgid "Source Code"
 msgstr "קוד מקור"
 
-#: src/bz-flatpak-entry.c:609
+#: src/bz-flatpak-entry.c:631
 msgctxt "Project URL Type"
 msgid "Contribute"
 msgstr "תרומה לפרויקט"
 
-#: src/bz-full-view.blp:14
+#: src/bz-full-view.blp:21 src/bz-window.blp:126 src/bz-window.blp:379
+msgid "Toggle transaction sidebar"
+msgstr "הצג/הסתר סרגל צד של עסקאות"
+
+#: src/bz-full-view.blp:44 src/bz-window.blp:401
+msgid "Main Menu"
+msgstr "תפריט ראשי"
+
+#: src/bz-full-view.blp:58
 msgid "No Results"
 msgstr "אין תוצאות"
 
-#: src/bz-full-view.blp:15
+#: src/bz-full-view.blp:59
 msgid "Try a different search query"
 msgstr "נסה שאילתת חיפוש אחרת"
 
-#: src/bz-full-view.blp:21 src/bz-window.blp:171
+#: src/bz-full-view.blp:65 src/bz-window.blp:192
 msgid "Content"
 msgstr "תוכן"
 
-#: src/bz-full-view.blp:151
-msgid "Verified by the original developers"
-msgstr "מאומת על ידי המפתחים המקוריים"
-
-#: src/bz-full-view.blp:178
+#: src/bz-full-view.blp:211
 msgid "Support"
 msgstr "תמיכה"
 
-#: src/bz-full-view.blp:198
+#: src/bz-full-view.blp:231
 msgid "Repository Star Count"
 msgstr "ספירת כוכבים במאגר"
 
-#: src/bz-full-view.blp:228
+#: src/bz-full-view.blp:261 src/bz-full-view.blp:516
 msgid "Open"
 msgstr "פתיחה"
 
-#: src/bz-full-view.blp:241
+#: src/bz-full-view.blp:274 src/bz-full-view.blp:489
 msgid "Download & Install Application"
 msgstr "הורדה והתקנת היישום"
 
-#: src/bz-full-view.blp:256
+#: src/bz-full-view.blp:289
 msgid "Uninstall Application"
 msgstr "הסרת היישום"
 
-#: src/bz-full-view.blp:284
+#: src/bz-full-view.blp:304 src/bz-full-view.blp:531
 msgid "Install Other Version"
 msgstr "התקנת גרסה אחרת"
 
-#: src/bz-full-view.blp:308
-msgid "Download"
-msgstr "הורדה"
+#: src/bz-full-view.blp:328
+msgid "Size"
+msgstr ""
 
-#: src/bz-full-view.blp:424
-msgid "Downloads/mo"
+#: src/bz-full-view.blp:433
+#, fuzzy
+msgid "Downloads /mo"
 msgstr "הורדות/חודש"
 
-#: src/bz-full-view.c:259
+#: src/bz-full-view.blp:550
+msgid "Stopped Receiving Core Updates"
+msgstr ""
+
+#: src/bz-full-view.blp:564
+msgid ""
+"This app uses a runtime that no longer receives updates or security fixes. "
+"It may become unsafe to use."
+msgstr ""
+
+#: src/bz-full-view.blp:735
+msgid "Tags:"
+msgstr ""
+
+#: src/bz-full-view.c:301
 msgid "---"
 msgstr "---"
 
-#: src/bz-full-view.c:263
+#. Translators: M is the suffix for millions
+#: src/bz-full-view.c:308
 #, c-format
-msgid "%.2f M"
-msgstr "%.2f M"
+msgid "%.*fM"
+msgstr ""
 
-#: src/bz-full-view.c:266
+#. Translators: K is the suffix for thousands
+#: src/bz-full-view.c:315
 #, c-format
-msgid "%.2f K"
-msgstr "%.2f K"
+msgid "%.*fK"
+msgstr ""
 
-#: src/bz-full-view.c:275
+#: src/bz-full-view.c:325
 #, c-format
 msgid "%d downloads in the last 30 days"
 msgstr "%d הורדות ב-30 הימים האחרונים"
 
-#: src/bz-full-view.c:296
+#: src/bz-full-view.c:357
 #, c-format
 msgid "Download size of %s"
 msgstr "גודל הורדה של %s"
 
-#: src/bz-full-view.c:306
-#, c-format
-msgid "%d+"
-msgstr "%d+"
-
-#: src/bz-full-view.c:314
+#: src/bz-full-view.c:390
 msgid "All Ages"
 msgstr "לכל הגילאים"
 
-#: src/bz-full-view.c:316
-msgid "Age Rating"
-msgstr "דירוג גיל"
+#: src/bz-full-view.c:402
+msgid "Age rating information unavailable"
+msgstr ""
 
-#: src/bz-full-view.c:324
+#: src/bz-full-view.c:407
 msgid "Suitable for all ages"
 msgstr "מתאים לכל הגילאים"
 
-#: src/bz-full-view.c:326
+#: src/bz-full-view.c:409
 #, c-format
 msgid "Suitable for ages %d and up"
 msgstr "מתאים לגילאי %d ומעלה"
 
-#: src/bz-full-view.c:346
+#: src/bz-full-view.c:440
 msgid "Unknown"
 msgstr "לא ידוע"
 
-#: src/bz-full-view.c:349
+#: src/bz-full-view.c:443
 msgid "Proprietary Software"
 msgstr "תוכנה קניינית"
 
-#: src/bz-full-view.c:353
+#: src/bz-full-view.c:447
 #, c-format
 msgid "Free software licensed under %s"
 msgstr "תוכנה חופשית ברישיון תחת %s"
 
-#: src/bz-full-view.c:361
+#: src/bz-full-view.c:455
 msgid "Free"
 msgstr "חינם"
 
-#: src/bz-full-view.c:361
+#: src/bz-full-view.c:455 src/bz-license-dialog.blp:135
 msgid "Proprietary"
 msgstr "קנייני"
 
-#: src/bz-full-view.c:381
+#: src/bz-full-view.c:475
 msgid "Adaptive"
 msgstr "מסתגל"
 
-#: src/bz-full-view.c:381
+#: src/bz-full-view.c:475
 msgid "Desktop Only"
 msgstr "נייח בלבד"
 
-#: src/bz-full-view.c:387
+#: src/bz-full-view.c:481
 msgid "Works on desktop, tablets, and phones"
 msgstr "עובד על נייח, טאבלטים וטלפונים"
 
-#: src/bz-full-view.c:388
+#: src/bz-full-view.c:482
 msgid "May not work on mobile devices"
 msgstr "עלול שלא לעבוד במכשירים ניידים"
 
-#: src/bz-full-view.c:399
+#: src/bz-full-view.c:493
 msgid "No URL"
 msgstr "אין כתובת URL"
 
-#: src/bz-full-view.c:417
+#: src/bz-full-view.c:511
 msgid ""
 "This application has a FLOSS license, meaning the source code can be audited "
 "for safety."
 msgstr ""
 "ליישום זה יש רישיון תוכנה חופשית, מה שאומר שניתן לבקר את קוד המקור לבטיחות."
 
-#: src/bz-full-view.c:418
+#: src/bz-full-view.c:512
 msgid ""
 "This application has a proprietary license, meaning the source code is "
 "developed privately and cannot be audited by an independent third party."
 msgstr ""
 "ליישום זה יש רישיון סגור, מה שאומר שקוד המקור מפותח באופן פרטי ואינו יכול "
 "להיות מבוקר על ידי צד שלישי בלתי תלוי."
+
+#: src/bz-full-view.c:519
+#, fuzzy
+msgid "More Apps"
+msgstr "עוד %s"
+
+#: src/bz-full-view.c:520
+#, fuzzy, c-format
+msgid "More Apps by %s"
+msgstr "עוד %s"
+
+#: src/bz-full-view.c:527
+msgid "Other Apps by this Developer"
+msgstr ""
+
+#: src/bz-full-view.c:529 src/bz-full-view.c:629
+#, c-format
+msgid "Other Apps by %s"
+msgstr ""
+
+#: src/bz-full-view.c:631
+#, fuzzy
+msgid "Other Apps"
+msgstr "חיפוש יישומים"
+
+#: src/bz-full-view.c:633
+#, fuzzy, c-format
+msgid "%d Application"
+msgid_plural "%d Applications"
+msgstr[0] "%d יישומים"
+msgstr[1] "%d יישומים"
+
+#: src/bz-full-view.c:972
+msgid "Show Less"
+msgstr ""
+
+#: src/bz-full-view.c:972
+#, fuzzy
+msgid "Show More"
+msgstr "הצגת קיצורי דרך"
+
+#: src/bz-hardware-support-dialog.blp:6 src/bz-hardware-support-dialog.blp:47
+msgid "Hardware Support"
+msgstr "תמיכת חומרה"
 
 #: src/bz-hardware-support-dialog.c:69
 msgid "Keyboard support"
@@ -712,31 +1278,35 @@ msgstr "%s עובד הכי טוב על חומרה ספציפית"
 msgid "%s works on most devices"
 msgstr "%s עובד על רוב המכשירים"
 
-#: src/bz-hardware-support-dialog.blp:6 src/bz-hardware-support-dialog.blp:47
-msgid "Hardware Support"
-msgstr "תמיכת חומרה"
-
 #: src/bz-inspector.blp:5
 msgid "Shuk Inspector"
 msgstr "בודק שוק"
 
-#: src/bz-inspector.blp:22
+#: src/bz-inspector.blp:33
+msgid "Background Task Info:"
+msgstr ""
+
+#: src/bz-inspector.blp:43
+msgid "Enable Global Debug Mode"
+msgstr ""
+
+#: src/bz-inspector.blp:50
 msgid "Active Blocklists"
 msgstr "רשימות חסימה פעילות"
 
-#: src/bz-inspector.blp:44
+#: src/bz-inspector.blp:67
 msgid "Active Curated-Configs"
 msgstr "תצורות מומלצים פעילות"
 
-#: src/bz-inspector.blp:66
+#: src/bz-inspector.blp:85
 msgid "All Entry Groups"
 msgstr "כל קבוצות הרשומות"
 
-#: src/bz-inspector.blp:69
+#: src/bz-inspector.blp:93
 msgid "Filter..."
 msgstr "סינון..."
 
-#: src/bz-inspector.blp:110
+#: src/bz-inspector.blp:134
 msgid "Decache and Inspect"
 msgstr "ניקוי מטמון ובדיקה"
 
@@ -744,43 +1314,31 @@ msgstr "ניקוי מטמון ובדיקה"
 msgid "No Flatpaks Installed"
 msgstr "אין Flatpaks מותקנים"
 
-#: src/bz-installed-page.blp:25 src/bz-window.blp:305 src/bz-window.blp:399
+#: src/bz-installed-page.blp:25 src/bz-window.blp:297
 msgid "Installed"
 msgstr "מותקן"
 
-#: src/bz-installed-page.blp:108
-msgid "Support this application"
-msgstr "תמיכה ביישום זה"
-
-#: src/bz-installed-page.blp:185
-msgid "More actions"
-msgstr "פעולות נוספות"
-
-#: src/bz-installed-page.blp:204
-msgid "Run this application"
-msgstr "הפעלת יישום זה"
-
-#: src/bz-installed-page.blp:216
-msgid "Run"
-msgstr "הפעלה"
-
-#: src/bz-installed-page.blp:228 src/bz-installed-page.blp:239
-msgid "View Store Page"
-msgstr "צפייה בדף החנות"
-
-#: src/bz-installed-page.c:649
+#: src/bz-installed-page.c:395
 msgid "Choose an Installation"
 msgstr "בחירת התקנה"
 
-#: src/bz-installed-page.c:652
+#: src/bz-installed-page.c:398
 msgid ""
 "You have multiple versions of this app installed. Which one would you like "
 "to proceed with? "
 msgstr "יש לך מספר גרסאות של יישום זה מותקנות. עם איזו מהן ברצונך להמשיך? "
 
-#: src/bz-installed-page.c:656 src/bz-window.c:1102 src/bz-window.c:1124
+#: src/bz-installed-page.c:402 src/bz-window.c:1101 src/bz-window.c:1124
 msgid "Cancel"
 msgstr "ביטול"
+
+#: src/bz-license-dialog.blp:77
+msgid "Community Built"
+msgstr ""
+
+#: src/bz-license-dialog.blp:176
+msgid "Get Involved"
+msgstr ""
 
 #: src/bz-license-dialog.c:115
 msgid ""
@@ -818,103 +1376,88 @@ msgstr ""
 "\n"
 "אתם יכולים להשתתף ולעזור להפוך אותו לטוב עוד יותר."
 
-#: src/bz-preferences-dialog.blp:19
+#: src/bz-preferences-dialog.blp:11
 msgid "Preferences"
 msgstr "העדפות"
 
+#: src/bz-preferences-dialog.blp:15
+#, fuzzy
+msgid "Content Filters"
+msgstr "תוכן"
+
+#: src/bz-preferences-dialog.blp:18
+#, fuzzy
+msgid "Free Software Only"
+msgstr "הצגת תוכנה חופשית בלבד"
+
+#: src/bz-preferences-dialog.blp:19
+#, fuzzy
+msgid "Hide proprietary applications when browsing and searching"
+msgstr "הסתרת יישומים קנייניים מתוצאות החיפוש"
+
 #: src/bz-preferences-dialog.blp:23
-msgid "Application Details"
-msgstr "פרטי יישום"
+msgid "Flathub Results Only"
+msgstr ""
 
-#: src/bz-preferences-dialog.blp:26
-msgid "Git Forge Star Counts"
-msgstr "ספירת כוכבי Git Forge"
+#: src/bz-preferences-dialog.blp:24
+#, fuzzy
+msgid ""
+"Limit search and browse results to applications only available on Flathub"
+msgstr "הגבלת תוצאות החיפוש ליישומים הזמינים ב-Flathub"
 
-#: src/bz-preferences-dialog.blp:27
-msgid "Not having a GitHub access token may trigger rate limits"
-msgstr "אי קיום אסימון גישה ל-GitHub עלול לגרום למגבלות קצב"
+#: src/bz-preferences-dialog.blp:28
+msgid "Hide EOL Apps"
+msgstr ""
 
-#: src/bz-preferences-dialog.blp:32 src/bz-window.blp:48 src/bz-window.blp:337
+#: src/bz-preferences-dialog.blp:29
+msgid "Hide apps which are no longer supported by their developers"
+msgstr ""
+
+#: src/bz-preferences-dialog.blp:34 src/bz-window.blp:312
 msgid "Search"
 msgstr "חיפוש"
 
-#: src/bz-preferences-dialog.blp:36
-msgid "Hide proprietary applications from search results"
-msgstr "הסתרת יישומים קנייניים מתוצאות החיפוש"
-
-#: src/bz-preferences-dialog.blp:40
-msgid "Show Only Flathub Apps"
-msgstr "הצגת יישומי Flathub בלבד"
-
-#: src/bz-preferences-dialog.blp:41
-msgid "Limit search results to applications available on Flathub"
-msgstr "הגבלת תוצאות החיפוש ליישומים הזמינים ב-Flathub"
-
-#: src/bz-preferences-dialog.blp:45
-msgid "Debounce Search Results"
+#: src/bz-preferences-dialog.blp:37
+#, fuzzy
+msgid "Delay Search Results"
 msgstr "השהיית תוצאות חיפוש"
 
-#: src/bz-preferences-dialog.blp:46
-msgid "Wait for a brief pause to reduce system load"
-msgstr "המתנה להפסקה קצרה להפחתת עומס המערכת"
+#: src/bz-preferences-dialog.blp:38
+msgid "Improve results performance by debouncing search terms"
+msgstr ""
 
-#: src/bz-preferences-dialog.blp:51
-msgid "Progress Bar"
-msgstr "סרגל התקדמות"
+#: src/bz-preferences-dialog.blp:43
+#, fuzzy
+msgid "Installation"
+msgstr "התקנה"
+
+#: src/bz-preferences-dialog.blp:47
+msgid ""
+"Install apps for your user account only. Doesn't require administrator "
+"privileges."
+msgstr ""
 
 #: src/bz-preferences-dialog.blp:52
-msgid "Choose a theme for the progress bar!"
-msgstr "בחר ערכת נושא לסרגל ההתקדמות!"
+msgid "Application Details"
+msgstr "פרטי יישום"
 
-#: src/bz-preferences-dialog.c:32
-msgid "Accent Color"
-msgstr "צבע הדגשה"
+#: src/bz-preferences-dialog.blp:55
+#, fuzzy
+msgid "Display Star Count"
+msgstr "ספירת כוכבים במאגר"
 
-#: src/bz-preferences-dialog.c:33
-msgid "Pride Colors"
-msgstr "צבעי גאווה"
+#: src/bz-preferences-dialog.blp:56
+msgid "Show the star count of an application's source code repository"
+msgstr ""
 
-#: src/bz-preferences-dialog.c:34
-msgid "Lesbian Pride Colors"
-msgstr "צבעי גאווה לסבית"
+#: src/bz-preferences-dialog.blp:90
+msgid ""
+"Shuk can fetch and display the star count from an application's source code "
+"repository on a remote Git forge. \n"
+" For projects on GitHub, rate limits may cause them not to appear."
+msgstr ""
 
-#: src/bz-preferences-dialog.c:35
-msgid "Transgender Pride Colors"
-msgstr "צבעי גאווה טרנסג'נדרית"
-
-#: src/bz-preferences-dialog.c:36
-msgid "Nonbinary Pride Colors"
-msgstr "צבעי גאווה א-בינארית"
-
-#: src/bz-preferences-dialog.c:37
-msgid "Bisexual Pride Colors"
-msgstr "צבעי גאווה ביסקסואלית"
-
-#: src/bz-preferences-dialog.c:38
-msgid "Asexual Pride Colors"
-msgstr "צבעי גאווה א-מינית"
-
-#: src/bz-preferences-dialog.c:39
-msgid "Pansexual Pride Colors"
-msgstr "צבעי גאווה פנסקסואלית"
-
-#: src/bz-preferences-dialog.c:40
-msgid "Aromantic Pride Colors"
-msgstr "צבעי גאווה א-רומנטית"
-
-#: src/bz-preferences-dialog.c:41
-msgid "Genderfluid Pride Colors"
-msgstr "צבעי גאווה ג'נדרפלואיד"
-
-#: src/bz-preferences-dialog.c:42
-msgid "Polysexual Pride Colors"
-msgstr "צבעי גאווה פוליסקסואלית"
-
-#: src/bz-preferences-dialog.c:43
-msgid "Omnisexual Pride Colors"
-msgstr "צבעי גאווה אומניסקסואלית"
-
-#: src/bz-releases-dialog.blp:5 src/bz-releases-list.blp:25
+#: src/bz-releases-dialog.blp:5 src/bz-releases-list.blp:26
 msgid "Version History"
 msgstr "היסטוריית גרסאות"
 
@@ -927,9 +1470,37 @@ msgstr "גרסה %s"
 msgid "No details for this release"
 msgstr "אין פרטים לגרסה זו"
 
-#: src/bz-search-widget.blp:69
-msgid "Search Apps"
-msgstr "חיפוש יישומים"
+#: src/bz-rich-app-tile.blp:137
+#, fuzzy
+msgid "Stopped Receiving Updates"
+msgstr "מקבל רשומות"
+
+#: src/bz-rich-app-tile.blp:154
+msgid "Get"
+msgstr ""
+
+#: src/bz-search-widget.blp:105
+msgid "Search Apps, Games, Software"
+msgstr ""
+
+#: src/bz-search-widget.blp:149
+#, fuzzy
+msgid "Categories Unavailable"
+msgstr "ישנם עדכונים זמינים"
+
+#: src/bz-search-widget.blp:150
+msgid "Search for apps using the search bar above."
+msgstr ""
+
+#: src/bz-search-widget.blp:234
+#, fuzzy
+msgid "No Applications Found"
+msgstr "אין יישומים מומלצים"
+
+#: src/bz-search-widget.c:241
+#, c-format
+msgid "No results found for \"%s\" in Flathub"
+msgstr ""
 
 #: src/bz-share-list.c:64
 msgid "Copied!"
@@ -943,19 +1514,39 @@ msgstr "העתקת קישור"
 msgid "Open Link"
 msgstr "פתיחת קישור"
 
-#: src/bz-stats-dialog.blp:26
+#: src/bz-stats-dialog.blp:28
 msgid "Timeline"
 msgstr "ציר זמן"
 
-#: src/bz-stats-dialog.blp:31
+#: src/bz-stats-dialog.blp:46
 msgid "Installs:"
 msgstr "התקנות:"
 
-#: src/bz-stats-dialog.blp:37
+#: src/bz-stats-dialog.blp:55
 msgid "World"
 msgstr "עולם"
 
-#: src/bz-transaction-manager.c:1140
+#: src/bz-tag-list.c:96
+#, fuzzy
+msgid "No Results Found"
+msgstr "אין תוצאות"
+
+#: src/bz-tag-list.c:108
+#, c-format
+msgid "Apps Tagged \"%s\""
+msgstr ""
+
+#: src/bz-tag-list.c:109
+#, fuzzy, c-format
+msgid "%d Applications"
+msgstr "%d יישומים"
+
+#: src/bz-tag-list.c:124
+#, fuzzy
+msgid "Search failed"
+msgstr "חיפוש עבור Blender"
+
+#: src/bz-transaction-manager.c:1132
 #, c-format
 msgid "Finished in %.02f seconds"
 msgstr "הסתיים תוך %.02f שניות"
@@ -972,7 +1563,7 @@ msgstr "סביבת ריצה"
 msgid "Install Size"
 msgstr "גודל התקנה"
 
-#: src/bz-transaction-view.blp:199 src/bz-window.blp:350
+#: src/bz-transaction-view.blp:199 src/bz-window.blp:345
 msgid "Update"
 msgstr "עדכון"
 
@@ -1011,99 +1602,73 @@ msgstr "%d סביבות ריצה ו/או תוספים זכאים לעדכוני�
 msgid "Additionally, %d runtimes and/or addons will be updated."
 msgstr "בנוסף, %d סביבות ריצה ו/או תוספים יעודכנו."
 
-#: src/bz-window.blp:63
-msgid "Go Home"
-msgstr "חזרה לבית"
+#: src/bz-window.blp:66
+msgid "Inspect UI Entry"
+msgstr ""
 
-#: src/bz-window.blp:86
+#: src/bz-window.blp:73
+msgid "All Debug Actions"
+msgstr ""
+
+#: src/bz-window.blp:107
 msgid "Tasks"
 msgstr "משימות"
 
-#: src/bz-window.blp:105 src/bz-window.blp:418
-msgid "Toggle transaction sidebar"
-msgstr "הצג/הסתר סרגל צד של עסקאות"
-
-#: src/bz-window.blp:141
+#: src/bz-window.blp:162
 msgid "Stop Active Tasks"
 msgstr "עצירת משימות פעילות"
 
-#: src/bz-window.blp:149
+#: src/bz-window.blp:170
 msgid "Clear History"
 msgstr "ניקוי היסטוריה"
 
-#: src/bz-window.blp:165
+#: src/bz-window.blp:186
 msgid "No Tasks Yet"
 msgstr "אין משימות עדיין"
 
-#: src/bz-window.blp:219 src/bz-window.blp:223
-msgid "Offline"
-msgstr "לא מקוון"
+#: src/bz-window.blp:257
+#, fuzzy
+msgid "Refreshing Store Content"
+msgstr "_רענון תוכן"
 
-#: src/bz-window.blp:229
-msgid "Loading"
-msgstr "טוען"
-
-#: src/bz-window.blp:270
-msgid "Browse"
-msgstr "עיון"
-
-#: src/bz-window.blp:280
-msgid "App View"
-msgstr "תצוגת יישום"
-
-#: src/bz-window.blp:295 src/bz-window.blp:392
-msgid "Flathub"
-msgstr "Flathub"
-
-#: src/bz-window.blp:325
-msgid "Go Back"
-msgstr "חזרה"
-
-#: src/bz-window.blp:381
-msgid "View curated applications"
-msgstr "צפייה ביישומים מומלצים"
-
-#: src/bz-window.blp:385
+#: src/bz-window.blp:272
 msgid "Curated"
 msgstr "מומלצים"
 
-#: src/bz-window.blp:389
-msgid "View the latest on Flathub"
-msgstr "צפייה בחדשות האחרונות ב-Flathub"
+#: src/bz-window.blp:285
+msgid "Flathub"
+msgstr "Flathub"
 
-#: src/bz-window.blp:396
-msgid "View installed applications"
-msgstr "צפייה ביישומים מותקנים"
+#: src/bz-window.blp:329
+msgid "Sync"
+msgstr ""
 
-#: src/bz-window.blp:441
-msgid "Main Menu"
-msgstr "תפריט ראשי"
-
-#: src/bz-window.blp:486
+#: src/bz-window.blp:464
 msgid "_Donate to Shuk ❤️"
 msgstr "_תרומה לשוק ❤️"
 
-#: src/bz-window.blp:491
-msgid "_Refresh Content"
-msgstr "_רענון תוכן"
-
-#: src/bz-window.blp:498
+#: src/bz-window.blp:471
 msgid "_Preferences"
 msgstr "_העדפות"
 
-#: src/bz-window.blp:503
+#: src/bz-window.blp:476
 msgid "_Keyboard Shortcuts"
 msgstr "_קיצורי מקלדת"
 
-#: src/bz-window.blp:508
+#: src/bz-window.blp:481
 msgid "_About Shuk"
 msgstr "_על אודות שוק"
 
-#: src/bz-window.blp:515
+#: src/bz-window.blp:488
 msgid "_Quit Shuk"
 msgstr "_יציאה משוק"
 
-#: src/bz-window.c:827
+#: src/bz-window.blp:497
+#, fuzzy
+msgid "Open Shuk Inspector"
+msgstr "בודק שוק"
+
+#: src/bz-window.c:844
 msgid ""
 "The ability to inspect and install local .flatpak bundle files is coming "
 "soon! In the meantime, try running\n"
@@ -1119,33 +1684,37 @@ msgstr ""
 "\n"
 "שורת הפקודה."
 
-#: src/bz-window.c:967
+#: src/bz-window.c:966
 msgid "Can't do that right now!"
 msgstr "אי אפשר לעשות זאת כרגע!"
 
-#: src/bz-window.c:1096
+#: src/bz-window.c:1095
 #, c-format
 msgid "Install %s?"
 msgstr "התקנת %s?"
 
-#: src/bz-window.c:1099
+#: src/bz-window.c:1098
 msgid "May install additional shared components"
 msgstr "עשוי להתקין רכיבים משותפים נוספים"
 
-#: src/bz-window.c:1118
+#: src/bz-window.c:1117
 #, c-format
 msgid "Remove %s?"
 msgstr "הסרת %s?"
 
 #: src/bz-window.c:1121
-msgid "Settings & user data will be kept"
-msgstr "הגדרות ונתוני משתמש יישמרו"
+#, c-format
+msgid ""
+"It will not be possible to use %s after it is uninstalled.\n"
+"\n"
+"Settings and user data will be kept."
+msgstr ""
 
-#: src/bz-window.c:1289
+#: src/bz-window.c:1286
 msgid "Resume Current Tasks"
 msgstr "חידוש משימות נוכחיות"
 
-#: src/bz-window.c:1295
+#: src/bz-window.c:1292
 msgid "Pause Current Tasks"
 msgstr "השהיית משימות נוכחיות"
 
