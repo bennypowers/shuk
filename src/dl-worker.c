@@ -20,21 +20,21 @@
 
 #define G_LOG_DOMAIN  "SHUK::DL-WORKER-SUBPROCESS"
 
-#include "bz-env.h"
-#include "bz-global-net.h"
-#include "bz-util.h"
+#include "shuk-env.h"
+#include "shuk-global-net.h"
+#include "shuk-util.h"
 
-BZ_DEFINE_DATA (
+SHUK_DEFINE_DATA (
     main,
     Main,
     {
       GMainLoop  *loop;
       GIOChannel *stdout_channel;
     },
-    BZ_RELEASE_DATA (loop, g_main_loop_unref);
-    BZ_RELEASE_DATA (stdout_channel, g_io_channel_unref));
+    SHUK_RELEASE_DATA (loop, g_main_loop_unref);
+    SHUK_RELEASE_DATA (stdout_channel, g_io_channel_unref));
 
-BZ_DEFINE_DATA (
+SHUK_DEFINE_DATA (
     download,
     Download,
     {
@@ -42,9 +42,9 @@ BZ_DEFINE_DATA (
       char       *dest;
       GIOChannel *stdout_channel;
     },
-    BZ_RELEASE_DATA (src, g_free);
-    BZ_RELEASE_DATA (dest, g_free);
-    BZ_RELEASE_DATA (stdout_channel, g_io_channel_unref));
+    SHUK_RELEASE_DATA (src, g_free);
+    SHUK_RELEASE_DATA (dest, g_free);
+    SHUK_RELEASE_DATA (stdout_channel, g_io_channel_unref));
 
 static DexFuture *
 read_stdin (MainData *data);
@@ -76,7 +76,7 @@ main (int   argc,
 
   future = dex_scheduler_spawn (
       dex_thread_pool_scheduler_get_default (),
-      bz_get_dex_stack_size (),
+      shuk_get_dex_stack_size (),
       (DexFiberFunc) read_stdin,
       main_data_ref (data), main_data_unref);
   g_main_loop_run (main_loop);
@@ -135,7 +135,7 @@ read_stdin (MainData *data)
 
       dex_future_disown (dex_scheduler_spawn (
           dex_scheduler_get_default (),
-          bz_get_dex_stack_size (),
+          shuk_get_dex_stack_size (),
           (DexFiberFunc) download_fiber,
           download_data_ref (dl_data), download_data_unref));
     }
@@ -167,7 +167,7 @@ download_fiber (DownloadData *data)
     }
 
   message = soup_message_new (SOUP_METHOD_GET, data->src);
-  success = dex_await (bz_send_with_global_http_session_then_splice_into (
+  success = dex_await (shuk_send_with_global_http_session_then_splice_into (
                            message, G_OUTPUT_STREAM (dest_output)),
                        &local_error);
   if (!success)

@@ -1,0 +1,424 @@
+/* bz-releases-list.c
+ *
+ * Copyright 2025 Alexander Vanhee, Adam Masciola
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+#include <glib/gi18n.h>
+
+#include "shuk-appstream-description-render.h"
+#include "shuk-entry.h"
+#include "shuk-release.h"
+#include "shuk-releases-list.h"
+
+/* Dialog structure */
+typedef struct
+{
+  /* Template widgets */
+  AdwDialog   parent_instance;
+  GtkListBox *releases_box;
+} ShukReleasesDialog;
+
+typedef struct
+{
+  AdwDialogClass parent_class;
+} ShukReleasesDialogClass;
+
+static GType shuk_releases_dialog_get_type (void) G_GNUC_CONST;
+G_DEFINE_TYPE (ShukReleasesDialog, shuk_releases_dialog, ADW_TYPE_DIALOG)
+
+/* Main widget structure */
+struct _ShukReleasesList
+{
+  AdwBin parent_instance;
+
+  GListModel *version_history;
+
+  /* Template widgets */
+  GtkListBox *preview_box;
+  GtkBox     *show_all_box;
+};
+
+G_DEFINE_FINAL_TYPE (ShukReleasesList, shuk_releases_list, ADW_TYPE_BIN)
+
+enum
+{
+  PROP_0,
+  PROP_VERSION_HISTORY,
+  LAST_PROP
+};
+
+static GParamSpec *props[LAST_PROP] = { 0 };
+
+static char *
+format_timestamp (gpointer object,
+                  guint64  value)
+{
+  g_autoptr (GDateTime) date = NULL;
+  g_autoptr (GDateTime) now  = NULL;
+
+  if (value == 0)
+    return NULL;
+
+  date = g_date_time_new_from_unix_utc (value);
+  now  = g_date_time_new_now_local ();
+
+  if (date == NULL || now == NULL)
+    return NULL;
+
+  if (g_date_time_get_year (date) == g_date_time_get_year (now))
+    /* Translators: This is a date format for timestamps from previous years. Used in the app releases section.
+     * %B is the full month name, %e is the day, %Y is the year.
+     * Example: "October 1, 2025"
+     * See https://docs.gtk.org/glib/method.DateTime.format.html for format options
+     * Please modify to make it sound natural in your locale.
+     *  */
+    return g_date_time_format (date, "%e %B");
+  else
+    /* Translators: This is a date format for timestamps from the current year. Used in the app releases section.
+     * %B is the full month name, %e is the day.
+     * Example: "October 1"
+     * See https://docs.gtk.org/glib/method.DateTime.format.html for format options
+     * Please modify to make it sound natural in your locale.
+     *  */
+    return g_date_time_format (date, "%e %B %Y");
+}
+
+static GtkWidget *
+create_release_row (const char *version,
+                    const char *description,
+                    guint64     timestamp)
+{
+  AdwActionRow                 *row                = NULL;
+  GtkBox                       *content_box        = NULL;
+  GtkBox                       *header_box         = NULL;
+  GtkLabel                     *version_label      = NULL;
+  GtkLabel                     *date_label         = NULL;
+  ShukAppstreamDescriptionRender *description_widget = NULL;
+  g_autofree char              *date_str           = NULL;
+  g_autofree char              *version_text       = NULL;
+
+  date_str = format_timestamp (NULL, timestamp);
+
+  row = ADW_ACTION_ROW (adw_action_row_new ());
+  gtk_list_box_row_set_activatable (GTK_LIST_BOX_ROW (row), FALSE);
+
+  content_box = GTK_BOX (gtk_box_new (GTK_ORIENTATION_VERTICAL, 3));
+  gtk_widget_set_margin_top (GTK_WIDGET (content_box), 15);
+  gtk_widget_set_margin_bottom (GTK_WIDGET (content_box), 15);
+  gtk_widget_set_margin_start (GTK_WIDGET (content_box), 15);
+  gtk_widget_set_margin_end (GTK_WIDGET (content_box), 15);
+
+  header_box = GTK_BOX (gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0));
+
+  version_text  = g_strdup_printf (_ ("Version %s"), version);
+  version_label = GTK_LABEL (gtk_label_new (version_text));
+  gtk_widget_add_css_class (GTK_WIDGET (version_label), "accent");
+  gtk_widget_add_css_class (GTK_WIDGET (version_label), "heading");
+  gtk_label_set_ellipsize (version_label, PANGO_ELLIPSIZE_END);
+  gtk_widget_set_halign (GTK_WIDGET (version_label), GTK_ALIGN_START);
+  gtk_widget_set_hexpand (GTK_WIDGET (version_label), TRUE);
+  gtk_box_append (header_box, GTK_WIDGET (version_label));
+
+  date_label = GTK_LABEL (gtk_label_new (date_str ? date_str : ""));
+  gtk_widget_add_css_class (GTK_WIDGET (date_label), "dim-label");
+  gtk_widget_set_halign (GTK_WIDGET (date_label), GTK_ALIGN_END);
+  gtk_box_append (header_box, GTK_WIDGET (date_label));
+
+  gtk_box_append (content_box, GTK_WIDGET (header_box));
+
+  if (description && *description)
+    {
+      description_widget = shuk_appstream_description_render_new ();
+      shuk_appstream_description_render_set_appstream_description (description_widget, description);
+      shuk_appstream_description_render_set_selectable (description_widget, TRUE);
+      gtk_widget_set_margin_top (GTK_WIDGET (description_widget), 10);
+    }
+  else
+    {
+      GtkLabel *fallback_label = GTK_LABEL (gtk_label_new (_ ("No details for this release")));
+      gtk_widget_set_margin_top (GTK_WIDGET (fallback_label), 5);
+      gtk_widget_add_css_class (GTK_WIDGET (fallback_label), "dim-label");
+      gtk_label_set_xalign (fallback_label, 0.0);
+      description_widget = (ShukAppstreamDescriptionRender *) fallback_label;
+    }
+
+  gtk_box_append (content_box, GTK_WIDGET (description_widget));
+  gtk_list_box_row_set_child (GTK_LIST_BOX_ROW (row), GTK_WIDGET (content_box));
+
+  return GTK_WIDGET (row);
+}
+
+static void
+shuk_releases_dialog_class_init (ShukReleasesDialogClass *klass)
+{
+  GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
+
+  gtk_widget_class_set_template_from_resource (widget_class,
+                                               "/dev/bennypowers/Shuk/shuk-releases-dialog.ui");
+  gtk_widget_class_bind_template_child (widget_class, ShukReleasesDialog, releases_box);
+}
+
+static void
+shuk_releases_dialog_init (ShukReleasesDialog *self)
+{
+  gtk_widget_init_template (GTK_WIDGET (self));
+}
+
+static GtkWidget *
+shuk_releases_dialog_new (void)
+{
+  return g_object_new (shuk_releases_dialog_get_type (), NULL);
+}
+
+static void
+shuk_releases_dialog_set_version_history (ShukReleasesDialog *self,
+                                        GListModel       *version_history)
+{
+  guint      n_items = 0;
+  GtkWidget *child   = NULL;
+
+  g_return_if_fail (self != NULL);
+
+  while ((child = gtk_widget_get_first_child (GTK_WIDGET (self->releases_box))) != NULL)
+    gtk_list_box_remove (self->releases_box, child);
+
+  if (version_history == NULL)
+    return;
+
+  n_items = g_list_model_get_n_items (version_history);
+  for (guint i = 0; i < n_items; i++)
+    {
+      g_autoptr (ShukRelease) release = NULL;
+      const char *version           = NULL;
+      const char *description       = NULL;
+      guint64     timestamp         = 0;
+      GtkWidget  *row               = NULL;
+
+      release = g_list_model_get_item (version_history, i);
+      if (release == NULL)
+        continue;
+
+      version     = shuk_release_get_version (release);
+      description = shuk_release_get_description (release);
+      timestamp   = shuk_release_get_timestamp (release);
+
+      row = create_release_row (version, description, timestamp);
+      gtk_list_box_append (self->releases_box, row);
+    }
+}
+
+static void
+clear_preview_box (ShukReleasesList *self)
+{
+  GtkWidget *child = NULL;
+
+  g_return_if_fail (SHUK_IS_RELEASES_LIST (self));
+
+  while ((child = gtk_widget_get_first_child (GTK_WIDGET (self->preview_box))) != NULL)
+    {
+      if (child == GTK_WIDGET (self->show_all_box))
+        break;
+      gtk_list_box_remove (self->preview_box, child);
+    }
+}
+
+static void
+populate_preview_box (ShukReleasesList *self)
+{
+  guint n_items = 0;
+
+  g_return_if_fail (SHUK_IS_RELEASES_LIST (self));
+
+  clear_preview_box (self);
+
+  if (self->version_history == NULL)
+    {
+      gtk_widget_set_visible (GTK_WIDGET (self->show_all_box), FALSE);
+      return;
+    }
+
+  n_items = g_list_model_get_n_items (self->version_history);
+
+  if (n_items == 0)
+    {
+      gtk_widget_set_visible (GTK_WIDGET (self->show_all_box), FALSE);
+      return;
+    }
+
+  if (n_items > 0)
+    {
+      g_autoptr (ShukRelease) release = NULL;
+      const char *version           = NULL;
+      const char *description       = NULL;
+      guint64     timestamp         = 0;
+      GtkWidget  *row               = NULL;
+
+      release = g_list_model_get_item (self->version_history, 0);
+      if (release != NULL)
+        {
+          version     = shuk_release_get_version (release);
+          description = shuk_release_get_description (release);
+          timestamp   = shuk_release_get_timestamp (release);
+
+          row = create_release_row (version, description, timestamp);
+          gtk_list_box_insert (self->preview_box, row, 0);
+        }
+    }
+
+  gtk_widget_set_visible (GTK_WIDGET (self->show_all_box), n_items > 1);
+}
+
+static void
+show_all_releases_cb (AdwButtonRow   *button,
+                      ShukReleasesList *self)
+{
+  GtkWidget        *dialog          = NULL;
+  GtkRoot          *root            = NULL;
+  ShukReleasesDialog *releases_dialog = NULL;
+
+  g_return_if_fail (SHUK_IS_RELEASES_LIST (self));
+
+  root = gtk_widget_get_root (GTK_WIDGET (self));
+  if (root == NULL)
+    return;
+
+  dialog          = shuk_releases_dialog_new ();
+  releases_dialog = (ShukReleasesDialog *) dialog;
+  shuk_releases_dialog_set_version_history (releases_dialog, self->version_history);
+  adw_dialog_present (ADW_DIALOG (dialog), GTK_WIDGET (root));
+}
+
+static void
+shuk_releases_list_dispose (GObject *object)
+{
+  ShukReleasesList *self = SHUK_RELEASES_LIST (object);
+
+  g_clear_object (&self->version_history);
+
+  G_OBJECT_CLASS (shuk_releases_list_parent_class)->dispose (object);
+}
+
+static void
+shuk_releases_list_get_property (GObject    *object,
+                               guint       prop_id,
+                               GValue     *value,
+                               GParamSpec *pspec)
+{
+  ShukReleasesList *self = SHUK_RELEASES_LIST (object);
+
+  switch (prop_id)
+    {
+    case PROP_VERSION_HISTORY:
+      g_value_set_object (value, self->version_history);
+      break;
+    default:
+      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+    }
+}
+
+static void
+shuk_releases_list_set_property (GObject      *object,
+                               guint         prop_id,
+                               const GValue *value,
+                               GParamSpec   *pspec)
+{
+  ShukReleasesList *self = SHUK_RELEASES_LIST (object);
+
+  switch (prop_id)
+    {
+    case PROP_VERSION_HISTORY:
+      shuk_releases_list_set_version_history (self, g_value_get_object (value));
+      break;
+    default:
+      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+    }
+}
+
+static void
+shuk_releases_list_class_init (ShukReleasesListClass *klass)
+{
+  GObjectClass   *object_class = G_OBJECT_CLASS (klass);
+  GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
+
+  object_class->dispose      = shuk_releases_list_dispose;
+  object_class->get_property = shuk_releases_list_get_property;
+  object_class->set_property = shuk_releases_list_set_property;
+
+  props[PROP_VERSION_HISTORY] =
+      g_param_spec_object ("version-history",
+                           NULL,
+                           NULL,
+                           G_TYPE_LIST_MODEL,
+                           G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS);
+
+  g_object_class_install_properties (object_class, LAST_PROP, props);
+
+  g_type_ensure (SHUK_TYPE_RELEASE);
+  g_type_ensure (SHUK_TYPE_APPSTREAM_DESCRIPTION_RENDER);
+
+  gtk_widget_class_set_template_from_resource (widget_class,
+                                               "/dev/bennypowers/Shuk/shuk-releases-list.ui");
+  gtk_widget_class_bind_template_child (widget_class, ShukReleasesList, preview_box);
+  gtk_widget_class_bind_template_child (widget_class, ShukReleasesList, show_all_box);
+  gtk_widget_class_bind_template_callback (widget_class, show_all_releases_cb);
+}
+
+static void
+shuk_releases_list_init (ShukReleasesList *self)
+{
+  gtk_widget_init_template (GTK_WIDGET (self));
+}
+
+GtkWidget *
+shuk_releases_list_new (void)
+{
+  return g_object_new (SHUK_TYPE_RELEASES_LIST, NULL);
+}
+
+void
+shuk_releases_list_set_version_history (ShukReleasesList *self,
+                                      GListModel     *version_history)
+{
+  g_return_if_fail (SHUK_IS_RELEASES_LIST (self));
+  g_return_if_fail (version_history == NULL || G_IS_LIST_MODEL (version_history));
+
+  if (self->version_history == version_history)
+    return;
+
+  g_clear_object (&self->version_history);
+
+  if (version_history != NULL)
+    {
+      self->version_history = g_object_ref (version_history);
+      populate_preview_box (self);
+    }
+  else
+    {
+      clear_preview_box (self);
+      gtk_widget_set_visible (GTK_WIDGET (self->show_all_box), FALSE);
+    }
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_VERSION_HISTORY]);
+}
+
+GListModel *
+shuk_releases_list_get_version_history (ShukReleasesList *self)
+{
+  g_return_val_if_fail (SHUK_IS_RELEASES_LIST (self), NULL);
+  return self->version_history;
+}

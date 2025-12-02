@@ -1,0 +1,595 @@
+/* bz-flathub-category.c
+ *
+ * Copyright 2025 Adam Masciola
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+#include <glib/gi18n.h>
+
+#include "shuk-flathub-category.h"
+#include "shuk-serializable.h"
+
+struct _ShukFlathubCategory
+{
+  GObject parent_instance;
+
+  ShukApplicationMapFactory *map_factory;
+  char                    *name;
+  GListModel              *applications;
+  GListModel              *quality_applications;
+  int                      total_entries;
+  gboolean                 is_spotlight;
+};
+
+static void
+serializable_iface_init (ShukSerializableInterface *iface);
+
+G_DEFINE_FINAL_TYPE_WITH_CODE (
+    ShukFlathubCategory,
+    shuk_flathub_category,
+    G_TYPE_OBJECT,
+    G_IMPLEMENT_INTERFACE (SHUK_TYPE_SERIALIZABLE, serializable_iface_init));
+
+enum
+{
+  PROP_0,
+
+  PROP_MAP_FACTORY,
+  PROP_NAME,
+  PROP_DISPLAY_NAME,
+  PROP_SHORT_NAME,
+  PROP_ICON_NAME,
+  PROP_APPLICATIONS,
+  PROP_QUALITY_APPLICATIONS,
+  PROP_TOTAL_ENTRIES,
+  PROP_IS_SPOTLIGHT,
+
+  LAST_PROP
+};
+static GParamSpec *props[LAST_PROP] = { 0 };
+
+static void
+clear (ShukFlathubCategory *self);
+
+typedef struct
+{
+  const char *id;
+  const char *display_name;
+  const char *short_name;
+  const char *more_of_name;
+  const char *icon_name;
+} CategoryInfo;
+
+static const CategoryInfo category_info[] = {
+  {       "audiovideo",          N_ ("Audio & Video"),    N_ ("Media"),          N_ ("More Audio & Video"), "dev.bennypowers.Shuk.Audiovideo" },
+  {      "development",        N_ ("Developer Tools"),  N_ ("Develop"),        N_ ("More Developer Tools"),    "dev.bennypowers.Shuk.Develop" },
+  {        "education",              N_ ("Education"),    N_ ("Learn"),              N_ ("More Education"),      "dev.bennypowers.Shuk.Learn" },
+  {             "game",                 N_ ("Gaming"),     N_ ("Play"),                 N_ ("More Gaming"),       "dev.bennypowers.Shuk.Play" },
+  {         "graphics", N_ ("Graphics & Photography"),   N_ ("Create"), N_ ("More Graphics & Photography"),     "dev.bennypowers.Shuk.Create" },
+  {          "network",             N_ ("Networking"), N_ ("Internet"),             N_ ("More Networking"),    "dev.bennypowers.Shuk.Network" },
+  {           "office",           N_ ("Productivity"),     N_ ("Work"),           N_ ("More Productivity"),       "dev.bennypowers.Shuk.Work" },
+  {          "science",                N_ ("Science"),  N_ ("Science"),                N_ ("More Science"),    "dev.bennypowers.Shuk.Science" },
+  {           "system",                 N_ ("System"),   N_ ("System"),                 N_ ("More System"),     "dev.bennypowers.Shuk.System" },
+  {          "utility",              N_ ("Utilities"),    N_ ("Tools"),              N_ ("More Utilities"),  "dev.bennypowers.Shuk.Utilities" },
+  {         "trending",               N_ ("Trending"), N_ ("Trending"),               N_ ("More Trending"),   "dev.bennypowers.Shuk.Trending" },
+  {          "popular",                N_ ("Popular"),  N_ ("Popular"),                N_ ("More Popular"),    "dev.bennypowers.Shuk.Popular" },
+  {   "recently-added",         N_ ("Recently Added"),      N_ ("New"),                    N_ ("More New"),        "dev.bennypowers.Shuk.New" },
+  { "recently-updated",       N_ ("Recently Updated"),  N_ ("Updated"),                N_ ("More Updated"),    "dev.bennypowers.Shuk.Updated" },
+  {           "mobile",                 N_ ("Mobile"),   N_ ("Mobile"),                 N_ ("More Mobile"),     "dev.bennypowers.Shuk.Mobile" },
+  {               NULL,                          NULL,            NULL,                               NULL,                                  NULL }
+};
+
+static const CategoryInfo *
+get_category_info (const char *category_id)
+{
+  for (int i = 0; category_info[i].id != NULL; i++)
+    {
+      if (g_strcmp0 (category_info[i].id, category_id) == 0)
+        return &category_info[i];
+    }
+  return NULL;
+}
+
+static void
+shuk_flathub_category_dispose (GObject *object)
+{
+  ShukFlathubCategory *self = SHUK_FLATHUB_CATEGORY (object);
+
+  clear (self);
+
+  G_OBJECT_CLASS (shuk_flathub_category_parent_class)->dispose (object);
+}
+
+static void
+shuk_flathub_category_get_property (GObject    *object,
+                                  guint       prop_id,
+                                  GValue     *value,
+                                  GParamSpec *pspec)
+{
+  ShukFlathubCategory *self = SHUK_FLATHUB_CATEGORY (object);
+
+  switch (prop_id)
+    {
+    case PROP_MAP_FACTORY:
+      g_value_set_object (value, shuk_flathub_category_get_map_factory (self));
+      break;
+    case PROP_NAME:
+      g_value_set_string (value, shuk_flathub_category_get_name (self));
+      break;
+    case PROP_APPLICATIONS:
+      g_value_take_object (value, shuk_flathub_category_dup_applications (self));
+      break;
+    case PROP_QUALITY_APPLICATIONS:
+      g_value_take_object (value, shuk_flathub_category_dup_quality_applications (self));
+      break;
+    case PROP_DISPLAY_NAME:
+      g_value_set_string (value, shuk_flathub_category_get_display_name (self));
+      break;
+    case PROP_SHORT_NAME:
+      g_value_set_string (value, shuk_flathub_category_get_short_name (self));
+      break;
+    case PROP_ICON_NAME:
+      g_value_set_string (value, shuk_flathub_category_get_icon_name (self));
+      break;
+    case PROP_TOTAL_ENTRIES:
+      g_value_set_int (value, shuk_flathub_category_get_total_entries (self));
+      break;
+    case PROP_IS_SPOTLIGHT:
+      g_value_set_boolean (value, shuk_flathub_category_get_is_spotlight (self));
+      break;
+    default:
+      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+    }
+}
+
+static void
+shuk_flathub_category_set_property (GObject      *object,
+                                  guint         prop_id,
+                                  const GValue *value,
+                                  GParamSpec   *pspec)
+{
+  ShukFlathubCategory *self = SHUK_FLATHUB_CATEGORY (object);
+
+  switch (prop_id)
+    {
+    case PROP_MAP_FACTORY:
+      shuk_flathub_category_set_map_factory (self, g_value_get_object (value));
+      break;
+    case PROP_NAME:
+      shuk_flathub_category_set_name (self, g_value_get_string (value));
+      break;
+    case PROP_APPLICATIONS:
+      shuk_flathub_category_set_applications (self, g_value_get_object (value));
+      break;
+    case PROP_QUALITY_APPLICATIONS:
+      shuk_flathub_category_set_quality_applications (self, g_value_get_object (value));
+      break;
+    case PROP_TOTAL_ENTRIES:
+      shuk_flathub_category_set_total_entries (self, g_value_get_int (value));
+      break;
+    case PROP_IS_SPOTLIGHT:
+      shuk_flathub_category_set_is_spotlight (self, g_value_get_boolean (value));
+      break;
+    default:
+      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+    }
+}
+
+static void
+shuk_flathub_category_class_init (ShukFlathubCategoryClass *klass)
+{
+  GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
+  object_class->set_property = shuk_flathub_category_set_property;
+  object_class->get_property = shuk_flathub_category_get_property;
+  object_class->dispose      = shuk_flathub_category_dispose;
+
+  props[PROP_MAP_FACTORY] =
+      g_param_spec_object (
+          "map-factory",
+          NULL, NULL,
+          SHUK_TYPE_APPLICATION_MAP_FACTORY,
+          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  props[PROP_NAME] =
+      g_param_spec_string (
+          "name",
+          NULL, NULL, NULL,
+          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  props[PROP_DISPLAY_NAME] =
+      g_param_spec_string (
+          "display-name",
+          NULL, NULL, NULL,
+          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
+
+  props[PROP_SHORT_NAME] =
+      g_param_spec_string (
+          "short-name",
+          NULL, NULL, NULL,
+          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
+
+  props[PROP_ICON_NAME] =
+      g_param_spec_string (
+          "icon-name",
+          NULL, NULL, NULL,
+          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
+
+  props[PROP_APPLICATIONS] =
+      g_param_spec_object (
+          "applications",
+          NULL, NULL,
+          G_TYPE_LIST_MODEL,
+          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  props[PROP_QUALITY_APPLICATIONS] =
+      g_param_spec_object (
+          "quality-applications",
+          NULL, NULL,
+          G_TYPE_LIST_MODEL,
+          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  props[PROP_TOTAL_ENTRIES] =
+      g_param_spec_int (
+          "total-entries",
+          NULL, NULL,
+          0, G_MAXINT, 0,
+          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  props[PROP_IS_SPOTLIGHT] =
+      g_param_spec_boolean (
+          "is-spotlight",
+          NULL, NULL,
+          FALSE,
+          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  g_object_class_install_properties (object_class, LAST_PROP, props);
+}
+
+static void
+shuk_flathub_category_init (ShukFlathubCategory *self)
+{
+}
+
+static void
+shuk_flathub_category_real_serialize (ShukSerializable  *serializable,
+                                    GVariantBuilder *builder)
+{
+  ShukFlathubCategory *self = SHUK_FLATHUB_CATEGORY (serializable);
+
+  if (self->name != NULL)
+    g_variant_builder_add (builder, "{sv}", "name", g_variant_new_string (self->name));
+  if (self->applications != NULL)
+    {
+      guint n_items = 0;
+
+      n_items = g_list_model_get_n_items (self->applications);
+      if (n_items > 0)
+        {
+          g_autoptr (GVariantBuilder) sub_builder = NULL;
+
+          sub_builder = g_variant_builder_new (G_VARIANT_TYPE ("as"));
+          for (guint i = 0; i < n_items; i++)
+            {
+              g_autoptr (GtkStringObject) string = NULL;
+
+              string = g_list_model_get_item (self->applications, i);
+              g_variant_builder_add (sub_builder, "s", gtk_string_object_get_string (string));
+            }
+
+          g_variant_builder_add (builder, "{sv}", "applications", g_variant_builder_end (sub_builder));
+        }
+    }
+  if (self->quality_applications != NULL)
+    {
+      guint n_items = 0;
+
+      n_items = g_list_model_get_n_items (self->quality_applications);
+      if (n_items > 0)
+        {
+          g_autoptr (GVariantBuilder) sub_builder = NULL;
+
+          sub_builder = g_variant_builder_new (G_VARIANT_TYPE ("as"));
+          for (guint i = 0; i < n_items; i++)
+            {
+              g_autoptr (GtkStringObject) string = NULL;
+
+              string = g_list_model_get_item (self->quality_applications, i);
+              g_variant_builder_add (sub_builder, "s", gtk_string_object_get_string (string));
+            }
+
+          g_variant_builder_add (builder, "{sv}", "quality-applications", g_variant_builder_end (sub_builder));
+        }
+    }
+  g_variant_builder_add (builder, "{sv}", "total-entries", g_variant_new_int32 (self->total_entries));
+}
+
+static gboolean
+shuk_flathub_category_real_deserialize (ShukSerializable *serializable,
+                                      GVariant       *import,
+                                      GError        **error)
+{
+  ShukFlathubCategory *self       = SHUK_FLATHUB_CATEGORY (serializable);
+  g_autoptr (GVariantIter) iter = NULL;
+
+  clear (self);
+
+  iter = g_variant_iter_new (import);
+  for (;;)
+    {
+      g_autofree char *key       = NULL;
+      g_autoptr (GVariant) value = NULL;
+
+      /* TODO automate this, this is awful */
+      if (!g_variant_iter_next (iter, "{sv}", &key, &value))
+        break;
+
+      if (g_strcmp0 (key, "name") == 0)
+        self->name = g_variant_dup_string (value, NULL);
+      else if (g_strcmp0 (key, "applications") == 0)
+        {
+          g_autoptr (GtkStringList) list     = NULL;
+          g_autoptr (GVariantIter) list_iter = NULL;
+
+          list = gtk_string_list_new (NULL);
+
+          list_iter = g_variant_iter_new (value);
+          for (;;)
+            {
+              g_autofree char *id = NULL;
+
+              if (!g_variant_iter_next (list_iter, "s", &id))
+                break;
+              gtk_string_list_append (list, id);
+            }
+
+          self->applications = (GListModel *) g_steal_pointer (&list);
+        }
+      else if (g_strcmp0 (key, "quality-applications") == 0)
+        {
+          g_autoptr (GtkStringList) list     = NULL;
+          g_autoptr (GVariantIter) list_iter = NULL;
+
+          list = gtk_string_list_new (NULL);
+
+          list_iter = g_variant_iter_new (value);
+          for (;;)
+            {
+              g_autofree char *id = NULL;
+
+              if (!g_variant_iter_next (list_iter, "s", &id))
+                break;
+              gtk_string_list_append (list, id);
+            }
+
+          self->quality_applications = (GListModel *) g_steal_pointer (&list);
+        }
+    }
+
+  return TRUE;
+}
+
+static void
+serializable_iface_init (ShukSerializableInterface *iface)
+{
+  iface->serialize   = shuk_flathub_category_real_serialize;
+  iface->deserialize = shuk_flathub_category_real_deserialize;
+}
+
+ShukFlathubCategory *
+shuk_flathub_category_new (void)
+{
+  return g_object_new (SHUK_TYPE_FLATHUB_CATEGORY, NULL);
+}
+
+ShukApplicationMapFactory *
+shuk_flathub_category_get_map_factory (ShukFlathubCategory *self)
+{
+  g_return_val_if_fail (SHUK_IS_FLATHUB_CATEGORY (self), NULL);
+  return self->map_factory;
+}
+
+const char *
+shuk_flathub_category_get_name (ShukFlathubCategory *self)
+{
+  g_return_val_if_fail (SHUK_IS_FLATHUB_CATEGORY (self), NULL);
+  return self->name;
+}
+
+GListModel *
+shuk_flathub_category_dup_applications (ShukFlathubCategory *self)
+{
+  g_return_val_if_fail (SHUK_IS_FLATHUB_CATEGORY (self), NULL);
+
+  if (self->applications != NULL)
+    {
+      if (self->map_factory != NULL)
+        return shuk_application_map_factory_generate (
+            self->map_factory, G_LIST_MODEL (self->applications));
+      else
+        return G_LIST_MODEL (g_object_ref (self->applications));
+    }
+  else
+    return NULL;
+}
+
+GListModel *
+shuk_flathub_category_dup_quality_applications (ShukFlathubCategory *self)
+{
+  g_return_val_if_fail (SHUK_IS_FLATHUB_CATEGORY (self), NULL);
+
+  if (self->quality_applications != NULL)
+    {
+      if (self->map_factory != NULL)
+        return shuk_application_map_factory_generate (
+            self->map_factory, G_LIST_MODEL (self->quality_applications));
+      else
+        return G_LIST_MODEL (g_object_ref (self->quality_applications));
+    }
+  else
+    return NULL;
+}
+
+int
+shuk_flathub_category_get_total_entries (ShukFlathubCategory *self)
+{
+  g_return_val_if_fail (SHUK_IS_FLATHUB_CATEGORY (self), 0);
+  return self->total_entries;
+}
+
+gboolean
+shuk_flathub_category_get_is_spotlight (ShukFlathubCategory *self)
+{
+  g_return_val_if_fail (SHUK_IS_FLATHUB_CATEGORY (self), FALSE);
+  return self->is_spotlight;
+}
+
+void
+shuk_flathub_category_set_map_factory (ShukFlathubCategory       *self,
+                                     ShukApplicationMapFactory *map_factory)
+{
+  g_return_if_fail (SHUK_IS_FLATHUB_CATEGORY (self));
+  g_return_if_fail (map_factory == NULL || SHUK_IS_APPLICATION_MAP_FACTORY (map_factory));
+
+  g_clear_object (&self->map_factory);
+  if (map_factory != NULL)
+    self->map_factory = g_object_ref (map_factory);
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_MAP_FACTORY]);
+}
+
+void
+shuk_flathub_category_set_name (ShukFlathubCategory *self,
+                              const char        *name)
+{
+  g_return_if_fail (SHUK_IS_FLATHUB_CATEGORY (self));
+
+  g_clear_pointer (&self->name, g_free);
+  if (name != NULL)
+    self->name = g_strdup (name);
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_NAME]);
+}
+
+void
+shuk_flathub_category_set_applications (ShukFlathubCategory *self,
+                                      GListModel        *applications)
+{
+  g_return_if_fail (SHUK_IS_FLATHUB_CATEGORY (self));
+
+  g_clear_pointer (&self->applications, g_object_unref);
+  if (applications != NULL)
+    self->applications = g_object_ref (applications);
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_APPLICATIONS]);
+}
+
+void
+shuk_flathub_category_set_quality_applications (ShukFlathubCategory *self,
+                                              GListModel        *applications)
+{
+  g_return_if_fail (SHUK_IS_FLATHUB_CATEGORY (self));
+
+  g_clear_pointer (&self->quality_applications, g_object_unref);
+  if (applications != NULL)
+    self->quality_applications = g_object_ref (applications);
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_QUALITY_APPLICATIONS]);
+}
+
+void
+shuk_flathub_category_set_total_entries (ShukFlathubCategory *self,
+                                       int                total_entries)
+{
+  g_return_if_fail (SHUK_IS_FLATHUB_CATEGORY (self));
+
+  if (self->total_entries == total_entries)
+    return;
+
+  self->total_entries = total_entries;
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_TOTAL_ENTRIES]);
+}
+
+void
+shuk_flathub_category_set_is_spotlight (ShukFlathubCategory *self,
+                                      gboolean           is_spotlight)
+{
+  g_return_if_fail (SHUK_IS_FLATHUB_CATEGORY (self));
+
+  if (self->is_spotlight == is_spotlight)
+    return;
+
+  self->is_spotlight = is_spotlight;
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_IS_SPOTLIGHT]);
+}
+
+const char *
+shuk_flathub_category_get_display_name (ShukFlathubCategory *self)
+{
+  const CategoryInfo *info;
+
+  g_return_val_if_fail (SHUK_IS_FLATHUB_CATEGORY (self), NULL);
+
+  info = get_category_info (self->name);
+  return info ? _ (info->display_name) : self->name;
+}
+
+const char *
+shuk_flathub_category_get_short_name (ShukFlathubCategory *self)
+{
+  const CategoryInfo *info;
+
+  g_return_val_if_fail (SHUK_IS_FLATHUB_CATEGORY (self), NULL);
+
+  info = get_category_info (self->name);
+  return info ? _ (info->short_name) : self->name;
+}
+
+const char *
+shuk_flathub_category_get_more_of_name (ShukFlathubCategory *self)
+{
+  const CategoryInfo *info;
+
+  g_return_val_if_fail (SHUK_IS_FLATHUB_CATEGORY (self), NULL);
+
+  info = get_category_info (self->name);
+  return info ? _ (info->more_of_name) : self->name;
+}
+
+const char *
+shuk_flathub_category_get_icon_name (ShukFlathubCategory *self)
+{
+  const CategoryInfo *info;
+
+  g_return_val_if_fail (SHUK_IS_FLATHUB_CATEGORY (self), NULL);
+
+  info = get_category_info (self->name);
+  return info ? info->icon_name : NULL;
+}
+
+static void
+clear (ShukFlathubCategory *self)
+{
+  g_clear_pointer (&self->map_factory, g_object_unref);
+  g_clear_pointer (&self->name, g_free);
+  g_clear_pointer (&self->applications, g_object_unref);
+  g_clear_pointer (&self->quality_applications, g_object_unref);
+}
+
+/* End of bz-flathub-category.c */

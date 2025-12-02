@@ -1,0 +1,88 @@
+using Gtk 4.0;
+
+template $ShukAppTile: Button {
+  styles [
+    "card",
+    "app-tile",
+  ]
+
+  child: Overlay {
+    [overlay]
+    Image {
+      css-name: "app-tile-installed-indicator";
+
+      halign: end;
+      valign: start;
+      icon-name: "app-installed-symbolic";
+      icon-size: normal;
+      visible: bind $invert_boolean($is_zero(template.group as <$ShukEntryGroup>.removable) as <bool>) as <bool>;
+      margin-top: 10;
+      margin-end: 10;
+    }
+
+    Box {
+      margin-start: 12;
+      margin-end: 12;
+      margin-top: 12;
+      margin-bottom: 12;
+      orientation: horizontal;
+      spacing: 15;
+      can-focus: false;
+
+      Image {
+        pixel-size: 64;
+        paintable: bind template.group as <$ShukEntryGroup>.icon-paintable;
+
+        styles ["icon-dropshadow"]
+      }
+
+      Box {
+        valign: center;
+        hexpand: true;
+        orientation: vertical;
+        spacing: 5;
+
+        Box {
+          orientation: horizontal;
+          spacing: 6;
+          margin-end: 12;
+
+          Label {
+            css-name: "app-tile-title";
+            styles [
+              "heading",
+            ]
+
+            xalign: 0.0;
+            ellipsize: end;
+            label: bind template.group as <$ShukEntryGroup>.title;
+            max-width-chars: 18;
+          }
+
+          Image {
+            css-name: "app-tile-verified-check";
+            styles [
+              "verified",
+            ]
+            visible: bind template.group as <$ShukEntryGroup>.is-verified;
+            icon-name: "verified-checkmark-symbolic";
+            pixel-size: 14;
+          }
+        }
+
+        Label {
+          css-name: "app-tile-description";
+          xalign: 0.0;
+          yalign: 0.0;
+          wrap: true;
+          ellipsize: end;
+          vexpand: true;
+          lines: 2;
+          max-width-chars: 15;
+          single-line-mode: true;
+          label: bind template.group as <$ShukEntryGroup>.description;
+        }
+      }
+    }
+  };
+}

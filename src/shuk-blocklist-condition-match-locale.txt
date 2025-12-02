@@ -1,0 +1,7 @@
+prefix=shuk
+name=blocklist_condition_match_locale
+parent-prefix=g
+parent-name=object
+author=AUTOGEN
+
+property=regex char G_TYPE_STRING string

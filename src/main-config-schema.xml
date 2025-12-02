@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<object class="BzMainConfig">
+<object class="ShukMainConfig">
   <typehint name="txt-blocklist-paths" type="GtkStringObject"/>
   <typehint name="yaml-blocklist-paths" type="GtkStringObject"/>
   <typehint name="curated-config-paths" type="GtkStringObject"/>
-  <typehint name="hooks" type="BzHook"/>
-  <typehint name="hooks.dialogs" type="BzHookDialog"/>
-  <typehint name="hooks.dialogs.options" type="BzHookDialogOption"/>
+  <typehint name="hooks" type="ShukHook"/>
+  <typehint name="hooks.dialogs" type="ShukHookDialog"/>
+  <typehint name="hooks.dialogs.options" type="ShukHookDialogOption"/>
 </object>

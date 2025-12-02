@@ -25,13 +25,13 @@
 #include <glib/gi18n.h>
 #include <libdex.h>
 
-#include "bz-application.h"
+#include "shuk-application.h"
 
 int
 main (int   argc,
       char *argv[])
 {
-  g_autoptr (BzApplication) app = NULL;
+  g_autoptr (ShukApplication) app = NULL;
   int result                    = 0;
 
   if (argc > 1 && g_strcmp0 (argv[1], "--version") == 0)
@@ -50,7 +50,7 @@ main (int   argc,
 
   g_debug ("Constructing main application object...");
   app = g_object_new (
-      BZ_TYPE_APPLICATION,
+      SHUK_TYPE_APPLICATION,
       "application-id", "dev.bennypowers.Shuk",
       "flags", G_APPLICATION_HANDLES_COMMAND_LINE,
       "resource-base-path", "/dev/bennypowers/Shuk",

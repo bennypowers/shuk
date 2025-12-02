@@ -1,0 +1,562 @@
+/* bz-search-engine.c
+ *
+ * Copyright 2025 Adam Masciola
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ *
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+#include "shuk-search-engine.h"
+#include "shuk-entry-group.h"
+#include "shuk-env.h"
+#include "shuk-search-result.h"
+#include "shuk-util.h"
+
+struct _ShukSearchEngine
+{
+  GObject parent_instance;
+
+  GListModel *model;
+};
+
+G_DEFINE_FINAL_TYPE (ShukSearchEngine, shuk_search_engine, G_TYPE_OBJECT);
+
+enum
+{
+  PROP_0,
+
+  PROP_MODEL,
+
+  LAST_PROP
+};
+static GParamSpec *props[LAST_PROP] = { 0 };
+
+static double
+test_strings (const char *query,
+              const char *against,
+              gboolean    fuzzy);
+
+typedef struct
+{
+  guint  idx;
+  double val;
+} Score;
+
+static gint
+cmp_scores (Score *a,
+            Score *b);
+
+#define PERFECT        1.0
+#define ALMOST_PERFECT 0.95
+#define SAME_CLASS     0.2
+#define SAME_CLUSTER   0.1
+#define NO_MATCH       0.0
+
+SHUK_DEFINE_DATA (
+    query_task,
+    QueryTask,
+    {
+      char     **terms;
+      GPtrArray *snapshot;
+    },
+    SHUK_RELEASE_DATA (terms, g_strfreev);
+    SHUK_RELEASE_DATA (snapshot, g_ptr_array_unref))
+static DexFuture *
+query_task_fiber (QueryTaskData *data);
+
+SHUK_DEFINE_DATA (
+    query_sub_task,
+    QuerySubTask,
+    {
+      char      *query_utf8;
+      GPtrArray *shallow_mirror;
+      double     threshold;
+      guint      work_offset;
+      guint      work_length;
+    },
+    SHUK_RELEASE_DATA (query_utf8, g_free);
+    SHUK_RELEASE_DATA (shallow_mirror, g_ptr_array_unref));
+static DexFuture *
+query_sub_task_fiber (QuerySubTaskData *data);
+
+static inline GUnicodeType
+utf8_char_class (const char *s,
+                 gunichar   *ch_out);
+
+static inline const char *
+utf8_skip_to_next_of_class (const char **s,
+                            GUnicodeType class);
+
+static void
+shuk_search_engine_dispose (GObject *object)
+{
+  ShukSearchEngine *self = SHUK_SEARCH_ENGINE (object);
+
+  g_clear_object (&self->model);
+
+  G_OBJECT_CLASS (shuk_search_engine_parent_class)->dispose (object);
+}
+
+static void
+shuk_search_engine_get_property (GObject    *object,
+                               guint       prop_id,
+                               GValue     *value,
+                               GParamSpec *pspec)
+{
+  ShukSearchEngine *self = SHUK_SEARCH_ENGINE (object);
+
+  switch (prop_id)
+    {
+    case PROP_MODEL:
+      g_value_set_object (value, shuk_search_engine_get_model (self));
+      break;
+    default:
+      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+    }
+}
+
+static void
+shuk_search_engine_set_property (GObject      *object,
+                               guint         prop_id,
+                               const GValue *value,
+                               GParamSpec   *pspec)
+{
+  ShukSearchEngine *self = SHUK_SEARCH_ENGINE (object);
+
+  switch (prop_id)
+    {
+    case PROP_MODEL:
+      shuk_search_engine_set_model (self, g_value_get_object (value));
+      break;
+    default:
+      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+    }
+}
+
+static void
+shuk_search_engine_class_init (ShukSearchEngineClass *klass)
+{
+  GObjectClass *object_class = G_OBJECT_CLASS (klass);
+
+  object_class->set_property = shuk_search_engine_set_property;
+  object_class->get_property = shuk_search_engine_get_property;
+  object_class->dispose      = shuk_search_engine_dispose;
+
+  props[PROP_MODEL] =
+      g_param_spec_object (
+          "model",
+          NULL, NULL,
+          G_TYPE_LIST_MODEL,
+          G_PARAM_READWRITE | G_PARAM_STATIC_STRINGS | G_PARAM_EXPLICIT_NOTIFY);
+
+  g_object_class_install_properties (object_class, LAST_PROP, props);
+}
+
+static void
+shuk_search_engine_init (ShukSearchEngine *self)
+{
+}
+
+ShukSearchEngine *
+shuk_search_engine_new (void)
+{
+  return g_object_new (SHUK_TYPE_SEARCH_ENGINE, NULL);
+}
+
+GListModel *
+shuk_search_engine_get_model (ShukSearchEngine *self)
+{
+  g_return_val_if_fail (SHUK_IS_SEARCH_ENGINE (self), NULL);
+  return self->model;
+}
+
+void
+shuk_search_engine_set_model (ShukSearchEngine *self,
+                            GListModel     *model)
+{
+  g_return_if_fail (SHUK_IS_SEARCH_ENGINE (self));
+  g_return_if_fail (model == NULL || G_IS_LIST_MODEL (model));
+
+  g_clear_object (&self->model);
+  if (model != NULL)
+    self->model = g_object_ref (model);
+
+  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_MODEL]);
+}
+
+DexFuture *
+shuk_search_engine_query (ShukSearchEngine    *self,
+                        const char *const *terms)
+{
+  guint n_groups = 0;
+
+  dex_return_error_if_fail (SHUK_IS_SEARCH_ENGINE (self));
+  dex_return_error_if_fail (terms != NULL && *terms != NULL);
+
+  if (self->model != NULL)
+    n_groups = g_list_model_get_n_items (self->model);
+
+  if (self->model == NULL ||
+      n_groups == 0 ||
+      **terms == '\0')
+    {
+      g_autoptr (GPtrArray) ret = NULL;
+
+      ret = g_ptr_array_new_with_free_func (g_object_unref);
+      g_ptr_array_set_size (ret, n_groups);
+
+      for (guint i = 0; i < ret->len; i++)
+        {
+          g_autoptr (ShukEntryGroup) group    = NULL;
+          g_autoptr (ShukSearchResult) result = NULL;
+
+          group = g_list_model_get_item (self->model, i);
+
+          result = shuk_search_result_new ();
+          shuk_search_result_set_group (result, group);
+          shuk_search_result_set_original_index (result, i);
+          g_ptr_array_index (ret, i) = g_steal_pointer (&result);
+        }
+
+      return dex_future_new_take_boxed (
+          G_TYPE_PTR_ARRAY,
+          g_steal_pointer (&ret));
+    }
+  else
+    {
+      g_autoptr (GPtrArray) snapshot = NULL;
+      g_autoptr (QueryTaskData) data = NULL;
+
+      snapshot = g_ptr_array_new_with_free_func (g_object_unref);
+      g_ptr_array_set_size (snapshot, n_groups);
+
+      for (guint i = 0; i < snapshot->len; i++)
+        g_ptr_array_index (snapshot, i) = g_list_model_get_item (self->model, i);
+
+      data           = query_task_data_new ();
+      data->terms    = g_strdupv ((gchar **) terms);
+      data->snapshot = g_steal_pointer (&snapshot);
+
+      return dex_scheduler_spawn (
+          dex_thread_pool_scheduler_get_default (),
+          shuk_get_dex_stack_size (),
+          (DexFiberFunc) query_task_fiber,
+          query_task_data_ref (data), query_task_data_unref);
+    }
+}
+
+static DexFuture *
+query_task_fiber (QueryTaskData *data)
+{
+  char     **terms                  = data->terms;
+  GPtrArray *shallow_mirror         = data->snapshot;
+  g_autoptr (GError) local_error    = NULL;
+  gboolean         result           = FALSE;
+  g_autofree char *query_utf8       = NULL;
+  double           threshold        = 0.0;
+  guint            n_sub_tasks      = 0;
+  guint            scores_per_task  = 0;
+  g_autoptr (GPtrArray) sub_futures = NULL;
+  g_autoptr (GArray) scores         = NULL;
+  g_autoptr (GPtrArray) results     = NULL;
+
+  query_utf8 = g_strjoinv (" ", terms);
+  threshold  = (double) g_utf8_strlen (query_utf8, -1);
+
+  n_sub_tasks     = MAX (1, MIN (shallow_mirror->len / 512, g_get_num_processors ()));
+  scores_per_task = shallow_mirror->len / n_sub_tasks;
+
+  sub_futures = g_ptr_array_new_with_free_func (dex_unref);
+  for (guint i = 0; i < n_sub_tasks; i++)
+    {
+      g_autoptr (QuerySubTaskData) sub_data = NULL;
+      g_autoptr (DexFuture) future          = NULL;
+
+      sub_data                 = query_sub_task_data_new ();
+      sub_data->query_utf8     = g_strdup (query_utf8);
+      sub_data->shallow_mirror = g_ptr_array_ref (shallow_mirror);
+      sub_data->threshold      = threshold;
+      sub_data->work_offset    = i * scores_per_task;
+      sub_data->work_length    = scores_per_task;
+
+      if (i >= n_sub_tasks - 1)
+        sub_data->work_length += shallow_mirror->len % n_sub_tasks;
+
+      future = dex_scheduler_spawn (
+          dex_thread_pool_scheduler_get_default (),
+          shuk_get_dex_stack_size (),
+          (DexFiberFunc) query_sub_task_fiber,
+          query_sub_task_data_ref (sub_data),
+          query_sub_task_data_unref);
+
+      g_ptr_array_add (sub_futures, g_steal_pointer (&future));
+    }
+
+  result = dex_await (dex_future_allv (
+                          (DexFuture *const *) sub_futures->pdata, sub_futures->len),
+                      &local_error);
+  if (!result)
+    return dex_future_new_for_error (g_steal_pointer (&local_error));
+
+  scores = g_array_new (FALSE, FALSE, sizeof (Score));
+  for (guint i = 0; i < sub_futures->len; i++)
+    {
+      DexFuture *future     = NULL;
+      GArray    *scores_out = NULL;
+
+      future     = g_ptr_array_index (sub_futures, i);
+      scores_out = g_value_get_boxed (dex_future_get_value (future, NULL));
+
+      if (scores_out->len > 0)
+        g_array_append_vals (scores, scores_out->data, scores_out->len);
+    }
+  if (scores->len > 0)
+    g_array_sort (scores, (GCompareFunc) cmp_scores);
+
+  results = g_ptr_array_new_with_free_func (g_object_unref);
+  g_ptr_array_set_size (results, scores->len);
+  for (guint i = 0; i < scores->len; i++)
+    {
+      Score        *score                      = NULL;
+      ShukEntryGroup *group                      = NULL;
+      g_autoptr (ShukSearchResult) search_result = NULL;
+
+      score = &g_array_index (scores, Score, i);
+      group = g_ptr_array_index (shallow_mirror, score->idx);
+
+      search_result = shuk_search_result_new ();
+      shuk_search_result_set_group (search_result, group);
+      shuk_search_result_set_original_index (search_result, score->idx);
+      shuk_search_result_set_score (search_result, score->val);
+
+      g_ptr_array_index (results, i) = g_steal_pointer (&search_result);
+    }
+
+  return dex_future_new_take_boxed (
+      G_TYPE_PTR_ARRAY,
+      g_steal_pointer (&results));
+}
+
+static DexFuture *
+query_sub_task_fiber (QuerySubTaskData *data)
+{
+  GPtrArray *shallow_mirror     = data->shallow_mirror;
+  char      *query_utf8         = data->query_utf8;
+  double     threshold          = data->threshold;
+  guint      work_offset        = data->work_offset;
+  guint      work_length        = data->work_length;
+  g_autoptr (GArray) scores_out = NULL;
+
+  scores_out = g_array_new (FALSE, FALSE, sizeof (Score));
+
+  for (guint i = 0; i < work_length; i++)
+    {
+      g_autoptr (GMutexLocker) locker = NULL;
+      ShukEntryGroup *group             = NULL;
+      const char   *id                = NULL;
+      const char   *title             = NULL;
+      const char   *developer         = NULL;
+      const char   *description       = NULL;
+      const char   *search_tokens     = NULL;
+      double        score             = 0.0;
+
+      group  = g_ptr_array_index (shallow_mirror, work_offset + i);
+      locker = shuk_entry_group_lock (group);
+
+      id            = shuk_entry_group_get_id (group);
+      title         = shuk_entry_group_get_title (group);
+      developer     = shuk_entry_group_get_developer (group);
+      description   = shuk_entry_group_get_description (group);
+      search_tokens = shuk_entry_group_get_search_tokens (group);
+
+      if (id != NULL && g_strcmp0 (query_utf8, id) == 0)
+        score += 1000.0;
+
+#define EVALUATE_STRING(_s, _fuzzy)                  \
+  ((_s) != NULL                                      \
+       ? (test_strings (query_utf8, (_s), (_fuzzy))) \
+       : 0.0)
+
+      score += EVALUATE_STRING (title, TRUE) * 1.0;
+      score += EVALUATE_STRING (developer, FALSE) * 1.0;
+      score += EVALUATE_STRING (description, FALSE) * 1.0;
+      score += EVALUATE_STRING (search_tokens, FALSE) * 1.0;
+
+#undef EVALUATE_STRING
+
+      if (score > threshold)
+        {
+          Score append = { 0 };
+
+          append.idx = work_offset + i;
+          append.val = score;
+          g_array_append_val (scores_out, append);
+        }
+    }
+
+  return dex_future_new_take_boxed (G_TYPE_ARRAY, g_steal_pointer (&scores_out));
+}
+
+#define UTF8_FOREACH_FORWARD(_var, _s) \
+  for (const char *_var = (_s);        \
+       _var != NULL && *_var != '\0';  \
+       _var = g_utf8_next_char (_var))
+
+#define UTF8_FOREACH_FORWARD_WITH_END(_var, _s, _end)  \
+  for (const char *_var = (_s);                        \
+       _var != NULL && *_var != '\0' && _var < (_end); \
+       _var = g_utf8_next_char (_var))
+
+#define UTF8_FOREACH_BACKWARD(_var, _s, _start) \
+  for (const char *_var = (_s);                 \
+       _var != NULL && _var >= (_start);        \
+       _var = g_utf8_prev_char (_var))
+
+#define UTF8_FOREACH_TOKEN_FORWARDS(_start_var, _end_var, _s)                                                          \
+  for (const char *_start_var = (_s), *_end_var = utf8_skip_to_next_of_class (&_start_var, G_UNICODE_SPACE_SEPARATOR); \
+       _start_var != NULL && *_start_var != '\0';                                                                      \
+       _start_var = _end_var, _end_var = utf8_skip_to_next_of_class (&_start_var, G_UNICODE_SPACE_SEPARATOR))
+
+static double
+test_strings (const char *query,
+              const char *against,
+              gboolean    fuzzy)
+{
+  double score = 0.0;
+
+  UTF8_FOREACH_TOKEN_FORWARDS (q_s, q_e, query)
+  {
+    double query_token_score = 0.0;
+
+    UTF8_FOREACH_TOKEN_FORWARDS (a_s, a_e, against)
+    {
+      if (fuzzy)
+        {
+          double      against_token_score = 0.0;
+          const char *last_best_char      = NULL;
+
+          UTF8_FOREACH_FORWARD_WITH_END (q, q_s, q_e)
+          {
+            gunichar    query_ch   = 0;
+            const char *best_char  = NULL;
+            double      best_score = 0.0;
+
+            query_ch = g_unichar_tolower (g_utf8_get_char (q));
+
+            UTF8_FOREACH_BACKWARD (a, a_e, a_s)
+            {
+              gunichar against_ch = 0;
+              double   tmp_score  = 0;
+
+              against_ch = g_unichar_tolower (g_utf8_get_char (a));
+
+              tmp_score = against_ch == query_ch ? PERFECT : NO_MATCH;
+              if (tmp_score > NO_MATCH &&
+                  (tmp_score > best_score ||
+                   ((last_best_char == NULL ||
+                     last_best_char < best_char) &&
+                    tmp_score >= best_score)))
+                {
+                  best_char  = a;
+                  best_score = tmp_score;
+                }
+            }
+
+            if (best_char != NULL)
+              {
+                if (last_best_char != NULL)
+                  {
+                    gssize diff = 0;
+
+                    diff = (gssize) best_char - (gssize) last_best_char;
+                    if (diff > 1)
+                      best_score /= (double) diff * 1.0;
+                    else if (diff < 0)
+                      best_score /= (double) ABS (diff) * 2.0;
+                  }
+
+                against_token_score += best_score;
+                last_best_char = best_char;
+              }
+            else
+              against_token_score -= 1.0;
+          }
+
+          if (against_token_score > 0.0)
+            query_token_score += against_token_score;
+        }
+      else
+        {
+          gssize q_len = q_e - q_s;
+          gssize a_len = a_e - a_s;
+
+          if (q_len <= a_len &&
+              memmem (a_s, a_len, q_s, q_len) != NULL)
+            query_token_score += (double) g_utf8_strlen (q_s, q_len);
+        }
+    }
+
+    score += query_token_score;
+  }
+
+  return score;
+}
+
+static inline GUnicodeType
+utf8_char_class (const char *s,
+                 gunichar   *ch_out)
+{
+  gunichar     ch = 0;
+  GUnicodeType cl = 0;
+
+  ch = g_utf8_get_char (s);
+  cl = g_unichar_type (ch);
+
+  if (ch_out != NULL)
+    *ch_out = ch;
+  return cl;
+}
+
+static inline const char *
+utf8_skip_to_next_of_class (const char **s,
+                            GUnicodeType class)
+{
+  gboolean skipped = FALSE;
+
+  UTF8_FOREACH_FORWARD (p, *s)
+  {
+    if (utf8_char_class (p, NULL) == class)
+      {
+        if (skipped)
+          return p;
+      }
+    else if (!skipped)
+      {
+        *s      = p;
+        skipped = TRUE;
+      }
+  }
+  /* return the end of the string if nothing was found */
+  return *s + strlen (*s);
+}
+
+static gint
+cmp_scores (Score *a,
+            Score *b)
+{
+  return (b->val - a->val < 0.0) ? -1 : 1;
+}
+
+/* End of bz-search-engine.c */
