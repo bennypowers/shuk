@@ -43,8 +43,8 @@
   <content_rating type="oars-1.1" />
 
   <branding>
-    <color type="primary" scheme_preference="light">#ffbe6f</color>
-    <color type="primary" scheme_preference="dark">#c11c2b</color>
+    <color type="primary" scheme_preference="light">#0099dd</color>
+    <color type="primary" scheme_preference="dark">#0066cc</color>
   </branding>
 
   <screenshots>

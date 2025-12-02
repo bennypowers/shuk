@@ -23,6 +23,16 @@ configured by distributors to allow for a more localized experience.
 beloved Mahneyuda shuk in beautiful, sunny Jerusalem; my home town, and the
 eternal capital of Israel 🇮🇱.
 
+The new tekhelet blue color scheme is a deep, vibrant sky blue that evokes the 
+sacred dye produced from the murex trunculus snail, used in ancient Israel for 
+the tzitzit fringes. The color shifts between a rich azure and cerulean, 
+capturing that unique "between the sea and sky" quality described in historical 
+sources about tekhelet.
+
+This colour gives Shuk a distinctive blue theme that connects to Jerusalem's 
+ancient Jewish heritage while maintaining excellent visual contrast and modern 
+aesthetics!
+
 Shuk is fast and highly multi-threaded, guaranteeing a smooth
 experience in the user interface. You can queue as many downloads as
 you wish and run them while perusing Flathub's latest releases.
@@ -37,3 +47,5 @@ interface.
 Shuk is a hard fork of [Bazaar](https://github.com/kolunmi/bazaar) by Adam Masciola.
 The original Bazaar project is licensed under GPLv3. All original copyright notices
 and licensing terms have been preserved in accordance with the GPLv3 license.
+
+

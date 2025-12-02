@@ -149,7 +149,7 @@
 @media (prefers-color-scheme: dark) {
   .flathub {
     --accent-color: alpha(#fafafa,0.75);
-    --accent-bg-color: #7847b8;
+    --accent-bg-color: #0066cc;
   }
 }
 
@@ -306,7 +306,7 @@ toggle-group.huge * {
 }
 
 .otg {
-  background: linear-gradient(to right, #2f3d9f, #682889);
+  background: linear-gradient(to right, #0077bb, #0099dd);
 }
 
 .wlg {
@@ -373,7 +373,7 @@ headerbar,
 }
 
 .flathub {
-  --flathub-bg-hue: 301.44;
+  --flathub-bg-hue: 265;
 }
 
 .flathub .global-search,
