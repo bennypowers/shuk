@@ -1,0 +1,5 @@
+[Shell Search Provider]
+DesktopId=dev.bennypowers.Shuk.desktop
+BusName=dev.bennypowers.Shuk
+ObjectPath=/dev/bennypowers/Shuk/SearchProvider
+Version=2

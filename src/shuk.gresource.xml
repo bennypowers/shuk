@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <gresources>
-  <gresource prefix="/io/github/kolunmi/Bazaar/">
+  <gresource prefix="/dev/bennypowers/Shuk/">
 
     <file alias="style.css">gtk/style.css</file>
 
@@ -142,21 +142,21 @@
     <file preprocess="xml-stripblanks">icons/scalable/actions/on-the-go-symbolic.svg</file>
     <file preprocess="xml-stripblanks">icons/scalable/actions/we-love-games-symbolic.svg</file>
 
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Create.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Develop.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Learn.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Play.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Network.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Work.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Audiovideo.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Science.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.System.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Utilities.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Mobile.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Trending.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Popular.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.New.svg</file>
-    <file preprocess="xml-stripblanks">icons/io.github.kolumni.Bazaar.Updated.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Create.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Develop.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Learn.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Play.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Network.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Work.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Audiovideo.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Science.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.System.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Utilities.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Mobile.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Trending.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Popular.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.New.svg</file>
+    <file preprocess="xml-stripblanks">icons/dev.bennypowers.Shuk.Updated.svg</file>
 
   </gresource>
 </gresources>

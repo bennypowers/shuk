@@ -18,8 +18,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#define G_LOG_DOMAIN  "BAZAAR::CORE"
-#define BAZAAR_MODULE "core"
+#define G_LOG_DOMAIN  "SHUK::CORE"
+#define SHUK_MODULE "core"
 
 #define MAX_IDS_PER_BLOCKLIST 2048
 
@@ -392,9 +392,9 @@ bz_application_command_line (GApplication            *app,
           g_autofree char *help_text = NULL;
 
           if (self->running)
-            g_application_command_line_printerr (cmdline, "The Bazaar service is running.\n\n");
+            g_application_command_line_printerr (cmdline, "The Shuk service is running.\n\n");
           else
-            g_application_command_line_printerr (cmdline, "The Bazaar service is not running.\n\n");
+            g_application_command_line_printerr (cmdline, "The Shuk service is not running.\n\n");
 
           help_text = g_option_context_get_help (context, TRUE, NULL);
           g_application_command_line_printerr (cmdline, "%s\n", help_text);
@@ -419,7 +419,7 @@ bz_application_command_line (GApplication            *app,
       init_service_struct (self, blocklists, txt_blocklists, content_configs);
 
 #ifdef HARDCODED_BLOCKLIST
-      g_debug ("Bazaar was configured with a hardcoded txt blocklist at %s, adding that now...",
+      g_debug ("Shuk was configured with a hardcoded txt blocklist at %s, adding that now...",
                HARDCODED_BLOCKLIST);
       gtk_string_list_append (txt_blocklists, HARDCODED_BLOCKLIST);
 #endif
@@ -431,7 +431,7 @@ bz_application_command_line (GApplication            *app,
             (const char *const *) blocklists_strv);
 
 #ifdef HARDCODED_CONTENT_CONFIG
-      g_debug ("Bazaar was configured with a hardcoded curated content config at %s, adding that now...",
+      g_debug ("Shuk was configured with a hardcoded curated content config at %s, adding that now...",
                HARDCODED_CONTENT_CONFIG);
       gtk_string_list_append (content_configs, HARDCODED_CONTENT_CONFIG);
 #endif
@@ -523,7 +523,7 @@ bz_application_toggle_debug_mode_action (GSimpleAction *action,
 }
 
 static void
-bz_application_bazaar_inspector_action (GSimpleAction *action,
+bz_application_shuk_inspector_action (GSimpleAction *action,
                                         GVariant      *parameter,
                                         gpointer       user_data)
 {
@@ -647,7 +647,7 @@ bz_application_about_action (GSimpleAction *action,
   dialog = adw_about_dialog_new ();
 
   release_notes_bytes = g_resources_lookup_data (
-      "/io/github/kolunmi/Bazaar/release-notes.xml",
+      "/dev/bennypowers/Shuk/release-notes.xml",
       G_RESOURCE_LOOKUP_FLAGS_NONE,
       NULL);
 
@@ -656,8 +656,8 @@ bz_application_about_action (GSimpleAction *action,
 
   g_object_set (
       dialog,
-      "application-name", "Bazaar",
-      "application-icon", "io.github.kolunmi.Bazaar",
+      "application-name", "Shuk",
+      "application-icon", "dev.bennypowers.Shuk",
       "developer-name", _ ("Adam Masciola"),
       "developers", developers,
       // Translators: Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
@@ -665,8 +665,8 @@ bz_application_about_action (GSimpleAction *action,
       "version", PACKAGE_VERSION,
       "copyright", "© 2025 Adam Masciola",
       "license-type", GTK_LICENSE_GPL_3_0,
-      "website", "https://github.com/kolunmi/bazaar",
-      "issue-url", "https://github.com/kolunmi/bazaar/issues",
+      "website", "https://github.com/bennypowers/shuk",
+      "issue-url", "https://github.com/bennypowers/shuk/issues",
       "release-notes", release_notes_text,
       NULL);
 
@@ -711,7 +711,7 @@ static const GActionEntry app_actions[] = {
   { "toggle-transactions", bz_application_toggle_transactions_action, NULL },
   {              "donate",              bz_application_donate_action, NULL },
   {            "flatseal",            bz_application_flatseal_action, NULL },
-  {    "bazaar-inspector",    bz_application_bazaar_inspector_action, NULL },
+  {    "shuk-inspector",    bz_application_shuk_inspector_action, NULL },
   {   "toggle-debug-mode",   bz_application_toggle_debug_mode_action, NULL },
 };
 
@@ -746,7 +746,7 @@ bz_application_init (BzApplication *self)
       (const char *[]) { "<primary>d", NULL });
   gtk_application_set_accels_for_action (
       GTK_APPLICATION (self),
-      "app.bazaar-inspector",
+      "app.shuk-inspector",
       (const char *[]) { "<primary><alt><shift>i", NULL });
   gtk_application_set_accels_for_action (
       GTK_APPLICATION (self),
@@ -818,8 +818,8 @@ init_fiber (GWeakRef *wr)
           adw_alert_dialog_format_body (
               ADW_ALERT_DIALOG (alert),
               _ ("Flathub is not set up on this system. "
-                 "You will not be able to browse and install applications in Bazaar if its unavailable.\n\n"
-                 "You can still use Bazaar to browse and remove already installed apps."));
+                 "You will not be able to browse and install applications in Shuk if its unavailable.\n\n"
+                 "You can still use Shuk to browse and remove already installed apps."));
           adw_alert_dialog_add_responses (
               ADW_ALERT_DIALOG (alert),
               "later", _ ("Later"),
@@ -866,7 +866,7 @@ init_fiber (GWeakRef *wr)
           g_str_hash, g_str_equal, g_free, NULL);
     }
 
-  /* Revive old cache from previous Bazaar process */
+  /* Revive old cache from previous Shuk process */
   cached_set = dex_await_boxed (
       bz_entry_cache_manager_enumerate_disk (self->cache),
       &local_error);
@@ -2265,7 +2265,7 @@ init_service_struct (BzApplication *self,
       g_autoptr (GHashTable) parse_results = NULL;
 
       parser = bz_yaml_parser_new_for_resource_schema (
-          "/io/github/kolunmi/Bazaar/main-config-schema.xml");
+          "/dev/bennypowers/Shuk/main-config-schema.xml");
 
       parse_results = bz_parser_process_bytes (
           BZ_PARSER (parser), config_bytes, &local_error);
@@ -2357,7 +2357,7 @@ init_service_struct (BzApplication *self,
   g_type_ensure (BZ_TYPE_BLOCKLIST);
   g_type_ensure (BZ_TYPE_BLOCKLIST_CONDITION);
   self->blocklist_parser = bz_yaml_parser_new_for_resource_schema (
-      "/io/github/kolunmi/Bazaar/blocklist-schema.xml");
+      "/dev/bennypowers/Shuk/blocklist-schema.xml");
 
   self->txt_blocklist_parser = bz_newline_parser_new (
       TRUE, MAX_IDS_PER_BLOCKLIST);
@@ -2366,7 +2366,7 @@ init_service_struct (BzApplication *self,
   g_type_ensure (BZ_TYPE_CURATED_ROW);
   g_type_ensure (BZ_TYPE_CURATED_SECTION);
   self->curated_parser = bz_yaml_parser_new_for_resource_schema (
-      "/io/github/kolunmi/Bazaar/curated-config-schema.xml");
+      "/dev/bennypowers/Shuk/curated-config-schema.xml");
 
   self->cache = bz_entry_cache_manager_new ();
 

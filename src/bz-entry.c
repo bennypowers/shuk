@@ -20,8 +20,8 @@
 
 /* TODO: clean this mess up */
 
-#define G_LOG_DOMAIN  "BAZAAR::ENTRY"
-#define BAZAAR_MODULE "entry"
+#define G_LOG_DOMAIN  "SHUK::ENTRY"
+#define SHUK_MODULE "entry"
 
 #include <json-glib/json-glib.h>
 

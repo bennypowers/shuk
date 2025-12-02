@@ -1,14 +1,14 @@
 # These are just convenience scripts, NOT a build system!
 
-appid := env("BAZAAR_APPID", "io.github.kolunmi.Bazaar")
+appid := env("SHUK_APPID", "dev.bennypowers.Shuk")
 manifest := "./build-aux/flatpak/" + appid + ".json"
-branch := env("BAZAAR_BRANCH", "master")
+branch := env("SHUK_BRANCH", "main")
 just := just_executable()
 
 alias run := run-base
 
 run-base: build-base
-    ./build/src/bazaar
+    ./build/src/shuk
 
 build-base:
     meson setup build --wipe
@@ -49,9 +49,9 @@ build-rpm:
     mkdir -p $HOME/rpmbuild/SOURCES
     RPMDIR="/build/build-aux/rpm"
     cp "${RPMDIR}"/* $HOME/rpmbuild/SOURCES
-    spectool -agR "${RPMDIR}"/bazaar.spec
-    dnf builddep -y "${RPMDIR}"/bazaar.spec
-    rpmbuild -bb "${RPMDIR}"/bazaar.spec
+    spectool -agR "${RPMDIR}"/shuk.spec
+    dnf builddep -y "${RPMDIR}"/shuk.spec
+    rpmbuild -bb "${RPMDIR}"/shuk.spec
     EOF
 
 [private]

@@ -371,7 +371,7 @@ bz_screenshots_carousel_class_init (BzScreenshotsCarouselClass *klass)
                     1,
                     G_TYPE_UINT);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/io/github/kolunmi/Bazaar/bz-screenshots-carousel.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/bz-screenshots-carousel.ui");
   gtk_widget_class_bind_template_child (widget_class, BzScreenshotsCarousel, carousel);
   gtk_widget_class_bind_template_child (widget_class, BzScreenshotsCarousel, carousel_indicator);
   gtk_widget_class_bind_template_child (widget_class, BzScreenshotsCarousel, prev_button);

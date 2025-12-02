@@ -2,7 +2,7 @@ using Gtk 4.0;
 using Adw 1;
 
 template $BzWindow: Adw.ApplicationWindow {
-  title: _("Bazaar");
+  title: _("Shuk");
   default-width: 1220;
   default-height: 900;
   width-request: 360;
@@ -231,7 +231,7 @@ template $BzWindow: Adw.ApplicationWindow {
 
               Adw.NavigationPage {
                 tag: "main";
-                title: _("Bazaar");
+                title: _("Shuk");
 
                 child: Adw.ToolbarView toolbar_view {
                   top-bar-style: flat;
@@ -463,7 +463,7 @@ template $BzWindow: Adw.ApplicationWindow {
 menu primary_menu {
   section {
     item {
-      label: _("_Donate to Bazaar ❤️");
+      label: _("_Donate to Shuk ❤️");
       action: "app.donate";
     }
   }
@@ -480,14 +480,14 @@ menu primary_menu {
     }
 
     item {
-      label: _("_About Bazaar");
+      label: _("_About Shuk");
       action: "app.about";
     }
   }
 
   section {
     item {
-      label: _("_Quit Bazaar");
+      label: _("_Quit Shuk");
       action: "app.quit";
     }
   }
@@ -496,8 +496,8 @@ menu primary_menu {
 menu debug_menu {
   section {
     item {
-      label: _("Open Bazaar Inspector");
-      action: "app.bazaar-inspector";
+      label: _("Open Shuk Inspector");
+      action: "app.shuk-inspector";
     }
   }
 }

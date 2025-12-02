@@ -4,7 +4,7 @@
  * Copyright 2025 Alexander Vanhee
  *
  * Author: Philip Withnall <pwithnall@endlessos.org> (GNOME Software)
- * Adapted for Bazaar by Alexander Vanhee
+ * Adapted for Shuk by Alexander Vanhee
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by

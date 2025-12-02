@@ -4,7 +4,7 @@
  * Copyright 2025 Alexander Vanhee
  *
  * Author: Philip Withnall <pwithnall@endlessos.org> (GNOME Software)
- * Adapted for Bazaar by Alexander Vanhee
+ * Adapted for Shuk by Alexander Vanhee
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -986,7 +986,7 @@ bz_age_rating_dialog_class_init (BzAgeRatingDialogClass *klass)
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/io/github/kolunmi/Bazaar/bz-age-rating-dialog.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/bz-age-rating-dialog.ui");
 
   gtk_widget_class_bind_template_child (widget_class, BzAgeRatingDialog, lozenge);
   gtk_widget_class_bind_template_child (widget_class, BzAgeRatingDialog, title_label);

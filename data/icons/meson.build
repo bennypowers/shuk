@@ -1,4 +1,4 @@
-application_id = 'io.github.kolunmi.Bazaar'
+application_id = 'dev.bennypowers.Shuk'
 
 scalable_dir = 'hicolor' / 'scalable' / 'apps'
 install_data(

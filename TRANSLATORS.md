@@ -1,6 +1,6 @@
 # Instructions for Translators
 
-Thank you for your interest in translating Bazaar! 🏷️🗺️💜
+Thank you for your interest in translating Shuk! 🏷️🗺️💜
 
 Some basic rules:
 * You must be fluent in the language you contribute
@@ -12,13 +12,13 @@ Some basic rules:
 ## Basic Process
 
 Fork the project (so you can open a PR later) and clone the repo. Then
-make sure your current directory is the bazaar project root:
+make sure your current directory is the shuk project root:
 
 ```sh
-# Replace '...' with the URL of your Bazaar fork
+# Replace '...' with the URL of your Shuk fork
 # for which you have write permissions
 git clone ...
-cd bazaar
+cd shuk
 ```
 # Automatic Setup
 Once you've done that, you can run `./translators.sh` and follow
@@ -75,7 +75,7 @@ Run this command to generate the main `pot` (**P**ortable **O**bject
 **T**emplate) file:
 
 ```sh
-meson compile bazaar-pot
+meson compile shuk-pot
 ```
 
 You might get a bunch of output complaining that the `blp` extension
@@ -85,7 +85,7 @@ Finally, still inside the build directory, run the following command
 to update and/or create the `po` (**P**ortable **O**bject) files:
 
 ```sh
-meson compile bazaar-update-po
+meson compile shuk-update-po
 ```
 
 You are now ready to open your `po` file in your text editor or
@@ -98,7 +98,7 @@ Make sure to only commit files that are related to your translation.
 Generate a fresh `.pot` file again (if necessary) with the commands from above.
 
 ```sh
-msgmerge --update --verbose po/de.po po/bazaar.pot
+msgmerge --update --verbose po/de.po po/shuk.pot
 ```
 
 Please make the previous update step a separate commit in your PR so it is easier to review. Thanks!
@@ -107,22 +107,22 @@ Please make the previous update step a separate commit in your PR so it is easie
 Replace "de" with your [Language code](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes)!
 
 ```sh
-msgfmt po/de.po -o bazaar.mo
+msgfmt po/de.po -o shuk.mo
 ```
 
-Copy the `.mo` file so Bazaar can see it
+Copy the `.mo` file so Shuk can see it
 ```sh
-sudo cp bazaar.mo /var/lib/flatpak/runtime/io.github.kolunmi.Bazaar.Locale/x86_64/stable/active/files/de/share/de/LC_MESSAGES/
+sudo cp shuk.mo /var/lib/flatpak/runtime/dev.bennypowers.Shuk.Locale/x86_64/stable/active/files/de/share/de/LC_MESSAGES/
 ```
 
-Make sure to kill the background process from Bazaar first so the desired changes/language will be used.
+Make sure to kill the background process from Shuk first so the desired changes/language will be used.
 ```sh
-killall bazaar
+killall shuk
 ```
 
-Override the used Language and launch Bazaar
+Override the used Language and launch Shuk
 ```sh
-LANGUAGE=de flatpak run io.github.kolunmi.Bazaar
+LANGUAGE=de flatpak run dev.bennypowers.Shuk
 ```
 
 # Notes From Translators
@@ -133,4 +133,4 @@ existing translation. Some translation suites, like Lokalize, will utilize this
 marking to set strings as unreviewed and remove when the entry is marked
 finished. When working with pot-files using text editor, be sure to remove
 `fuzzy` marks yourself from entries you deem finished, else your translation
-will not appear in Bazaar.
+will not appear in Shuk.

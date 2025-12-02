@@ -18,7 +18,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#define G_LOG_DOMAIN "BAZAAR::MARKDOWN-RENDER"
+#define G_LOG_DOMAIN  "SHUK::MARKDOWN-RENDER"
 
 #include <md4c.h>
 
@@ -185,7 +185,7 @@ bz_markdown_render_class_init (BzMarkdownRenderClass *klass)
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/io/github/kolunmi/Bazaar/bz-markdown-render.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/bz-markdown-render.ui");
   gtk_widget_class_bind_template_child (widget_class, BzMarkdownRender, box);
 }
 

@@ -159,7 +159,7 @@ bz_row_view_class_init (BzRowViewClass *klass)
   g_type_ensure (BZ_TYPE_DYNAMIC_LIST_VIEW);
   g_type_ensure (BZ_TYPE_SECTION_VIEW);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/io/github/kolunmi/Bazaar/bz-row-view.ui");
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/bz-row-view.ui");
   gtk_widget_class_bind_template_callback (widget_class, invert_boolean);
   gtk_widget_class_bind_template_callback (widget_class, is_null);
   gtk_widget_class_bind_template_callback (widget_class, bind_section_view_cb);

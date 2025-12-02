@@ -1,8 +1,8 @@
 # List of source files containing translatable strings.
 # Please keep this file sorted alphabetically.
-data/io.github.kolunmi.Bazaar.desktop.in
-data/io.github.kolunmi.Bazaar.gschema.xml
-data/io.github.kolunmi.Bazaar.metainfo.xml.in
+data/dev.bennypowers.Shuk.desktop.in
+data/dev.bennypowers.Shuk.gschema.xml
+data/dev.bennypowers.Shuk.metainfo.xml.in
 src/bz-addons-dialog.blp
 src/bz-addons-dialog.c
 src/bz-age-rating-dialog.blp

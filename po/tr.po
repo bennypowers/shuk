@@ -1,12 +1,12 @@
-# Turkish translation for io.github.kolunmi.Bazaar.
-# Copyright (C) 2025 io.github.kolunmi.Bazaar's COPYRIGHT HOLDER
-# This file is distributed under the same license as the io.github.kolunmi.Bazaar package.
+# Turkish translation for dev.bennypowers.Shuk.
+# Copyright (C) 2025 dev.bennypowers.Shuk's COPYRIGHT HOLDER
+# This file is distributed under the same license as the dev.bennypowers.Shuk package.
 #
 # Sabri Ünal <yakushabb@gmail.com>, 2025.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: io.github.kolunmi.Bazaar master\n"
+"Project-Id-Version: dev.bennypowers.Shuk master\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-11-30 20:26+0300\n"
 "PO-Revision-Date: 2025-11-30 20:46+0300\n"
@@ -19,86 +19,86 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.8\n"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:2
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:7 src/bz-window.blp:5
+#: data/dev.bennypowers.Shuk.desktop.in:2
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:7 src/bz-window.blp:5
 #: src/bz-window.blp:234
-msgid "Bazaar"
-msgstr "Bazaar"
+msgid "Shuk"
+msgstr "Shuk"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:3
+#: data/dev.bennypowers.Shuk.desktop.in:3
 msgid "Add, remove or update flatpak software on this computer"
 msgstr "Bu bilgisayara flatpak yazılımı ekle, kaldır ya da güncelle"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:9
+#: data/dev.bennypowers.Shuk.desktop.in:9
 msgid "GTK;System;PackageManager;Discover;Flatpak;Software;Store;"
 msgstr ""
 "GTK;System;PackageManager;Discover;Flatpak;Software;Store;Sistem;Paket "
 "Yöneticisi;Keşfet;Yazılımlar;Mağaza;Çarşı;"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:6
+#: data/dev.bennypowers.Shuk.gschema.xml:6
 msgid "Hide EOL Entries"
 msgstr "EOL Girişlerini Gizle"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:7
+#: data/dev.bennypowers.Shuk.gschema.xml:7
 msgid "Hide EOL entries and entries depending on them"
 msgstr "EOL girişlerini ve bunlara bağlı girişleri gizle"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:11
+#: data/dev.bennypowers.Shuk.gschema.xml:11
 msgid "Show Git Forge Star Counts"
 msgstr "Git Forge Yıldız Sayılarını Göster"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:12
+#: data/dev.bennypowers.Shuk.gschema.xml:12
 msgid ""
 "Whether to attempt to detect and show \"star counts\" for projects in the "
 "full view"
 msgstr ""
 "Tam görünümde projeler için \"yıldız sayılarını\" algılama ve gösterme durumu"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:16
+#: data/dev.bennypowers.Shuk.gschema.xml:16
 msgid "Only Show Free Software"
 msgstr "Yalnızca Özgür Yazılımları Göster"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:17
+#: data/dev.bennypowers.Shuk.gschema.xml:17
 msgid "Hide proprietary software"
 msgstr "Sahipli yazılımları gizle"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:21
+#: data/dev.bennypowers.Shuk.gschema.xml:21
 msgid "Show Only Flathub Content"
 msgstr "Yalnızca Flathub İçeriğini Göster"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:22
+#: data/dev.bennypowers.Shuk.gschema.xml:22
 msgid "Hide applications which do not originate from Flathub"
 msgstr "Flathub kökenli olmayan uygulamaları gizle"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:26
+#: data/dev.bennypowers.Shuk.gschema.xml:26
 msgid "Debounce Search Inputs"
 msgstr "Debounce Arama Girdilerini Geciktir"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:27
+#: data/dev.bennypowers.Shuk.gschema.xml:27
 msgid "Add a delay before searching to prevent instant replies while typing"
 msgstr "Yazarken anlık yanıtları önlemek için aramadan önce gecikme ekle"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:51
+#: data/dev.bennypowers.Shuk.gschema.xml:51
 msgid "Global Progress Bar Theme"
 msgstr "Küresel İlerleme Çubuğu Teması"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:52
+#: data/dev.bennypowers.Shuk.gschema.xml:52
 msgid "Describes the look of the global progress bar"
 msgstr "Küresel ilerleme çubuğunun görünümünü tanımlar"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:56
+#: data/dev.bennypowers.Shuk.gschema.xml:56
 msgid "Saved Window Dimensions"
 msgstr "Kaydedilen Pencere Boyutları"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:57
-msgid "The window dimensions to be used by the next Bazaar window"
-msgstr "Bir sonraki Bazaar penceresince kullanılacak pencere boyutları"
+#: data/dev.bennypowers.Shuk.gschema.xml:57
+msgid "The window dimensions to be used by the next Shuk window"
+msgstr "Bir sonraki Shuk penceresince kullanılacak pencere boyutları"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:8
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:8
 msgid "Discover and install applications"
 msgstr "Uygulamaları keşfet ve kur"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:10
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:10
 msgid ""
 "A new app store for GNOME with a focus on discovering and installing "
 "applications and addons from Flatpak remotes, particularly Flathub."
@@ -106,33 +106,33 @@ msgstr ""
 "Flatpak uzaklarından, özellikle Flathubʼdan uygulama ve eklentileri "
 "keşfetmeye ve kurmaya odaklanan GNOME için yeni uygulama mağazası."
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:14
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:14
 msgid ""
 "It emphasizes supporting the developers who make the Linux desktop possible. "
-"Bazaar features a \"curated\" tab that can be configured by distributors to "
+"Shuk features a \"curated\" tab that can be configured by distributors to "
 "allow for a more localized experience."
 msgstr ""
-"Linux masaüstünü mümkün kılan geliştiricileri desteklemeyi vurgular. Bazaar, "
+"Linux masaüstünü mümkün kılan geliştiricileri desteklemeyi vurgular. Shuk, "
 "daha yerelleştirilmiş deneyim sunmak için dağıtıcılarca yapılandırılabilen "
 "bir \"Özelleştirilmiş\" sekmeye sahiptir."
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:29 src/bz-application.c:666
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:29 src/bz-application.c:666
 msgid "Adam Masciola"
 msgstr "Adam Masciola"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:54
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:54
 msgid "The home page displaying Flathub apps"
 msgstr "Flathub uygulamalarını görüntüleyen ana görünüm"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:58
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:58
 msgid "Nucleus app page"
 msgstr "Nucleus uygulama sayfası"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:62
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:62
 msgid "Search page"
 msgstr "Arama sayfası"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:66
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:66
 msgid "Category page"
 msgstr "Kategori sayfası"
 
@@ -562,14 +562,14 @@ msgstr "Flathubʼı Ayarla"
 #: src/bz-application.c:825
 msgid ""
 "Flathub is not set up on this system. You will not be able to browse and "
-"install applications in Bazaar if its unavailable.\n"
+"install applications in Shuk if its unavailable.\n"
 "\n"
-"You can still use Bazaar to browse and remove already installed apps."
+"You can still use Shuk to browse and remove already installed apps."
 msgstr ""
-"Flathub bu sistemde kurulmamıştır. Bu sebeple Bazaar uygulamalara göz atamaz "
+"Flathub bu sistemde kurulmamıştır. Bu sebeple Shuk uygulamalara göz atamaz "
 "ve kuramaz.\n"
 "\n"
-"Yine de Bazaarʼı kullanarak zaten kurulmuş uygulamalara göz atabilir ve "
+"Yine de Shukʼı kullanarak zaten kurulmuş uygulamalara göz atabilir ve "
 "kaldırabilirsiniz."
 
 #: src/bz-application.c:830 src/bz-update-dialog.blp:6
@@ -1248,8 +1248,8 @@ msgid "%s works on most devices"
 msgstr "%s çoğu aygıtta çalışır"
 
 #: src/bz-inspector.blp:5
-msgid "Bazaar Inspector"
-msgstr "Bazaar İnceleyici"
+msgid "Shuk Inspector"
+msgstr "Shuk İnceleyici"
 
 #: src/bz-inspector.blp:33
 msgid "Background Task Info:"
@@ -1417,11 +1417,11 @@ msgstr "İlerleme çubuğu için tema seç!"
 
 #: src/bz-preferences-dialog.blp:116
 msgid ""
-"Bazaar can fetch and display the star count from an application's source "
+"Shuk can fetch and display the star count from an application's source "
 "code repository on a remote Git forge. \n"
 " For projects on GitHub, rate limits may cause them not to appear."
 msgstr ""
-"Bazaar, uzak Git forge kaynak kodu deposundan yıldız sayısını alıp "
+"Shuk, uzak Git forge kaynak kodu deposundan yıldız sayısını alıp "
 "görüntüleyebilir. \n"
 "GitHubʼdaki projeler için, sorgu sınırlamaları nedeniyle bunlar "
 "görünmeyebilir."
@@ -1688,8 +1688,8 @@ msgid "Sync"
 msgstr "Eşzamanla"
 
 #: src/bz-window.blp:464
-msgid "_Donate to Bazaar ❤️"
-msgstr "Bazaar ❤️ uygulamasına _bağış yap"
+msgid "_Donate to Shuk ❤️"
+msgstr "Shuk ❤️ uygulamasına _bağış yap"
 
 #: src/bz-window.blp:471
 msgid "_Preferences"
@@ -1700,16 +1700,16 @@ msgid "_Keyboard Shortcuts"
 msgstr "_Klavye Kısayolları"
 
 #: src/bz-window.blp:481
-msgid "_About Bazaar"
-msgstr "_Bazaar _Hakkında"
+msgid "_About Shuk"
+msgstr "_Shuk _Hakkında"
 
 #: src/bz-window.blp:488
-msgid "_Quit Bazaar"
-msgstr "Bazaarʼdan Çı_k"
+msgid "_Quit Shuk"
+msgstr "Shukʼdan Çı_k"
 
 #: src/bz-window.blp:497
-msgid "Open Bazaar Inspector"
-msgstr "Bazaar İnceleyiciyi Aç"
+msgid "Open Shuk Inspector"
+msgstr "Shuk İnceleyiciyi Aç"
 
 #: src/bz-window.c:826
 msgid ""

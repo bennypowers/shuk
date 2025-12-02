@@ -1,9 +1,9 @@
 {
-  "id": "io.github.kolunmi.Bazaar",
+  "id": "dev.bennypowers.Shuk",
   "runtime": "org.gnome.Platform",
   "runtime-version": "49",
   "sdk": "org.gnome.Sdk",
-  "command": "bazaar",
+  "command": "shuk",
   "tags": [ "nightly" ],
   "desktop-file-name-suffix": " (Nightly)",
   "finish-args": [
@@ -32,12 +32,12 @@
   ],
   "modules": [
     {
-      "name": "bazaar",
+      "name": "shuk",
       "buildsystem": "meson",
       "config-opts": [
         "-Dsandboxed_libflatpak=true",
-        "-Dhardcoded_content_config_path=/run/host/etc/bazaar/config.yaml",
-        "-Dhardcoded_blocklist_path=/run/host/etc/bazaar/blocklist.txt"
+        "-Dhardcoded_content_config_path=/run/host/etc/shuk/config.yaml",
+        "-Dhardcoded_blocklist_path=/run/host/etc/shuk/blocklist.txt"
       ],
       "sources": [
         {

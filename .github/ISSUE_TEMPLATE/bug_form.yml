@@ -1,5 +1,5 @@
 name: Bug Report
-description: Report an issue about using Bazaar
+description: Report an issue about using Shuk
 body:
   - type: markdown
     attributes:
@@ -30,8 +30,8 @@ body:
     attributes:
       label: Version
       description: |
-        Please check the current version of Bazaar (Main Window > About Bazaar) so we can more easily indentify issues.
-        Output of `flatpak info io.github.kolunmi.Bazaar`. If you are on Bazzite please run `rpm -qi bazaar`
+        Please check the current version of Shuk (Main Window > About Shuk) so we can more easily indentify issues.
+        Output of `flatpak info dev.bennypowers.Shuk` or `rpm -qi shuk`
     validations:
       required: true
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Helper script that automates the preparation steps to translate Bazaar.
+# Helper script that automates the preparation steps to translate Shuk.
 #
 # The script will add the passed language code to the LINGUAS file to avoid
 # editing it manually.
@@ -26,7 +26,7 @@ translators_helper() {
     po_d="po"
     build_d="build"
     mapfile -t system_langs < <(find /usr/share/locale/ -maxdepth 1 -type d -printf "%f\n")
-    temp_file="$(mktemp --suffix=BAZAAR)"
+    temp_file="$(mktemp --suffix=SHUK)"
     printf "Temporary file: %s\n" "${temp_file}"
 
     printf "Setting im_a_translator to true\n"
@@ -90,14 +90,14 @@ translators_helper() {
     pushd "${build_d}" || return 1
 
     printf "Generating the main pot (Portable Object Template) file for lang %s...\n" "${lang_input}"
-    meson compile bazaar-pot
+    meson compile shuk-pot
 
     printf "Update and/or create the po (Portable Object) files for %s.\n" "${lang_input}"
-    meson compile bazaar-update-po
+    meson compile shuk-update-po
 
     echo "--------------------------------"
     printf "\nConfiguration done. Now ready for you to open your \"po\" file in your text editor and begin translating.\n"
-    printf "When you are done, commit your changes form your fork and submit a pull request on \n%s also, refer to TRANSLATORS.md if needed\e]8;;\e\\ \n\n" "https://github.com/kolunmi/bazaar/blob/master/TRANSLATORS.md"
+    printf "When you are done, commit your changes form your fork and submit a pull request on \n%s also, refer to TRANSLATORS.md if needed\e]8;;\e\\ \n\n" "https://github.com/bennypowers/shuk/blob/master/TRANSLATORS.md"
     echo "--------------------------------"
 
     popd || return 1

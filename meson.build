@@ -1,4 +1,4 @@
-project('bazaar', 'c',
+project('shuk', 'c',
           version: run_command('version.sh', 'get-vcs').stdout().strip(),
     meson_version: '>= 1.0.0',
   default_options: [
@@ -18,11 +18,11 @@ else
   config_h = configuration_data()
 
   config_h.set_quoted('PACKAGE_VERSION', meson.project_version())
-  config_h.set_quoted('GETTEXT_PACKAGE', 'bazaar')
+  config_h.set_quoted('GETTEXT_PACKAGE', 'shuk')
   config_h.set_quoted('LOCALEDIR', get_option('prefix') / get_option('localedir'))
   config_h.set_quoted('DONATE_LINK', 'https://ko-fi.com/kolunmi')
 
-  dl_worker_bin_name = 'bazaar-dl-worker'
+  dl_worker_bin_name = 'shuk-dl-worker'
   config_h.set_quoted('DL_WORKER_BIN_NAME', dl_worker_bin_name)
 
   if get_option('hardcoded_main_config_path') != ''

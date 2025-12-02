@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist gettext-domain="bazaar">
-  <schema id="io.github.kolunmi.Bazaar" path="/io/github/kolunmi/Bazaar/">
+<schemalist gettext-domain="shuk">
+  <schema id="dev.bennypowers.Shuk" path="/dev/bennypowers/Shuk/">
     <key name="hide-eol" type="b">
       <default>false</default>
       <summary>Hide EOL Entries</summary>
@@ -54,7 +54,7 @@
     <key name="window-dimensions" type="(ii)">
       <default>(1220, 900)</default>
       <summary>Saved Window Dimensions</summary>
-      <description>The window dimensions to be used by the next Bazaar window</description>
+      <description>The window dimensions to be used by the next Shuk window</description>
     </key>
   </schema>
 </schemalist>

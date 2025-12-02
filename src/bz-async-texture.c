@@ -18,7 +18,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#define G_LOG_DOMAIN "BAZAAR::ASYNC-TEXTURE"
+#define G_LOG_DOMAIN  "SHUK::ASYNC-TEXTURE"
 
 #define MAX_CONCURRENT_GLYCIN  32
 #define CACHE_INVALID_AGE      (G_TIME_SPAN_DAY * 1)
@@ -536,7 +536,7 @@ load_fiber_work (LoadData *data)
          processors divided by 2
 
         See:
-          https://github.com/kolunmi/bazaar/issues/497
+          https://github.com/bennypowers/shuk/issues/497
           https://docs.gtk.org/glib/func.get_num_processors.html
 
         Eva Thu, 23 Oct 2025 14:19:44 -0700

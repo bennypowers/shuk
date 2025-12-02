@@ -1,6 +1,6 @@
-# Russian translations for bazaar package.
-# Copyright (C) 2025 THE bazaar'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the bazaar package.
+# Russian translations for shuk package.
+# Copyright (C) 2025 THE shuk'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the shuk package.
 # Automatically generated, 2025.
 #
 # SPDX-FileCopyrightText: 2025 Jill Fiore <contact@lumaeris.com>
@@ -8,7 +8,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: bazaar\n"
+"Project-Id-Version: shuk\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-11-28 15:27+0700\n"
 "PO-Revision-Date: 2025-11-28 23:39+0700\n"
@@ -22,36 +22,36 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Gtranslator 49.0\n"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:2
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:7 src/bz-window.blp:5
+#: data/dev.bennypowers.Shuk.desktop.in:2
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:7 src/bz-window.blp:5
 #: src/bz-window.blp:234
-msgid "Bazaar"
-msgstr "Bazaar"
+msgid "Shuk"
+msgstr "Shuk"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:3
+#: data/dev.bennypowers.Shuk.desktop.in:3
 msgid "Add, remove or update flatpak software on this computer"
 msgstr ""
 "Установка, удаление или обновление Flatpak приложений на этом компьютере"
 
-#: data/io.github.kolunmi.Bazaar.desktop.in:9
+#: data/dev.bennypowers.Shuk.desktop.in:9
 msgid "GTK;System;PackageManager;Discover;Flatpak;Software;Store;"
 msgstr "GTK;Система;УправлениеПакетами;Discover;Flatpak;Приложения;Магазин;"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:6
+#: data/dev.bennypowers.Shuk.gschema.xml:6
 msgid "Hide EOL Entries"
 msgstr "Скрыть неподдерживаемое ПО"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:7
+#: data/dev.bennypowers.Shuk.gschema.xml:7
 msgid "Hide EOL entries and entries depending on them"
 msgstr ""
 "Скрыть неподдерживаемые среды выполнения, а так же зависящие от них "
 "приложения"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:11
+#: data/dev.bennypowers.Shuk.gschema.xml:11
 msgid "Show Git Forge Star Counts"
 msgstr "Показать количество звёзд на странице репозитория"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:12
+#: data/dev.bennypowers.Shuk.gschema.xml:12
 msgid ""
 "Whether to attempt to detect and show \"star counts\" for projects in the "
 "full view"
@@ -59,53 +59,53 @@ msgstr ""
 "Пытаться ли получить количество звёзд на странице репозитория проектов в "
 "экране обзора приложения"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:16
+#: data/dev.bennypowers.Shuk.gschema.xml:16
 msgid "Only Show Free Software"
 msgstr "Показывать только свободные приложения"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:17
+#: data/dev.bennypowers.Shuk.gschema.xml:17
 msgid "Hide proprietary software"
 msgstr "Скрыть проприетарные приложения"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:21
+#: data/dev.bennypowers.Shuk.gschema.xml:21
 msgid "Show Only Flathub Content"
 msgstr "Показывать только приложения из Flathub"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:22
+#: data/dev.bennypowers.Shuk.gschema.xml:22
 msgid "Hide applications which do not originate from Flathub"
 msgstr "Скрыть приложения, которые не распространяются Flathub"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:26
+#: data/dev.bennypowers.Shuk.gschema.xml:26
 msgid "Debounce Search Inputs"
 msgstr "Увеличить время отклика ввода при поиске"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:27
+#: data/dev.bennypowers.Shuk.gschema.xml:27
 msgid "Add a delay before searching to prevent instant replies while typing"
 msgstr ""
 "Добавить время отклика перед выполнением фильтрации быстрых ответов при вводе"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:45
+#: data/dev.bennypowers.Shuk.gschema.xml:45
 msgid "Global Progress Bar Theme"
 msgstr "Тема оформления глобальной полосы прогресса"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:46
+#: data/dev.bennypowers.Shuk.gschema.xml:46
 msgid "Describes the look of the global progress bar"
 msgstr "Описывает внешний вид глобальной полосы прогресса"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:50
+#: data/dev.bennypowers.Shuk.gschema.xml:50
 msgid "Saved Window Dimensions"
 msgstr "Сохранить размер окна"
 
-#: data/io.github.kolunmi.Bazaar.gschema.xml:51
-msgid "The window dimensions to be used by the next Bazaar window"
+#: data/dev.bennypowers.Shuk.gschema.xml:51
+msgid "The window dimensions to be used by the next Shuk window"
 msgstr ""
-"Сохранённый размер окна будет использован при повторном открытии Bazaar"
+"Сохранённый размер окна будет использован при повторном открытии Shuk"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:8
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:8
 msgid "Discover and install applications"
 msgstr "Поиск и установка приложений"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:10
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:10
 msgid ""
 "A new app store for GNOME with a focus on discovering and installing "
 "applications and addons from Flatpak remotes, particularly Flathub."
@@ -113,33 +113,33 @@ msgstr ""
 "Новый магазин приложений для GNOME с фокусом на поиске, установке приложений "
 "и дополнений из Flatpak репозиторий, в частности с Flathub."
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:14
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:14
 msgid ""
 "It emphasizes supporting the developers who make the Linux desktop possible. "
-"Bazaar features a \"curated\" tab that can be configured by distributors to "
+"Shuk features a \"curated\" tab that can be configured by distributors to "
 "allow for a more localized experience."
 msgstr ""
 "Оно подчёркивает поддержку разработчиков, которые делают настольный Linux "
-"возможным. Bazaar внедряет вкладку \"Курируемое\", которая настраивается "
+"возможным. Shuk внедряет вкладку \"Курируемое\", которая настраивается "
 "дистрибьюторами для обеспечения более ориентированного опыта."
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:29 src/bz-application.c:666
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:29 src/bz-application.c:666
 msgid "Adam Masciola"
 msgstr "Адам Масциола"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:54
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:54
 msgid "The home page displaying Flathub apps"
 msgstr "Главная страница, отображающая приложения Flathub"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:58
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:58
 msgid "Nucleus app page"
 msgstr "Страница приложения Nucleus"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:62
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:62
 msgid "Search page"
 msgstr "Страница поиска"
 
-#: data/io.github.kolunmi.Bazaar.metainfo.xml.in:66
+#: data/dev.bennypowers.Shuk.metainfo.xml.in:66
 msgid "Category page"
 msgstr "Страница категорий"
 
@@ -574,14 +574,14 @@ msgstr "Добавить Flathub"
 #: src/bz-application.c:825
 msgid ""
 "Flathub is not set up on this system. You will not be able to browse and "
-"install applications in Bazaar if its unavailable.\n"
+"install applications in Shuk if its unavailable.\n"
 "\n"
-"You can still use Bazaar to browse and remove already installed apps."
+"You can still use Shuk to browse and remove already installed apps."
 msgstr ""
 "Flathub не был добавлен в данную систему. Вы не сможете искать и "
-"устанавливать приложения в Bazaar пока он недоступен.\n"
+"устанавливать приложения в Shuk пока он недоступен.\n"
 "\n"
-"Вы по-прежнему можете использовать Bazaar для обзора и удаления уже "
+"Вы по-прежнему можете использовать Shuk для обзора и удаления уже "
 "установленных приложений."
 
 #: src/bz-application.c:830 src/bz-update-dialog.blp:6
@@ -1266,8 +1266,8 @@ msgid "%s works on most devices"
 msgstr "%s работает на большинстве устройств"
 
 #: src/bz-inspector.blp:5
-msgid "Bazaar Inspector"
-msgstr "Bazaar Инспектор"
+msgid "Shuk Inspector"
+msgstr "Shuk Инспектор"
 
 #: src/bz-inspector.blp:33
 msgid "Background Task Info:"
@@ -1435,11 +1435,11 @@ msgstr "Выберите тему для полосы прогресса!"
 
 #: src/bz-preferences-dialog.blp:116
 msgid ""
-"Bazaar can fetch and display the star count from an application's source "
+"Shuk can fetch and display the star count from an application's source "
 "code repository on a remote Git forge. \n"
 " For projects on GitHub, rate limits may cause them not to appear."
 msgstr ""
-"Bazaar может получить и отобразить количество звёзд из репозитория "
+"Shuk может получить и отобразить количество звёзд из репозитория "
 "приложения на удалённом Git-сервере. \n"
 " Для проектов на GitHub временные ограничения в получении запроса могут "
 "противостоять их отображению."
@@ -1676,8 +1676,8 @@ msgid "Sync"
 msgstr "Синхронизировать"
 
 #: src/bz-window.blp:464
-msgid "_Donate to Bazaar ❤️"
-msgstr "_Поддержать Bazaar ❤️"
+msgid "_Donate to Shuk ❤️"
+msgstr "_Поддержать Shuk ❤️"
 
 #: src/bz-window.blp:471
 msgid "_Preferences"
@@ -1688,16 +1688,16 @@ msgid "_Keyboard Shortcuts"
 msgstr "_Сочетание клавиш"
 
 #: src/bz-window.blp:481
-msgid "_About Bazaar"
-msgstr "О _Bazaar"
+msgid "_About Shuk"
+msgstr "О _Shuk"
 
 #: src/bz-window.blp:488
-msgid "_Quit Bazaar"
-msgstr "_Закрыть Bazaar"
+msgid "_Quit Shuk"
+msgstr "_Закрыть Shuk"
 
 #: src/bz-window.blp:497
-msgid "Open Bazaar Inspector"
-msgstr "Открыть Bazaar Инспектор"
+msgid "Open Shuk Inspector"
+msgstr "Открыть Shuk Инспектор"
 
 #: src/bz-window.c:826
 msgid ""

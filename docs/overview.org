@@ -1,11 +1,11 @@
-#+title: Bazaar Overview
-#+author: Adam Masciola (kolunmi)
+#+title: Shuk Overview
+#+author: Benny Powers
 
-This document is intended for distributors of Bazaar to learn how to
+This document is intended for distributors of Shuk to learn how to
 configure the application.
 
 ** Features
-Here is a short list of some of the things Bazaar can do, beyond the
+Here is a short list of some of the things Shuk can do, beyond the
 basics of managing software through the GUI:
 
 - Queue an arbitrary number of transactions (a catch-all term for
@@ -31,7 +31,7 @@ basics of managing software through the GUI:
 
 - Run in the background and respond to desktop search queries with
   application info, using the same search routine as in-application
-  - GNOME will work out of the box, as Bazaar implements the
+  - GNOME will work out of the box, as Shuk implements the
     =org.gnome.Shell.SearchProvider2= dbus interface
   - KDE Plasma will require a [[https://github.com/ublue-os/krunner-bazaar][krunner plugin]]
 
@@ -45,47 +45,47 @@ basics of managing software through the GUI:
   the command line
 
 ** CLI Usage
-You can start the bazaar daemon like this:
+You can start the shuk daemon like this:
 #+begin_example
-  bazaar [ARGS] [PACKAGE PATH/URI]
+  shuk [ARGS] [PACKAGE PATH/URI]
 #+end_example
 
 To avoid spawning a window, use:
 #+begin_example
-  bazaar --no-window [ARGS] [PACKAGE PATH/URI]
+  shuk --no-window [ARGS] [PACKAGE PATH/URI]
 #+end_example
 
 =[PACKAGE PATH/URI]= could be a =.flatpakref= file. flatpak+https and
 regular https is supported.
 
 ** Comptime Vars
-Bazaar provides a few compile time meson options:
+Shuk provides a few compile time meson options:
 
 - =hardcoded_main_config_path=: Embeds a path to a main configuration
-  file into Bazaar. If this is not defined at compile time, Bazaar
+  file into Shuk. If this is not defined at compile time, Shuk
   will never attempt to read a main config
-- =hardcoded_blocklist_path=: Embeds a path to a blocklist into Bazaar
+- =hardcoded_blocklist_path=: Embeds a path to a blocklist into Shuk
   which, if possible, will always be read with highest priority
 - =hardcoded_content_config_path=: Embeds a path to a curated YAML
-  configuration file into Bazaar which, if possible, will always be
+  configuration file into Shuk which, if possible, will always be
   read with highest priority
 
 ** Curated Configurations
-If Bazaar is provided a non-zero amount of curated configs, an extra
+If Shuk is provided a non-zero amount of curated configs, an extra
 tab will appear on the window's header bar called "Curated". This
 section is intended for distributors to curate applications for users
 with a customizable interface. Curated configs are YAML files. They
-are constantly monitored by Bazaar for filesystem events, so when the
-config changes, Bazaar will automatically reload the content.
+are constantly monitored by Shuk for filesystem events, so when the
+config changes, Shuk will automatically reload the content.
 
 Right now, curated configs are essentially composed of a list of
 "sections" which appear stacked on top of each other inside of a
 scrollable viewport in the order they appear in the YAML. Each section
 has certain properties you can customize, like a title, an image
-banner URI, and of course a list of appids. Bazaar maps the appids you
+banner URI, and of course a list of appids. Shuk maps the appids you
 provide to the best matching "entry group" from the table of
 applications it was able to pull from remote sources (Simply put, an
-entry group in Bazaar is a collection of applications which share the
+entry group in Shuk is a collection of applications which share the
 same appid but come from different sources or installations). The
 entry group has a designated "ui entry" which was previously
 determined in the refresh process to have the most useful content
@@ -149,7 +149,7 @@ Here is a basic curated config:
       subtitle: "These are really good and you should download them!"
       
       # can be https as well
-      banner: file:///home/kolunmi/banner-1.jxl
+      banner: file:///home/bennyp/banner-1.jxl
       
       # can be "fill", "contain", "cover", or "scale-down"
       # see https://docs.gtk.org/gtk4/enum.ContentFit.html
@@ -192,7 +192,7 @@ Here is a basic curated config:
         
     - title: "Some more awesome apps!"
       subtitle: "These are also pretty cool"
-      banner: file:///home/kolunmi/banner-2.png
+      banner: file:///home/bennyp/banner-2.png
       banner-fit: contain
       banner-text-halign: end
       banner-text-valign: center
@@ -209,7 +209,7 @@ Here is a basic curated config:
 
 ** Blocklists
 Blocklists are a way to ensure that users will never interact with a
-certain application inside Bazaar. They are plain text files with
+certain application inside Shuk. They are plain text files with
 newline-separated appids:
 #+begin_example
 com.jetbrains.CLion
@@ -219,11 +219,11 @@ net.lutris.Lutris
 #+end_example
 
 Note: blocklists will only prevent certain appids from appearing in
-Bazaar. They do not stop the user from installing anything with the
+Shuk. They do not stop the user from installing anything with the
 flatpak cli, for example.
 
 ** Hooks
-Hooks are an advanced feature of Bazaar. In essence, they allow you to
+Hooks are an advanced feature of Shuk. In essence, they allow you to
 programmatically react to events and define dialogs with which you can
 query user input. Currently, the only events you can subscribe to are
 the "before-transaction" and "after-transaction" events:
@@ -237,7 +237,7 @@ Hooks are run like a signal emission. After an event occurs, hooks
 that are found to be of the appropriate type are evaluated in an order
 of priority. Higher priority hooks have the ability to stop the
 emission from propagating further downwards. In the case of some
-events, like "before-transaction", a hook can also hint to Bazaar some
+events, like "before-transaction", a hook can also hint to Shuk some
 action to take, in this case whether the transaction should be
 aborted.
 
@@ -247,7 +247,7 @@ the shell snippet is referred to as a "stage". Your shell snippet
 (which of course could just invoke another script written in whatever
 language you prefer) will be provided a number of environment
 variables which together will describe the current stage. Your snippet
-must react accordingly by printing a response to stdout, which Bazaar
+must react accordingly by printing a response to stdout, which Shuk
 will read back.
 
 This opens up a lot of possibilities for customization; here are a few
@@ -263,36 +263,36 @@ examples:
   you don't like the idea of hiding anything from the user. A hook
   subscribed to the "before-transaction" event could issue a warning
   and ask for extra confirmation. If the user decides to listen to the
-  warning, you can signal to Bazaar that the transaction should be
+  warning, you can signal to Shuk that the transaction should be
   aborted.
 
 Here is an overview of the environment variables the shell snippet
 will receive:
 
-- =BAZAAR_HOOK_INITIATED_UNIX_STAMP=: the unix timestamp in seconds at
+- =SHUK_HOOK_INITIATED_UNIX_STAMP=: the unix timestamp in seconds at
   which this hook was first invoked (the number of seconds that have
   elapsed since 1970-01-01 00:00:00 UTC)
-- =BAZAAR_HOOK_INITIATED_UNIX_STAMP_USEC=: the unix timestamp in
+- =SHUK_HOOK_INITIATED_UNIX_STAMP_USEC=: the unix timestamp in
   microseconds at which this hook was first invoked (the number of
   microseconds that have elapsed since 1970-01-01 00:00:00 UTC)
-- =BAZAAR_HOOK_STAGE_IDX=: the number of stages this hook has run so
+- =SHUK_HOOK_STAGE_IDX=: the number of stages this hook has run so
   far
-- =BAZAAR_HOOK_ID=: the value of the "id" mapping
-- =BAZAAR_HOOK_TYPE=: the value of the "when" mapping
-- =BAZAAR_HOOK_WAS_ABORTED=: "true" if a dialog aborted the hook
-- =BAZAAR_HOOK_DIALOG_ID=: if applicable, the id of the current dialog
-- =BAZAAR_HOOK_DIALOG_RESPONSE_ID=: if applicable, the user response
+- =SHUK_HOOK_ID=: the value of the "id" mapping
+- =SHUK_HOOK_TYPE=: the value of the "when" mapping
+- =SHUK_HOOK_WAS_ABORTED=: "true" if a dialog aborted the hook
+- =SHUK_HOOK_DIALOG_ID=: if applicable, the id of the current dialog
+- =SHUK_HOOK_DIALOG_RESPONSE_ID=: if applicable, the user response
   given through the current dialog
-- =BAZAAR_TS_APPID=: if applicable, the appid of the entry Bazaar is
+- =SHUK_TS_APPID=: if applicable, the appid of the entry Shuk is
   currently dealing with
-- =BAZAAR_TS_TYPE=: if applicable, the type of transaction being
+- =SHUK_TS_TYPE=: if applicable, the type of transaction being
   run. Can be "install", "update", or "removal".
-- =BAZAAR_HOOK_STAGE=: the stage at which the hook is running. This
+- =SHUK_HOOK_STAGE=: the stage at which the hook is running. This
   will indicate what the shell body is instructed to do at this
   time. The shell body must respond by outputting to stdout with a
   valid answer; the structure of a valid answer will depend on the
   stage, and if the structure is not valid the hook will be
-  abandoned. The shell body might be run multiple times by Bazaar over
+  abandoned. The shell body might be run multiple times by Shuk over
   the course of a hook with this variable set to differing values in
   order know how to orchestrate events in the UI, so the shell body
   must be able to branch depending on the value. The value may be any
@@ -300,14 +300,14 @@ will receive:
   - =setup=: the hook is starting. Respond with "ok" to continue the
     execution of this hook, or "pass" to skip it and move on to the
     next registered hook
-  - =setup-dialog= Bazaar is ready to ask the user a question with one
+  - =setup-dialog= Shuk is ready to ask the user a question with one
     of the dialogs you've defined inside the "dialogs"
-    mapping. =BAZAAR_HOOK_DIALOG_ID= will tell you which one. Respond
+    mapping. =SHUK_HOOK_DIALOG_ID= will tell you which one. Respond
     with "ok" to spawn the dialog, or "pass" to skip the dialog.
-  - =teardown-dialog= Bazaar has received input from the user after
+  - =teardown-dialog= Shuk has received input from the user after
     asking them a question with one of the dialogs you've defined
-    inside the "dialogs" mapping.  =BAZAAR_HOOK_DIALOG_ID= will tell
-    you which one. =BAZAAR_HOOK_DIALOG_RESPONSE_ID= will tell you the
+    inside the "dialogs" mapping.  =SHUK_HOOK_DIALOG_ID= will tell
+    you which one. =SHUK_HOOK_DIALOG_RESPONSE_ID= will tell you the
     response the user chose. Respond with "ok" to continue, or "abort"
     to stop the execution of this hook.
   - =catch= One of your dialogs has aborted. This is your chance to
@@ -315,12 +315,12 @@ will receive:
     to confirm that the execution of this hook should indeed skip to
     the teardown stage.
   - =action= Everything so far has gone according to plan, so it is
-    time to take whatever external action this hook exists for. Bazaar
+    time to take whatever external action this hook exists for. Shuk
     requires no response at this time.
   - =teardown= The hook is cleaning up. Respond with "continue" to
     propagate the signal emission to lower priority hooks, or "stop"
     to indicate the emission should stop. Alternatively, if this hook
-    type should hint to Bazaar an action to take (such as the
+    type should hint to Shuk an action to take (such as the
     "before-transaction" hook), respond with "confirm" to hint that
     the action should be taken, or "deny" to prevent the action from
     being taken. Both "confirm" and "deny" imply the effect of "stop",
@@ -365,10 +365,10 @@ demonstrating how to define a hook:
               string: "Continue with install"
               style: suggested
       shell: |
-        case "$BAZAAR_HOOK_STAGE" in
+        case "$SHUK_HOOK_STAGE" in
             setup)
-                if [ "$BAZAAR_TS_TYPE" = install ]; then
-                  case "$BAZAAR_TS_APPID" in
+                if [ "$SHUK_TS_TYPE" = install ]; then
+                  case "$SHUK_TS_APPID" in
                       org\.gnome\.*)
                           echo 'ok' ;;
                       ,*) echo 'pass' ;;
@@ -381,7 +381,7 @@ demonstrating how to define a hook:
                 echo 'ok'
                 ;;
             teardown-dialog)
-                case "$BAZAAR_HOOK_DIALOG_RESPONSE_ID" in
+                case "$SHUK_HOOK_DIALOG_RESPONSE_ID" in
                     yes) echo 'ok' ;;
                     ,*) echo 'abort' ;;
                 esac
@@ -392,7 +392,7 @@ demonstrating how to define a hook:
             action)
                 ;;
             teardown)
-                [ "$BAZAAR_HOOK_WAS_ABORTED" = true ] && echo 'deny' || echo 'confirm'
+                [ "$SHUK_HOOK_WAS_ABORTED" = true ] && echo 'deny' || echo 'confirm'
                 ;;
         esac
 
@@ -431,10 +431,10 @@ the transaction.
               # can be "destructive" or "suggested" or omit for no
               # styling
               style: suggested
-      shell: exec /absolute/path/to/bazaar-jetbrains-hook.bash
+      shell: exec /absolute/path/to/shuk-jetbrains-hook.bash
 #+end_src
 
-=/absolute/path/to/bazaar-jetbrains-hook.bash=:
+=/absolute/path/to/shuk-jetbrains-hook.bash=:
 #+begin_src bash
   #!/usr/bin/env bash
 
@@ -442,8 +442,8 @@ the transaction.
   handle_setup_stage() {
 
       # only proceed if the user is installing something
-      if [ "$BAZAAR_TS_TYPE" = install ]; then
-          case "$BAZAAR_TS_APPID" in
+      if [ "$SHUK_TS_TYPE" = install ]; then
+          case "$SHUK_TS_APPID" in
               com\.jetbrains\.*)
                   # since the appid belongs to jetbrains, we continue
                   # with the hook
@@ -463,7 +463,7 @@ the transaction.
 
   handle_setup_dialog_stage() {
 
-      # we don't need to do anything here right now, just let Bazaar
+      # we don't need to do anything here right now, just let Shuk
       # know we should continue setting up the dialog
       echo 'ok'
       
@@ -472,7 +472,7 @@ the transaction.
 
   handle_teardown_dialog_stage() {
 
-      case "$BAZAAR_HOOK_DIALOG_RESPONSE_ID" in
+      case "$SHUK_HOOK_DIALOG_RESPONSE_ID" in
           goto-web)
               # if the user pressed "Download Jetbrains Toolbox",
               # continue
@@ -500,7 +500,7 @@ the transaction.
   handle_action_stage() {
 
       # this is where we do the thing! it is important to use `nohup`
-      # here so bazaar doesn't hang
+      # here so shuk doesn't hang
       nohup xdg-open 'https://www.jetbrains.com/toolbox-app/'
       
   }
@@ -515,7 +515,7 @@ the transaction.
 
 
   # Branch based on the stage
-  case "$BAZAAR_HOOK_STAGE" in
+  case "$SHUK_HOOK_STAGE" in
       setup) handle_setup_stage ;;
       setup-dialog) handle_setup_dialog_stage ;;
       teardown-dialog) handle_teardown_dialog_stage ;;
