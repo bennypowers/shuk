@@ -40,6 +40,7 @@
       "buildsystem": "meson",
       "config-opts": [
         "-Dsandboxed_libflatpak=true",
+        "-Dhardcoded_main_config_path=/run/host/etc/shuk/shuk.yaml",
         "-Dhardcoded_content_config_path=/run/host/etc/shuk/config.yaml",
         "-Dhardcoded_blocklist_path=/run/host/etc/shuk/blocklist.txt"
       ],
