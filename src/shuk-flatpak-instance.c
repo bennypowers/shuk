@@ -1527,7 +1527,7 @@ transaction_fiber (TransactionData *data)
               return dex_future_new_reject (
                   SHUK_FLATPAK_ERROR,
                   SHUK_FLATPAK_ERROR_TRANSACTION_FAILURE,
-                  "Failed to initialize potential transaction for system installation: %s",
+                  "Failed to initialize potential transaction for installation: %s",
                   local_error->message);
             }
 
