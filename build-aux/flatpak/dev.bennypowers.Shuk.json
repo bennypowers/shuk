@@ -21,6 +21,8 @@
     "--env=FLATPAK_BINARY=/usr/bin/flatpak"
   ],
   "cleanup": [
+    "/share/zsh",
+    "/share/gettext",
     "/include",
     "/lib/pkgconfig",
     "/lib/cmake",
