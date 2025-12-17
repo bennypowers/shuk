@@ -17,7 +17,8 @@
     "--talk-name=org.freedesktop.Flatpak",
     "--system-talk-name=org.freedesktop.Flatpak.SystemHelper",
     "--filesystem=/var/tmp",
-    "--system-talk-name=org.freedesktop.Accounts"
+    "--system-talk-name=org.freedesktop.Accounts",
+    "--env=FLATPAK_BINARY=/usr/bin/flatpak"
   ],
   "cleanup": [
     "/include",
