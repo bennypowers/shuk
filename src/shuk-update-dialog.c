@@ -55,6 +55,7 @@ shuk_update_dialog_dispose (GObject *object)
   ShukUpdateDialog *self = SHUK_UPDATE_DIALOG (object);
 
   g_clear_object (&self->updates);
+  g_clear_object (&self->app_filter);
 
   G_OBJECT_CLASS (shuk_update_dialog_parent_class)->dispose (object);
 }
