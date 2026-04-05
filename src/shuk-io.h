@@ -34,6 +34,12 @@ shuk_reap_file (GFile *file);
 void
 shuk_reap_path (const char *path);
 
+DexFuture *
+shuk_reap_file_dex (GFile *file);
+
+DexFuture *
+shuk_reap_path_dex (const char *path);
+
 char *
 shuk_dup_cache_dir (const char *submodule);
 
