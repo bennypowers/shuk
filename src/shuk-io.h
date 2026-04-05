@@ -41,6 +41,9 @@ DexFuture *
 shuk_reap_path_dex (const char *path);
 
 char *
+shuk_dup_root_cache_dir (void);
+
+char *
 shuk_dup_cache_dir (const char *submodule);
 
 #define shuk_dup_module_dir() shuk_dup_cache_dir (SHUK_MODULE)

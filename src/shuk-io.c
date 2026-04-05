@@ -136,12 +136,10 @@ shuk_reap_path_dex (const char *path)
 }
 
 char *
-shuk_dup_cache_dir (const char *submodule)
+shuk_dup_root_cache_dir (void)
 {
   const char *user_cache = NULL;
   const char *id         = NULL;
-
-  g_return_val_if_fail (submodule != NULL, NULL);
 
   user_cache = g_get_user_cache_dir ();
 
@@ -149,7 +147,18 @@ shuk_dup_cache_dir (const char *submodule)
   if (id == NULL)
     id = "Shuk";
 
-  return g_build_filename (user_cache, id, submodule, NULL);
+  return g_build_filename (user_cache, id, NULL);
+}
+
+char *
+shuk_dup_cache_dir (const char *submodule)
+{
+  g_autofree char *root_cache_dir = NULL;
+
+  g_return_val_if_fail (submodule != NULL, NULL);
+
+  root_cache_dir = shuk_dup_root_cache_dir ();
+  return g_build_filename (root_cache_dir, submodule, NULL);
 }
 
 static DexFuture *
