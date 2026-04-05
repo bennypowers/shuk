@@ -356,6 +356,11 @@ template $ShukWindow: Adw.ApplicationWindow {
                       visible: bind $invert_boolean($is_null(template.state as <$ShukStateInfo>.background-task-label) as <bool>) as <bool>;
 
                       Adw.Spinner {}
+
+                      Label {
+                        label: bind template.state as <$ShukStateInfo>.background-task-label;
+                        ellipsize: end;
+                      }
                     }
 
                     [title]
