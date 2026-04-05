@@ -1889,8 +1889,6 @@ network_status_changed (ShukApplication   *self,
   is_metered      = g_network_monitor_get_network_metered (network);
 
   if (!shuk_state_info_get_busy (self->state) &&
-      (self->sync == NULL ||
-       !dex_future_is_pending (self->sync)) &&
       ((!was_connected &&
         have_connection &&
         !is_metered) ||
