@@ -950,9 +950,7 @@ transact (ShukWindow  *self,
           shuk_comet_overlay_set_pulse_color (self->comet_overlay, &destructive_color);
         }
       else
-        {
-          shuk_comet_overlay_set_pulse_color (self->comet_overlay, NULL);
-        }
+        shuk_comet_overlay_set_pulse_color (self->comet_overlay, NULL);
 
       comet = g_object_new (
           SHUK_TYPE_COMET,

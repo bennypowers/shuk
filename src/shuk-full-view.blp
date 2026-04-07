@@ -343,11 +343,11 @@ template $ShukFullView: Adw.Bin {
                           }
 
                           $ShukContextTile license_tile {
-                            label: bind $get_license_label(template.ui-entry as <$ShukResult>.object as <$ShukEntry>.is-floss) as <string>;
+                            label: bind $get_license_label(template.ui-entry as <$ShukResult>.object as <$ShukEntry>) as <string>;
                             lozenge-style: bind $bool_to_string(template.ui-entry as <$ShukResult>.object as <$ShukEntry>.is-floss, "grey", "warning") as <string>;
                             clicked => $license_cb(template);
                             has-tooltip: true;
-                            tooltip-text: bind $format_license_tooltip(template.ui-entry as <$ShukResult>.object as <$ShukEntry>.project-license) as <string>;
+                            tooltip-text: bind $format_license_tooltip(template.ui-entry as <$ShukResult>.object as <$ShukEntry>) as <string>;
 
                             lozenge-child: Box {
                               spacing: 6;

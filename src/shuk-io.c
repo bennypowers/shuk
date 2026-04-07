@@ -19,6 +19,12 @@
  */
 
 #include "shuk-io.h"
+#include "shuk-env.h"
+
+static DexFuture *
+reap_file_fiber (GFile *file);
+static DexFuture *
+reap_path_fiber (char *path);
 
 DexScheduler *
 shuk_get_io_scheduler (void)
@@ -107,13 +113,33 @@ shuk_reap_path (const char *path)
   shuk_reap_file (file);
 }
 
+DexFuture *
+shuk_reap_file_dex (GFile *file)
+{
+  dex_return_error_if_fail (G_IS_FILE (file));
+  return dex_scheduler_spawn (
+      shuk_get_io_scheduler (),
+      shuk_get_dex_stack_size (),
+      (DexFiberFunc) reap_file_fiber,
+      g_object_ref (file), g_object_unref);
+}
+
+DexFuture *
+shuk_reap_path_dex (const char *path)
+{
+  dex_return_error_if_fail (path != NULL);
+  return dex_scheduler_spawn (
+      shuk_get_io_scheduler (),
+      shuk_get_dex_stack_size (),
+      (DexFiberFunc) reap_path_fiber,
+      g_strdup (path), g_free);
+}
+
 char *
-shuk_dup_cache_dir (const char *submodule)
+shuk_dup_root_cache_dir (void)
 {
   const char *user_cache = NULL;
   const char *id         = NULL;
-
-  g_return_val_if_fail (submodule != NULL, NULL);
 
   user_cache = g_get_user_cache_dir ();
 
@@ -121,5 +147,30 @@ shuk_dup_cache_dir (const char *submodule)
   if (id == NULL)
     id = "Shuk";
 
-  return g_build_filename (user_cache, id, submodule, NULL);
+  return g_build_filename (user_cache, id, NULL);
+}
+
+char *
+shuk_dup_cache_dir (const char *submodule)
+{
+  g_autofree char *root_cache_dir = NULL;
+
+  g_return_val_if_fail (submodule != NULL, NULL);
+
+  root_cache_dir = shuk_dup_root_cache_dir ();
+  return g_build_filename (root_cache_dir, submodule, NULL);
+}
+
+static DexFuture *
+reap_file_fiber (GFile *file)
+{
+  shuk_reap_file (file);
+  return dex_future_new_true ();
+}
+
+static DexFuture *
+reap_path_fiber (char *path)
+{
+  shuk_reap_path (path);
+  return dex_future_new_true ();
 }
