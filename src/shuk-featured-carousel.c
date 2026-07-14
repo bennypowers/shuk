@@ -68,11 +68,19 @@ show_relative_page (ShukFeaturedCarousel *self,
                     gint                delta,
                     gboolean            use_custom_spring)
 {
-  gdouble    current_page;
-  guint      n_pages;
-  guint      new_page;
-  GtkWidget *new_page_widget;
-  gboolean   animate;
+  gdouble      current_page;
+  guint         n_pages;
+  guint         new_page;
+  GtkWidget    *new_page_widget;
+  gboolean      animate;
+  GtkSettings  *settings       = NULL;
+  gboolean      reduced_motion = FALSE;
+
+  settings = gtk_widget_get_settings (GTK_WIDGET (self));
+  g_object_get (settings, "gtk-interface-reduced-motion", &reduced_motion, NULL);
+
+  if (reduced_motion && use_custom_spring)
+    return;
 
   current_page = adw_carousel_get_position (self->carousel);
   n_pages      = adw_carousel_get_n_pages (self->carousel);
