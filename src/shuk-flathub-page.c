@@ -29,7 +29,6 @@
 #include "shuk-flathub-category-section.h"
 #include "shuk-flathub-category.h"
 #include "shuk-flathub-page.h"
-#include "shuk-inhibited-scrollable.h"
 #include "shuk-section-view.h"
 
 struct _ShukFlathubPage
@@ -285,7 +284,6 @@ shuk_flathub_page_class_init (ShukFlathubPageClass *klass)
   g_type_ensure (SHUK_TYPE_FLATHUB_CATEGORY_SECTION);
   g_type_ensure (SHUK_TYPE_FLATHUB_CATEGORY);
   g_type_ensure (SHUK_TYPE_DETAILED_APP_TILE);
-  g_type_ensure (SHUK_TYPE_INHIBITED_SCROLLABLE);
   g_type_ensure (SHUK_TYPE_DYNAMIC_LIST_VIEW);
   g_type_ensure (SHUK_TYPE_APP_TILE);
   g_type_ensure (SHUK_TYPE_FEATURED_CAROUSEL);

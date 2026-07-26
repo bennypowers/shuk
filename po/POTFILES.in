@@ -68,7 +68,6 @@ src/shuk-gnome-shell-search-provider.c
 src/shuk-group-tile-css-watcher.c
 src/shuk-hardware-support-dialog.blp
 src/shuk-hardware-support-dialog.c
-src/shuk-inhibited-scrollable.c
 src/shuk-inspector.blp
 src/shuk-inspector.c
 src/shuk-installed-page.blp

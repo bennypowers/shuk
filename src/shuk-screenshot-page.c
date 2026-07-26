@@ -43,6 +43,9 @@ static void on_zoom_level_changed (ShukZoom           *zoom,
                                    GParamSpec       *pspec,
                                    ShukScreenshotPage *self);
 
+static ShukZoom *get_current_zoom (ShukScreenshotPage   *self,
+                                   GtkScrolledWindow **scrolled_window);
+
 enum
 {
   PROP_0,
@@ -123,33 +126,59 @@ populate_carousel (ShukScreenshotPage *self)
       gtk_widget_set_margin_end (screenshot, 25);
 
       zoom_widget = shuk_zoom_new ();
-      gtk_widget_set_hexpand (zoom_widget, TRUE);
-      gtk_widget_set_vexpand (zoom_widget, TRUE);
       shuk_zoom_set_child (SHUK_ZOOM (zoom_widget), screenshot);
 
-      adw_carousel_append (self->carousel, zoom_widget);
+      GtkWidget *scrolled_window = gtk_scrolled_window_new ();
+      gtk_widget_set_hexpand (scrolled_window, TRUE);
+      gtk_widget_set_vexpand (scrolled_window, TRUE);
+      gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_window), GTK_POLICY_EXTERNAL, GTK_POLICY_EXTERNAL);
+      gtk_scrolled_window_set_child (GTK_SCROLLED_WINDOW (scrolled_window), zoom_widget);
+
+      adw_carousel_append (self->carousel, scrolled_window);
     }
+}
+
+static ShukZoom *
+get_current_zoom (ShukScreenshotPage   *self,
+                  GtkScrolledWindow **scrolled_window)
+{
+  guint      n_pages = 0;
+  GtkWidget *page    = NULL;
+  GtkWidget *zoom    = NULL;
+
+  n_pages = adw_carousel_get_n_pages (self->carousel);
+  if (self->current_index >= n_pages)
+    return NULL;
+
+  page = adw_carousel_get_nth_page (self->carousel, self->current_index);
+  if (page == NULL)
+    return NULL;
+
+  zoom = gtk_scrolled_window_get_child (GTK_SCROLLED_WINDOW (page));
+
+  if (zoom != NULL)
+    {
+      if (scrolled_window != NULL)
+        *scrolled_window = (GtkScrolledWindow *) page;
+      return SHUK_ZOOM (zoom);
+    }
+  else
+    return NULL;
 }
 
 static void
 update_is_zoomed (ShukScreenshotPage *self)
 {
-  GtkWidget *page       = NULL;
-  ShukZoom    *zoom       = NULL;
-  double     zoom_level = 1.0;
-  gboolean   was_zoomed = self->is_zoomed;
-  guint      n_pages    = 0;
+  GtkWidget         *screenshot      = NULL;
+  ShukZoom          *zoom            = NULL;
+  GtkScrolledWindow *scrolled_window = NULL;
+  double             zoom_level      = 1.0;
+  gboolean           was_zoomed      = self->is_zoomed;
 
-  n_pages = adw_carousel_get_n_pages (self->carousel);
-  if (self->current_index >= n_pages)
-    return;
+  zoom = get_current_zoom (self, &scrolled_window);
 
-  page = adw_carousel_get_nth_page (self->carousel, self->current_index);
-  if (page != NULL && SHUK_IS_ZOOM (page))
+  if (zoom != NULL)
     {
-      GtkWidget *screenshot = NULL;
-
-      zoom = SHUK_ZOOM (page);
       g_object_get (zoom, "zoom-level", &zoom_level, NULL);
 
       screenshot = shuk_zoom_get_child (zoom);
@@ -161,10 +190,16 @@ update_is_zoomed (ShukScreenshotPage *self)
                 : GSK_SCALING_FILTER_NEAREST);
     }
 
-  self->is_zoomed = (zoom_level != 1.0);
+  self->is_zoomed = zoom != NULL && shuk_zoom_is_transformed (zoom);
 
   if (was_zoomed != self->is_zoomed)
-    g_object_notify_by_pspec (G_OBJECT (self), props[PROP_IS_ZOOMED]);
+    {
+      g_object_notify_by_pspec (G_OBJECT (self), props[PROP_IS_ZOOMED]);
+      if (self->is_zoomed)
+        gtk_scrolled_window_set_policy (scrolled_window, GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+      else
+        gtk_scrolled_window_set_policy (scrolled_window, GTK_POLICY_EXTERNAL, GTK_POLICY_EXTERNAL);
+    }
 }
 
 static void
@@ -176,24 +211,10 @@ on_zoom_level_changed (ShukZoom           *zoom,
 }
 
 static void
-connect_zoom_signal (ShukScreenshotPage *self,
-                     GtkWidget        *page)
-{
-  ShukZoom *zoom = NULL;
-
-  if (page != NULL && SHUK_IS_ZOOM (page))
-    {
-      zoom = SHUK_ZOOM (page);
-      g_signal_connect (zoom, "notify::zoom-level",
-                        G_CALLBACK (on_zoom_level_changed), self);
-    }
-}
-
-static void
 shuk_screenshot_page_constructed (GObject *object)
 {
-  ShukScreenshotPage *self = SHUK_SCREENSHOT_PAGE (object);
-  GtkWidget        *page = NULL;
+  ShukScreenshotPage *self       = SHUK_SCREENSHOT_PAGE (object);
+  ShukZoom           *first_zoom = NULL;
 
   G_OBJECT_CLASS (shuk_screenshot_page_parent_class)->constructed (object);
 
@@ -201,9 +222,10 @@ shuk_screenshot_page_constructed (GObject *object)
 
   self->current_index = 0;
 
-  page = adw_carousel_get_nth_page (self->carousel, 0);
-  if (page != NULL)
-    connect_zoom_signal (self, page);
+  first_zoom = get_current_zoom (self, NULL);
+  if (first_zoom != NULL)
+    g_signal_connect (first_zoom, "notify::zoom-level",
+                      G_CALLBACK (on_zoom_level_changed), self);
 
   update_is_zoomed (self);
 }
@@ -233,58 +255,31 @@ shuk_screenshot_page_set_property (GObject      *object,
 static void
 zoom_in_clicked (ShukScreenshotPage *self)
 {
-  GtkWidget *page    = NULL;
-  ShukZoom    *zoom    = NULL;
-  guint      n_pages = 0;
+  ShukZoom *zoom = NULL;
 
-  n_pages = adw_carousel_get_n_pages (self->carousel);
-  if (self->current_index >= n_pages)
-    return;
-
-  page = adw_carousel_get_nth_page (self->carousel, self->current_index);
-  if (page == NULL || !SHUK_IS_ZOOM (page))
-    return;
-
-  zoom = SHUK_ZOOM (page);
-  shuk_zoom_zoom_in (zoom);
+  zoom = get_current_zoom (self, NULL);
+  if (zoom != NULL)
+    shuk_zoom_zoom_in (zoom);
 }
 
 static void
 zoom_out_clicked (ShukScreenshotPage *self)
 {
-  GtkWidget *page    = NULL;
-  ShukZoom    *zoom    = NULL;
-  guint      n_pages = 0;
+  ShukZoom *zoom = NULL;
 
-  n_pages = adw_carousel_get_n_pages (self->carousel);
-  if (self->current_index >= n_pages)
-    return;
-
-  page = adw_carousel_get_nth_page (self->carousel, self->current_index);
-  if (page == NULL || !SHUK_IS_ZOOM (page))
-    return;
-
-  zoom = SHUK_ZOOM (page);
-  shuk_zoom_zoom_out (zoom);
+  zoom = get_current_zoom (self, NULL);
+  if (zoom != NULL)
+    shuk_zoom_zoom_out (zoom);
 }
 
 static void
 reset_zoom_clicked (ShukScreenshotPage *self)
 {
-  GtkWidget *page    = NULL;
-  ShukZoom    *zoom    = NULL;
-  guint      n_pages = 0;
+  ShukZoom *zoom = NULL;
 
-  n_pages = adw_carousel_get_n_pages (self->carousel);
-  if (self->current_index >= n_pages)
-    return;
-
-  page = adw_carousel_get_nth_page (self->carousel, self->current_index);
-  if (page == NULL || !SHUK_IS_ZOOM (page))
-    return;
-
-  zoom = SHUK_ZOOM (page);
-  shuk_zoom_reset (zoom);
+  zoom = get_current_zoom (self, NULL);
+  if (zoom != NULL)
+    shuk_zoom_reset (zoom);
 }
 
 static void
@@ -330,34 +325,32 @@ on_carousel_position_changed (AdwCarousel      *carousel,
                               GParamSpec       *pspec,
                               ShukScreenshotPage *self)
 {
-  GtkWidget *old_page = NULL;
-  GtkWidget *new_page = NULL;
-  ShukZoom    *old_zoom = NULL;
+  GtkScrolledWindow *old_scrolled_window = NULL;
+  ShukZoom          *old_zoom            = NULL;
+  ShukZoom          *new_zoom            = NULL;
+  guint              new_index           = 0;
+  guint              n_pages             = 0;
 
-  guint new_index = (guint) round (adw_carousel_get_position (carousel));
-  guint n_pages   = adw_carousel_get_n_pages (carousel);
+  new_index = (guint) round (adw_carousel_get_position (carousel));
+  n_pages   = adw_carousel_get_n_pages (carousel);
 
   if (new_index == self->current_index || new_index >= n_pages)
     return;
 
-  if (self->current_index < n_pages)
+  old_zoom = get_current_zoom (self, &old_scrolled_window);
+  if (old_zoom != NULL)
     {
-      old_page = adw_carousel_get_nth_page (carousel, self->current_index);
-      if (old_page != NULL && SHUK_IS_ZOOM (old_page))
-        {
-          old_zoom = SHUK_ZOOM (old_page);
-          g_signal_handlers_disconnect_by_func (old_zoom, on_zoom_level_changed, self);
-          shuk_zoom_reset (old_zoom);
-        }
+      g_signal_handlers_disconnect_by_func (old_zoom, on_zoom_level_changed, self);
+      shuk_zoom_reset (old_zoom);
+      gtk_scrolled_window_set_policy (old_scrolled_window, GTK_POLICY_EXTERNAL, GTK_POLICY_EXTERNAL);
     }
 
   self->current_index = new_index;
 
-  if (new_index < n_pages)
-    {
-      new_page = adw_carousel_get_nth_page (carousel, new_index);
-      connect_zoom_signal (self, new_page);
-    }
+  new_zoom = get_current_zoom (self, NULL);
+  g_assert (new_zoom != NULL);
+  g_signal_connect (new_zoom, "notify::zoom-level",
+                    G_CALLBACK (on_zoom_level_changed), self);
 
   update_is_zoomed (self);
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_CURRENT_INDEX]);

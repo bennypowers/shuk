@@ -24,7 +24,6 @@
 #include "shuk-curated-view.h"
 #include "shuk-dynamic-list-view.h"
 #include "shuk-entry-group.h"
-#include "shuk-inhibited-scrollable.h"
 #include "shuk-root-curated-config.h"
 #include "shuk-row-view.h"
 
@@ -191,8 +190,6 @@ shuk_curated_view_class_init (ShukCuratedViewClass *klass)
   g_type_ensure (SHUK_TYPE_ROOT_CURATED_CONFIG);
   g_type_ensure (SHUK_TYPE_CURATED_ROW);
   g_type_ensure (SHUK_TYPE_DYNAMIC_LIST_VIEW);
-  g_type_ensure (SHUK_TYPE_INHIBITED_SCROLLABLE);
-
   gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/shuk-curated-view.ui");
   gtk_widget_class_bind_template_child (widget_class, ShukCuratedView, stack);
   gtk_widget_class_bind_template_callback (widget_class, browse_flathub_cb);

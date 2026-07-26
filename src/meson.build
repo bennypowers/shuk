@@ -96,7 +96,6 @@ shuk_sources = [
   'shuk-gnome-shell-search-provider.c',
   'shuk-group-tile-css-watcher.c',
   'shuk-hardware-support-dialog.c',
-  'shuk-inhibited-scrollable.c',
   'shuk-inspector.c',
   'shuk-installed-page.c',
   'shuk-installed-tile.c',
