@@ -196,10 +196,13 @@ update_is_zoomed (ShukScreenshotPage *self)
   if (was_zoomed != self->is_zoomed)
     {
       g_object_notify_by_pspec (G_OBJECT (self), props[PROP_IS_ZOOMED]);
-      if (self->is_zoomed)
-        gtk_scrolled_window_set_policy (scrolled_window, GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
-      else
-        gtk_scrolled_window_set_policy (scrolled_window, GTK_POLICY_NEVER, GTK_POLICY_NEVER);
+      if (scrolled_window != NULL)
+        {
+          if (self->is_zoomed)
+            gtk_scrolled_window_set_policy (scrolled_window, GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+          else
+            gtk_scrolled_window_set_policy (scrolled_window, GTK_POLICY_NEVER, GTK_POLICY_NEVER);
+        }
     }
 }
 
