@@ -50,5 +50,6 @@ void shuk_zoom_zoom_in (ShukZoom *self);
 void shuk_zoom_zoom_out (ShukZoom *self);
 void shuk_zoom_reset (ShukZoom *self);
 void shuk_zoom_fit_to_window (ShukZoom *self);
+gboolean shuk_zoom_is_transformed (ShukZoom *self);
 
 G_END_DECLS

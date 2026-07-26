@@ -624,6 +624,15 @@ shuk_zoom_set_max_zoom (ShukZoom *self,
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_MAX_ZOOM]);
 }
 
+gboolean
+shuk_zoom_is_transformed (ShukZoom *self)
+{
+  g_return_val_if_fail (SHUK_IS_ZOOM (self), FALSE);
+  return fabs (self->zoom_level - 1.0) >= 0.001 ||
+         fabs (self->pan_x) >= 0.5 ||
+         fabs (self->pan_y) >= 0.5;
+}
+
 static void
 shuk_zoom_constrain_pan (ShukZoom *self)
 {

@@ -108,6 +108,7 @@ populate_carousel (ShukScreenshotPage *self)
   for (guint offset = 0; offset < n_items; offset++)
     {
       g_autoptr (ShukAsyncTexture) async_texture = NULL;
+      GtkWidget *scrolled_window               = NULL;
       GtkWidget *zoom_widget                   = NULL;
       GtkWidget *screenshot                    = NULL;
 
@@ -128,7 +129,7 @@ populate_carousel (ShukScreenshotPage *self)
       zoom_widget = shuk_zoom_new ();
       shuk_zoom_set_child (SHUK_ZOOM (zoom_widget), screenshot);
 
-      GtkWidget *scrolled_window = gtk_scrolled_window_new ();
+      scrolled_window = gtk_scrolled_window_new ();
       gtk_widget_set_hexpand (scrolled_window, TRUE);
       gtk_widget_set_vexpand (scrolled_window, TRUE);
       gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (scrolled_window), GTK_POLICY_EXTERNAL, GTK_POLICY_EXTERNAL);
