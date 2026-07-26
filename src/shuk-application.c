@@ -137,7 +137,7 @@ SHUK_DEFINE_DATA (
       ShukApplication *self;
       GFile         *file;
     },
-    SHUK_RELEASE_DATA (self, g_object_unref);
+    SHUK_RELEASE_DATA (self, shuk_weak_release);
     SHUK_RELEASE_DATA (file, g_object_unref))
 
 static DexFuture *
