@@ -25,6 +25,8 @@
 
 #define CACHE_ENUM_BATCH_SIZE 64
 
+#define MIN_STARTUP_REFRESH_INTERVAL_SECONDS (3 * 60 * 60)
+
 #include "config.h"
 
 #include <glib/gi18n.h>
@@ -187,6 +189,9 @@ fiber_replace_entry (ShukApplication *self,
 
 static void
 fiber_check_for_updates (ShukApplication *self);
+
+static DexFuture *
+check_for_updates_fiber (GWeakRef *wr);
 
 static void
 finish_with_background_task_label (ShukApplication *self);
@@ -1586,8 +1591,6 @@ init_finally (DexFuture *future,
   value = dex_future_get_value (future, &local_error);
   if (value != NULL)
     {
-      g_autoptr (DexFuture) sync_future = NULL;
-
       self->flatpak_notifs = shuk_backend_create_notification_channel (
           SHUK_BACKEND (self->flatpak));
       self->notif_watch = dex_future_then_loop (
@@ -1596,13 +1599,45 @@ init_finally (DexFuture *future,
           shuk_track_weak (self),
           shuk_weak_release);
 
-      sync_future = make_sync_future (self);
-      sync_future = dex_future_finally (
-          sync_future,
-          (DexFutureCallback) init_sync_finally,
-          shuk_track_weak (self),
-          shuk_weak_release);
-      self->sync = g_steal_pointer (&sync_future);
+      /* Backport of upstream bazaar commit 3b7e41e (#1740): refreshing
+         on every startup burns CPU and bandwidth for little reason;
+         only do a full sync when the last successful one is old
+         enough. */
+      {
+        gint64 last_refresh          = 0;
+        gint64 now                   = 0;
+        gint64 seconds_since_refresh = 0;
+
+        last_refresh          = g_settings_get_int64 (self->settings, "last-refresh-time");
+        now                   = g_get_real_time () / G_USEC_PER_SEC;
+        seconds_since_refresh = now - last_refresh;
+
+        if (seconds_since_refresh >= MIN_STARTUP_REFRESH_INTERVAL_SECONDS)
+          {
+            g_autoptr (DexFuture) sync_future = NULL;
+
+            sync_future = make_sync_future (self);
+            sync_future = dex_future_finally (
+                sync_future,
+                (DexFutureCallback) init_sync_finally,
+                shuk_track_weak (self),
+                shuk_weak_release);
+            self->sync = g_steal_pointer (&sync_future);
+          }
+        else
+          {
+            shuk_state_info_set_busy (self->state, FALSE);
+            shuk_state_info_set_syncing (self->state, FALSE);
+
+            /* Only check for updates if we skipped a full sync. */
+            dex_future_disown (dex_scheduler_spawn (
+                dex_scheduler_get_default (),
+                shuk_get_dex_stack_size (),
+                (DexFiberFunc) check_for_updates_fiber,
+                shuk_track_weak (self),
+                shuk_weak_release));
+          }
+      }
 
       self->periodic_timeout_source = g_timeout_add_seconds (
           /* Check every day */
@@ -1673,6 +1708,12 @@ sync_finally (DexFuture *future,
   g_autoptr (ShukApplication) self = NULL;
 
   shuk_weak_get_or_return_reject (self, wr);
+
+  /* Backport of upstream bazaar commit 3b7e41e (#1740). */
+  if (dex_future_is_resolved (future))
+    g_settings_set_int64 (
+        self->settings, "last-refresh-time",
+        g_get_real_time () / G_USEC_PER_SEC);
 
   /* Backport of upstream bazaar commit b9a7650 (PR #1438): moved out
      of backend_sync_finally so state is only updated once the whole
@@ -1969,6 +2010,18 @@ fiber_check_for_updates (ShukApplication *self)
     }
 
   shuk_state_info_set_checking_for_updates (self->state, FALSE);
+}
+
+static DexFuture *
+check_for_updates_fiber (GWeakRef *wr)
+{
+  g_autoptr (ShukApplication) self = NULL;
+
+  shuk_weak_get_or_return_reject (self, wr);
+
+  fiber_check_for_updates (self);
+
+  return dex_future_new_true ();
 }
 
 static GFile *

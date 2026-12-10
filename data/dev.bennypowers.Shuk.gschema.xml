@@ -36,5 +36,10 @@
       <summary>Saved Window Dimensions</summary>
       <description>The window dimensions to be used by the next Shuk window</description>
     </key>
+    <key name="last-refresh-time" type="x">
+      <default>0</default>
+      <summary>Last Refresh Time</summary>
+      <description>timestamp of the last successful refresh</description>
+    </key>
   </schema>
 </schemalist>
