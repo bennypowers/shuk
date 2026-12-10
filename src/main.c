@@ -24,6 +24,7 @@
 
 #include <glib/gi18n.h>
 #include <libdex.h>
+#include <bge.h>
 
 #include "shuk-application.h"
 
@@ -45,6 +46,9 @@ main (int   argc,
   bindtextdomain (GETTEXT_PACKAGE, LOCALEDIR);
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
   textdomain (GETTEXT_PACKAGE);
+
+  /* Init Bazaar GTK Extensions */
+  bge_init();
 
   app = g_object_new (
       SHUK_TYPE_APPLICATION,
