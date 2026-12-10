@@ -1,6 +1,7 @@
 build
 .cache
 .flatpak-builder
+_flatpak_build
 rpmbuild
 repo
 *.flatpak
