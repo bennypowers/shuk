@@ -41,4 +41,7 @@ shuk_query_flathub_v2_json (const char *request);
 DexFuture *
 shuk_query_flathub_v2_json_take (char *request);
 
+DexFuture *
+shuk_fetch_uri_contents (const char *uri);
+
 G_END_DECLS

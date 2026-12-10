@@ -1,4 +1,4 @@
-/* bz-section-view.c
+/* shuk-section-view.c
  *
  * Copyright 2025 Adam Masciola
  *
@@ -20,30 +20,24 @@
 
 #include <bge.h>
 
-#include "shuk-section-view.h"
 #include "shuk-application.h"
-#include "shuk-async-texture.h"
-#include "shuk-curated-app-tile.h"
+#include "shuk-apps-page.h"
 #include "shuk-curated-section.h"
+#include "shuk-curated-view.h"
 #include "shuk-dynamic-list-view.h"
 #include "shuk-entry-group.h"
 #include "shuk-rich-app-tile.h"
+#include "shuk-section-view.h"
+#include "shuk-window.h"
 
 struct _ShukSectionView
 {
   AdwBin parent_instance;
 
   ShukCuratedSection *section;
-  GListModel       *classes;
-
-  AdwStyleManager *style_manager;
-  GListModel      *applied_classes;
 
   /* Template widgets */
-  GtkOverlay        *banner_text_overlay;
-  GtkBox            *banner_text_bg;
-  GtkBox            *banner_text;
-  BgeMarkdownRender *markdown;
+  BgeMarkdownRender *subtitle;
 };
 
 G_DEFINE_FINAL_TYPE (ShukSectionView, shuk_section_view, ADW_TYPE_BIN)
@@ -58,44 +52,12 @@ enum
 };
 static GParamSpec *props[LAST_PROP] = { 0 };
 
-enum
-{
-  SIGNAL_GROUP_ACTIVATED,
-
-  LAST_SIGNAL,
-};
-static guint signals[LAST_SIGNAL];
-
-static void
-tile_clicked (ShukEntryGroup *group,
-              GtkButton    *button);
-
-static void
-dark_changed (ShukSectionView   *self,
-              GParamSpec      *pspec,
-              AdwStyleManager *mgr);
-
-static void
-refresh_dark_light_classes (ShukSectionView   *self,
-                            AdwStyleManager *mgr);
-
-static ShukAsyncTexture *
-choose_image (const char *default_variant_uri,
-              const char *light_variant_uri,
-              const char *dark_variant_uri);
-
 static void
 shuk_section_view_dispose (GObject *object)
 {
   ShukSectionView *self = SHUK_SECTION_VIEW (object);
 
-  g_signal_handlers_disconnect_by_func (
-      self->style_manager, dark_changed, self);
-
   g_clear_object (&self->section);
-  g_clear_object (&self->classes);
-  g_clear_object (&self->style_manager);
-  g_clear_object (&self->applied_classes);
 
   G_OBJECT_CLASS (shuk_section_view_parent_class)->dispose (object);
 }
@@ -136,6 +98,53 @@ shuk_section_view_set_property (GObject      *object,
     }
 }
 
+/* fork: the post-rework upstream tiles activate window.show-group /
+   window.install-group GActions the fork does not have. Relay tile
+   interactions up to the curated view instead (its group-selected /
+   group-install signals are wired in shuk-window). */
+
+static void
+emit_group_selected (ShukEntryGroup *group,
+                     GtkWidget      *tile)
+{
+  GtkWidget *view = gtk_widget_get_ancestor (tile, SHUK_TYPE_CURATED_VIEW);
+
+  if (view != NULL)
+    g_signal_emit_by_name (view, "group-selected", group);
+}
+
+static void
+emit_group_install (ShukEntryGroup *group,
+                    GtkWidget      *tile)
+{
+  GtkWidget *view = gtk_widget_get_ancestor (tile, SHUK_TYPE_CURATED_VIEW);
+
+  if (view != NULL)
+    g_signal_emit_by_name (view, "group-install", group);
+}
+
+static void
+bind_widget_cb (ShukSectionView     *self,
+                GtkWidget          *tile,
+                ShukEntryGroup      *group,
+                ShukDynamicListView *view)
+{
+  g_signal_connect_swapped (tile, "clicked", G_CALLBACK (emit_group_selected), group);
+
+  if (SHUK_IS_RICH_APP_TILE (tile))
+    g_signal_connect_swapped (tile, "install-clicked", G_CALLBACK (emit_group_install), group);
+}
+
+static void
+unbind_widget_cb (ShukSectionView     *self,
+                  GtkWidget          *tile,
+                  ShukEntryGroup      *group,
+                  ShukDynamicListView *view)
+{
+  g_signal_handlers_disconnect_by_func (tile, G_CALLBACK (emit_group_selected), group);
+  g_signal_handlers_disconnect_by_func (tile, G_CALLBACK (emit_group_install), group);
+}
+
 static gboolean
 invert_boolean (gpointer object,
                 gboolean value)
@@ -150,58 +159,44 @@ is_null (gpointer object,
   return value == NULL;
 }
 
-static ShukAsyncTexture *
-get_banner (gpointer               object,
-            ShukCuratedCategoryInfo *info)
+static gboolean
+is_null_string (gpointer    object,
+                const char *value)
 {
-  const char *banner       = NULL;
-  const char *light_banner = NULL;
-  const char *dark_banner  = NULL;
-
-  if (!SHUK_IS_CURATED_CATEGORY_INFO (info))
-    return NULL;
-
-  banner       = shuk_curated_category_info_get_banner (info);
-  light_banner = shuk_curated_category_info_get_light_banner (info);
-  dark_banner  = shuk_curated_category_info_get_dark_banner (info);
-
-  return choose_image (banner, light_banner, dark_banner);
+  return value == NULL;
 }
 
-static ShukAsyncTexture *
-get_image (gpointer            object,
-           ShukCuratedImageInfo *info)
+static char *
+get_child_type (gpointer    object,
+                const char *list_type)
 {
-  const char *image       = NULL;
-  const char *light_image = NULL;
-  const char *dark_image  = NULL;
-
-  if (!SHUK_IS_CURATED_IMAGE_INFO (info))
-    return NULL;
-
-  image       = shuk_curated_image_info_get_uri (info);
-  light_image = shuk_curated_image_info_get_light_uri (info);
-  dark_image  = shuk_curated_image_info_get_dark_uri (info);
-
-  return choose_image (image, light_image, dark_image);
+  if (list_type != NULL && g_strcmp0 (list_type, "rich") == 0)
+    return g_strdup ("ShukRichAppTile");
+  return g_strdup ("ShukAppTile");
 }
 
-static int
-clamp_banner_height (gpointer object,
-                     int      value)
+static guint
+get_slice_length (gpointer object,
+                  guint    overflow_count,
+                  gboolean install_all_visible)
 {
-  if (value == 0)
-    return 300;
-  return CLAMP (value, 100, 1000);
+  if (overflow_count == 0 || install_all_visible)
+    return 20;
+
+  return MIN (overflow_count, 20);
 }
 
-static int
-clamp_image_dimension (gpointer object,
-                       int      value)
+static gboolean
+show_more_visible (gpointer    object,
+                   gboolean    enable_bulk_install,
+                   GListModel *full_model,
+                   guint       overflow_count)
 {
-  if (value == 0)
-    return 200;
-  return CLAMP (value, 100, 1000);
+  if (enable_bulk_install || full_model == NULL)
+    return FALSE;
+
+  return g_list_model_get_n_items (full_model) >
+         (overflow_count == 0 ? 20 : MIN (overflow_count, 20));
 }
 
 static GListModel *
@@ -218,76 +213,71 @@ convert_to_groups (gpointer    object,
 }
 
 static void
-bind_widget_cb (ShukSectionView     *self,
-                ShukCuratedAppTile  *tile,
-                ShukEntryGroup      *group,
-                ShukDynamicListView *view)
+install_all_clicked (ShukSectionView *self,
+                     GtkButton     *button)
 {
-  g_signal_connect_swapped (tile, "clicked", G_CALLBACK (tile_clicked), group);
+  GtkWidget               *window   = NULL;
+  ShukCuratedAppidsInfo     *appids   = NULL;
+  GListModel              *list     = NULL;
+  guint                    n_appids = 0;
+  ShukStateInfo             *info     = NULL;
+  ShukApplicationMapFactory *factory  = NULL;
+  g_autoptr (GListModel) groups     = NULL;
+
+  window = gtk_widget_get_ancestor (GTK_WIDGET (self), SHUK_TYPE_WINDOW);
+  if (window == NULL)
+    return;
+
+  /* If the button is visible and the user clicked it, this must be non-null */
+  appids = shuk_curated_section_get_appids (self->section);
+  list   = shuk_curated_appids_info_get_list (appids);
+  if (list == NULL)
+    return;
+  n_appids = g_list_model_get_n_items (list);
+  if (n_appids == 0)
+    return;
+
+  /* TODO: bind state via object properties */
+  info    = shuk_state_info_get_default ();
+  factory = shuk_state_info_get_application_factory (info);
+
+  groups = shuk_application_map_factory_generate (factory, list);
+  /* TODO: use signals to chain up the blueprints; it is cleaner, but more
+     work... :( */
+  shuk_window_bulk_install (SHUK_WINDOW (window), groups);
 }
 
 static void
-unbind_widget_cb (ShukSectionView     *self,
-                  ShukCuratedAppTile  *tile,
-                  ShukEntryGroup      *group,
-                  ShukDynamicListView *view)
+show_more_clicked (ShukSectionView *self,
+                   GtkButton     *button)
 {
-  g_signal_handlers_disconnect_by_func (tile, G_CALLBACK (tile_clicked), group);
-}
+  ShukCuratedAppidsInfo *appids        = NULL;
+  GListModel          *list          = NULL;
+  g_autoptr (GListModel) groups      = NULL;
+  ShukStateInfo             *info      = NULL;
+  ShukApplicationMapFactory *factory   = NULL;
+  AdwNavigationPage       *apps_page = NULL;
+  GtkWidget               *nav_view  = NULL;
+  const char              *title     = NULL;
 
-static GtkWidget *
-markdown_bind_inline_uri (ShukSectionView     *self,
-                          const char        *title,
-                          const char        *src,
-                          BgeMarkdownRender *markdown)
-{
-  if (src == NULL)
-    return NULL;
+  if (self->section == NULL)
+    return;
 
-  if (g_str_has_prefix (src, "appstream://"))
-    {
-      ShukStateInfo             *info    = NULL;
-      ShukApplicationMapFactory *factory = NULL;
-      g_autoptr (ShukEntryGroup) group   = NULL;
+  appids = shuk_curated_section_get_appids (self->section);
+  list   = shuk_curated_appids_info_get_list (appids);
+  if (list == NULL)
+    return;
 
-      info    = shuk_state_info_get_default ();
-      factory = shuk_state_info_get_application_factory (info);
+  info    = shuk_state_info_get_default ();
+  factory = shuk_state_info_get_application_factory (info);
+  groups  = shuk_application_map_factory_generate (factory, list);
 
-      group = shuk_application_map_factory_convert_one (
-          factory,
-          gtk_string_object_new (src + strlen ("appstream://")));
-      if (group != NULL)
-        {
-          GtkWidget *tile = NULL;
+  title     = shuk_curated_section_get_title (self->section);
+  apps_page = shuk_apps_page_new (title, groups);
 
-          tile = shuk_rich_app_tile_new ();
-          shuk_rich_app_tile_set_group (SHUK_RICH_APP_TILE (tile), group);
-
-          return tile;
-        }
-    }
-  else
-    {
-      g_autoptr (GFile) file = NULL;
-
-      file = g_file_new_for_uri (src);
-      if (file != NULL)
-        {
-          g_autoptr (ShukAsyncTexture) texture = NULL;
-          GtkWidget *picture                 = NULL;
-
-          texture = shuk_async_texture_new_lazy (file, NULL);
-          picture = gtk_picture_new ();
-          gtk_picture_set_paintable (GTK_PICTURE (picture), GDK_PAINTABLE (texture));
-
-          gtk_widget_set_hexpand (picture, TRUE);
-          gtk_widget_set_size_request (picture, -1, 100);
-
-          return picture;
-        }
-    }
-
-  return NULL;
+  nav_view = gtk_widget_get_ancestor (GTK_WIDGET (self), ADW_TYPE_NAVIGATION_VIEW);
+  if (nav_view != NULL)
+    adw_navigation_view_push (ADW_NAVIGATION_VIEW (nav_view), apps_page);
 }
 
 static void
@@ -309,82 +299,27 @@ shuk_section_view_class_init (ShukSectionViewClass *klass)
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
-  signals[SIGNAL_GROUP_ACTIVATED] =
-      g_signal_new (
-          "group-activated",
-          G_OBJECT_CLASS_TYPE (klass),
-          G_SIGNAL_RUN_FIRST,
-          0,
-          NULL, NULL,
-          g_cclosure_marshal_VOID__OBJECT,
-          G_TYPE_NONE, 1,
-          SHUK_TYPE_ENTRY_GROUP);
-  g_signal_set_va_marshaller (
-      signals[SIGNAL_GROUP_ACTIVATED],
-      G_TYPE_FROM_CLASS (klass),
-      g_cclosure_marshal_VOID__OBJECTv);
-
-  g_type_ensure (SHUK_TYPE_CURATED_APP_TILE);
   g_type_ensure (SHUK_TYPE_DYNAMIC_LIST_VIEW);
-  g_type_ensure (SHUK_TYPE_ASYNC_TEXTURE);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/shuk-section-view.ui");
-  gtk_widget_class_bind_template_child (widget_class, ShukSectionView, banner_text_overlay);
-  gtk_widget_class_bind_template_child (widget_class, ShukSectionView, banner_text_bg);
-  gtk_widget_class_bind_template_child (widget_class, ShukSectionView, banner_text);
-  gtk_widget_class_bind_template_child (widget_class, ShukSectionView, markdown);
+  gtk_widget_class_bind_template_child (widget_class, ShukSectionView, subtitle);
   gtk_widget_class_bind_template_callback (widget_class, invert_boolean);
   gtk_widget_class_bind_template_callback (widget_class, is_null);
-  gtk_widget_class_bind_template_callback (widget_class, get_banner);
-  gtk_widget_class_bind_template_callback (widget_class, get_image);
-  gtk_widget_class_bind_template_callback (widget_class, clamp_banner_height);
-  gtk_widget_class_bind_template_callback (widget_class, clamp_image_dimension);
+  gtk_widget_class_bind_template_callback (widget_class, is_null_string);
+  gtk_widget_class_bind_template_callback (widget_class, get_child_type);
   gtk_widget_class_bind_template_callback (widget_class, convert_to_groups);
   gtk_widget_class_bind_template_callback (widget_class, bind_widget_cb);
   gtk_widget_class_bind_template_callback (widget_class, unbind_widget_cb);
-  gtk_widget_class_bind_template_callback (widget_class, markdown_bind_inline_uri);
-}
-
-static void
-dark_changed (ShukSectionView   *self,
-              GParamSpec      *pspec,
-              AdwStyleManager *mgr)
-{
-  refresh_dark_light_classes (self, mgr);
-
-  if (self->section != NULL)
-    {
-      g_object_notify (G_OBJECT (self->section), "category");
-      g_object_notify (G_OBJECT (self->section), "markdown");
-      g_object_notify (G_OBJECT (self->section), "image");
-    }
+  gtk_widget_class_bind_template_callback (widget_class, install_all_clicked);
+  gtk_widget_class_bind_template_callback (widget_class, show_more_clicked);
+  gtk_widget_class_bind_template_callback (widget_class, get_slice_length);
+  gtk_widget_class_bind_template_callback (widget_class, show_more_visible);
 }
 
 static void
 shuk_section_view_init (ShukSectionView *self)
 {
   gtk_widget_init_template (GTK_WIDGET (self));
-
-  gtk_overlay_set_measure_overlay (
-      self->banner_text_overlay,
-      GTK_WIDGET (self->banner_text),
-      TRUE);
-  gtk_overlay_set_clip_overlay (
-      self->banner_text_overlay,
-      GTK_WIDGET (self->banner_text),
-      TRUE);
-
-  self->style_manager = g_object_ref (
-      adw_style_manager_get_default ());
-  g_signal_connect_swapped (
-      self->style_manager,
-      "notify::dark",
-      G_CALLBACK (dark_changed),
-      self);
-  g_object_bind_property (
-      self->style_manager, "dark",
-      self->markdown, "dark",
-      G_BINDING_SYNC_CREATE);
 }
 
 GtkWidget *
@@ -405,48 +340,8 @@ shuk_section_view_set_section (ShukSectionView    *self,
 
   g_clear_object (&self->section);
 
-  if (self->classes != NULL)
-    {
-      guint n_classes = 0;
-
-      n_classes = g_list_model_get_n_items (self->classes);
-      for (guint i = 0; i < n_classes; i++)
-        {
-          g_autoptr (GtkStringObject) string = NULL;
-          const char *class                  = NULL;
-
-          string = g_list_model_get_item (self->classes, i);
-          class  = gtk_string_object_get_string (string);
-
-          gtk_widget_remove_css_class (GTK_WIDGET (self), class);
-        }
-    }
-  g_clear_object (&self->classes);
-
   if (section != NULL)
-    {
-      self->section = g_object_ref (section);
-      g_object_get (section, "classes", &self->classes, NULL);
-
-      if (self->classes != NULL)
-        {
-          guint n_classes = 0;
-
-          n_classes = g_list_model_get_n_items (self->classes);
-          for (guint i = 0; i < n_classes; i++)
-            {
-              g_autoptr (GtkStringObject) string = NULL;
-              const char *class                  = NULL;
-
-              string = g_list_model_get_item (self->classes, i);
-              class  = gtk_string_object_get_string (string);
-
-              gtk_widget_add_css_class (GTK_WIDGET (self), class);
-            }
-        }
-
-      refresh_dark_light_classes (self, NULL);
-    }
+    self->section = g_object_ref (section);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_SECTION]);
 }
@@ -456,89 +351,4 @@ shuk_section_view_get_section (ShukSectionView *self)
 {
   g_return_val_if_fail (SHUK_IS_SECTION_VIEW (self), NULL);
   return self->section;
-}
-
-static void
-tile_clicked (ShukEntryGroup *group,
-              GtkButton    *button)
-{
-  GtkWidget *self = NULL;
-
-  self = gtk_widget_get_ancestor (GTK_WIDGET (button), SHUK_TYPE_SECTION_VIEW);
-  g_signal_emit (self, signals[SIGNAL_GROUP_ACTIVATED], 0, group);
-}
-
-static void
-refresh_dark_light_classes (ShukSectionView   *self,
-                            AdwStyleManager *mgr)
-{
-  if (self->applied_classes != NULL)
-    {
-      guint n_applied_classes = 0;
-
-      n_applied_classes = g_list_model_get_n_items (self->applied_classes);
-      for (guint i = 0; i < n_applied_classes; i++)
-        {
-          g_autoptr (GtkStringObject) string = NULL;
-          const char *class                  = NULL;
-
-          string = g_list_model_get_item (self->applied_classes, i);
-          class  = gtk_string_object_get_string (string);
-
-          gtk_widget_remove_css_class (GTK_WIDGET (self), class);
-        }
-    }
-  g_clear_object (&self->applied_classes);
-
-  if (self->section == NULL)
-    return;
-
-  if (mgr == NULL)
-    mgr = adw_style_manager_get_default ();
-
-  if (adw_style_manager_get_dark (mgr))
-    g_object_get (self->section, "dark-classes", &self->applied_classes, NULL);
-  else
-    g_object_get (self->section, "light-classes", &self->applied_classes, NULL);
-
-  if (self->applied_classes != NULL)
-    {
-      guint n_classes = 0;
-
-      n_classes = g_list_model_get_n_items (self->applied_classes);
-      for (guint i = 0; i < n_classes; i++)
-        {
-          g_autoptr (GtkStringObject) string = NULL;
-          const char *class                  = NULL;
-
-          string = g_list_model_get_item (self->applied_classes, i);
-          class  = gtk_string_object_get_string (string);
-
-          gtk_widget_add_css_class (GTK_WIDGET (self), class);
-        }
-    }
-}
-
-static ShukAsyncTexture *
-choose_image (const char *default_variant_uri,
-              const char *light_variant_uri,
-              const char *dark_variant_uri)
-{
-  gboolean    is_dark                = FALSE;
-  const char *uri                    = NULL;
-  g_autoptr (GFile) source           = NULL;
-  g_autoptr (GdkPaintable) paintable = NULL;
-
-  is_dark = adw_style_manager_get_dark (adw_style_manager_get_default ());
-  if (is_dark)
-    uri = dark_variant_uri;
-  else
-    uri = light_variant_uri;
-  if (uri == NULL)
-    uri = default_variant_uri;
-  if (uri == NULL)
-    return NULL;
-
-  source = g_file_new_for_uri (uri);
-  return shuk_async_texture_new_lazy (source, NULL);
 }

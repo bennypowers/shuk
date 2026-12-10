@@ -1,4 +1,4 @@
-/* bz-curated-view.c
+/* shuk-curated-view.c
  *
  * Copyright 2025 Adam Masciola
  *
@@ -54,8 +54,13 @@ static GParamSpec *props[LAST_PROP] = { 0 };
 
 enum
 {
-  SIGNAL_GROUP_SELECTED,
   SIGNAL_BROWSE_FLATHUB,
+
+  /* fork: curated page group interactions (the fork has no
+     window.show-group / window.install-group GActions the upstream
+     post-rework tiles rely on) */
+  SIGNAL_GROUP_SELECTED,
+  SIGNAL_GROUP_INSTALL,
 
   LAST_SIGNAL,
 };
@@ -161,6 +166,16 @@ shuk_curated_view_class_init (ShukCuratedViewClass *klass)
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
+  signals[SIGNAL_BROWSE_FLATHUB] =
+      g_signal_new (
+          "browse-flathub",
+          G_OBJECT_CLASS_TYPE (klass),
+          G_SIGNAL_RUN_FIRST,
+          0,
+          NULL, NULL,
+          g_cclosure_marshal_VOID__VOID,
+          G_TYPE_NONE, 0);
+
   signals[SIGNAL_GROUP_SELECTED] =
       g_signal_new (
           "group-selected",
@@ -176,20 +191,26 @@ shuk_curated_view_class_init (ShukCuratedViewClass *klass)
       G_TYPE_FROM_CLASS (klass),
       g_cclosure_marshal_VOID__OBJECTv);
 
-  signals[SIGNAL_BROWSE_FLATHUB] =
+  signals[SIGNAL_GROUP_INSTALL] =
       g_signal_new (
-          "browse-flathub",
+          "group-install",
           G_OBJECT_CLASS_TYPE (klass),
           G_SIGNAL_RUN_FIRST,
           0,
           NULL, NULL,
-          g_cclosure_marshal_VOID__VOID,
-          G_TYPE_NONE, 0);
+          g_cclosure_marshal_VOID__OBJECT,
+          G_TYPE_NONE, 1,
+          SHUK_TYPE_ENTRY_GROUP);
+  g_signal_set_va_marshaller (
+      signals[SIGNAL_GROUP_INSTALL],
+      G_TYPE_FROM_CLASS (klass),
+      g_cclosure_marshal_VOID__OBJECTv);
 
   g_type_ensure (SHUK_TYPE_ROW_VIEW);
   g_type_ensure (SHUK_TYPE_ROOT_CURATED_CONFIG);
   g_type_ensure (SHUK_TYPE_CURATED_ROW);
   g_type_ensure (SHUK_TYPE_DYNAMIC_LIST_VIEW);
+
   gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/shuk-curated-view.ui");
   gtk_widget_class_bind_template_child (widget_class, ShukCuratedView, stack);
   gtk_widget_class_bind_template_callback (widget_class, browse_flathub_cb);
@@ -278,31 +299,6 @@ items_changed (ShukCuratedView *self,
                guint          added,
                GListModel    *model)
 {
-  if (removed > 0)
-    g_ptr_array_remove_range (self->css_providers, position, removed);
-
-  for (guint i = 0; i < added; i++)
-    {
-      g_autoptr (ShukRootCuratedConfig) config = NULL;
-      const char *css                        = NULL;
-      g_autoptr (GtkCssProvider) provider    = NULL;
-
-      config = g_list_model_get_item (model, position + i);
-      css    = shuk_root_curated_config_get_css (config);
-
-      provider = gtk_css_provider_new ();
-      if (css != NULL)
-        gtk_css_provider_load_from_string (provider, css);
-      gtk_style_context_add_provider_for_display (
-          gdk_display_get_default (),
-          GTK_STYLE_PROVIDER (provider),
-          GTK_STYLE_PROVIDER_PRIORITY_USER);
-
-      g_ptr_array_insert (self->css_providers,
-                          position + i,
-                          g_steal_pointer (&provider));
-    }
-
   set_page (self);
 }
 

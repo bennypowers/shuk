@@ -5,5 +5,11 @@ parent-name=object
 author=AUTOGEN
 
 include="shuk-curated-section.h"
+include="shuk-curated-featured-carousel.h"
+include="shuk-curated-banner.h"
+include="shuk-curated-articles-info.h"
 
-property=sections GListModel G_TYPE_LIST_MODEL object
+property=section ShukCuratedSection SHUK_TYPE_CURATED_SECTION object
+property=featured_carousel ShukCuratedFeaturedCarousel SHUK_TYPE_CURATED_FEATURED_CAROUSEL object
+property=banner ShukCuratedBanner SHUK_TYPE_CURATED_BANNER object
+property=articles ShukCuratedArticlesInfo SHUK_TYPE_CURATED_ARTICLES_INFO object

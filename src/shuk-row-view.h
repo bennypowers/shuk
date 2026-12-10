@@ -1,4 +1,4 @@
-/* bz-row-view.h
+/* shuk-row-view.h
  *
  * Copyright 2025 Adam Masciola
  *
@@ -34,7 +34,7 @@ shuk_row_view_new (ShukCuratedRow *row);
 
 void
 shuk_row_view_set_row (ShukRowView    *self,
-                             ShukCuratedRow *row);
+                     ShukCuratedRow *row);
 
 ShukCuratedRow *
 shuk_row_view_get_row (ShukRowView *self);

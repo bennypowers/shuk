@@ -1,6 +1,6 @@
-/* bz-curated-app-tile.h
+/* shuk-article-tile.h
  *
- * Copyright 2025 Adam Masciola
+ * Copyright 2026 Alexander Vanhee
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,25 +20,22 @@
 
 #pragma once
 
-#include <adwaita.h>
-
-#include "shuk-entry-group.h"
+#include "shuk-curated-article.h"
+#include "shuk-list-tile.h"
 
 G_BEGIN_DECLS
 
-#define SHUK_TYPE_CURATED_APP_TILE (shuk_curated_app_tile_get_type ())
-G_DECLARE_FINAL_TYPE (ShukCuratedAppTile, shuk_curated_app_tile, SHUK, CURATED_APP_TILE, AdwBin)
+#define SHUK_TYPE_ARTICLE_TILE (shuk_article_tile_get_type ())
+G_DECLARE_FINAL_TYPE (ShukArticleTile, shuk_article_tile, SHUK, ARTICLE_TILE, ShukListTile)
 
-ShukCuratedAppTile *
-shuk_curated_app_tile_new (void);
+GtkWidget *
+shuk_article_tile_new (void);
 
-ShukEntryGroup *
-shuk_curated_app_tile_get_group (ShukCuratedAppTile *self);
+ShukCuratedArticle *
+shuk_article_tile_get_article (ShukArticleTile *self);
 
 void
-shuk_curated_app_tile_set_group (ShukCuratedAppTile *self,
-                               ShukEntryGroup     *group);
+shuk_article_tile_set_article (ShukArticleTile    *self,
+                             ShukCuratedArticle *article);
 
 G_END_DECLS
-
-/* End of bz-curated-app-tile.h */

@@ -19,8 +19,15 @@ src/shuk-appstream-description-render.blp
 src/shuk-appstream-description-render.c
 src/shuk-app-tile.blp
 src/shuk-app-tile.c
+src/shuk-article.blp
+src/shuk-article.c
+src/shuk-article-list-view.c
+src/shuk-article-tile.blp
+src/shuk-article-tile.c
 src/shuk-async-texture.c
 src/shuk-backend.c
+src/shuk-banner-view.blp
+src/shuk-banner-view.c
 src/shuk-category-tile.blp
 src/shuk-category-tile.c
 src/shuk-comet-overlay.c
@@ -50,6 +57,7 @@ src/shuk-error.c
 src/shuk-fading-clamp.c
 src/shuk-featured-carousel.blp
 src/shuk-featured-carousel.c
+src/shuk-featured-carousel-view.c
 src/shuk-featured-tile.blp
 src/shuk-featured-tile.c
 src/shuk-flathub-category.c

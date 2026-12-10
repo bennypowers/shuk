@@ -3,159 +3,90 @@ using Gio 2.0;
 using Adw 1;
 
 template $ShukSectionView: Adw.Bin {
-  hexpand: bind template.section as <$ShukCuratedSection>.expand_horizontally;
-  vexpand: bind template.section as <$ShukCuratedSection>.expand_vertically;
-
+  margin-top: 16;
   child: Box {
     hexpand: true;
     vexpand: true;
     halign: fill;
     valign: fill;
+    orientation: vertical;
+    spacing: 4;
+
+    Label {
+      visible: bind $invert_boolean($is_null_string(template.section as <$ShukCuratedSection>.title as <string>) as <bool>) as <bool>;
+      label: bind template.section as <$ShukCuratedSection>.title as <string>;
+      halign: start;
+      xalign: 0;
+
+      styles [
+        "title-1",
+      ]
+    }
 
     Box {
-      visible: bind $invert_boolean($is_null(template.section as <$ShukCuratedSection>.category) as <bool>) as <bool>;
-
-      orientation: vertical;
-      spacing: 5;
-
-      Overlay {
+      hexpand: true;
+      vexpand: true;
+      visible: bind $invert_boolean($is_null(template.section as <$ShukCuratedSection>.subtitle) as <bool>) as <bool>;
+      margin-bottom: 2;
+      $BgeMarkdownRender subtitle {
         hexpand: true;
-
-        child: Picture {
-          css-name: "banner";
-          height-request: bind $clamp_banner_height(template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.banner-height) as <int>;
-
-          styles [
-            "browser-banner",
-          ]
-
-          can-shrink: true;
-          paintable: bind $get_banner(template.section as <$ShukCuratedSection>.category) as <$GdkPaintable>;
-          content-fit: bind template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.banner-fit;
-        };
-
-        [overlay]
-        Overlay banner_text_overlay {
-          css-name: "banner-text-overlay";
-          hexpand: false;
-          vexpand: false;
-
-          child: Box banner_text_bg {
-            css-name: "banner-text-bg";
-          };
-
-          halign: bind template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.banner-text-halign;
-          valign: bind template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.banner-text-valign;
-
-          [overlay]
-          Box banner_text {
-            css-name: "banner-text";
-            hexpand: false;
-            vexpand: false;
-            halign: center;
-            valign: center;
-            orientation: vertical;
-            spacing: 5;
-
-            Label {
-              css-name: "title";
-
-              styles [
-                "browser-banner-title",
-              ]
-
-              wrap: true;
-              wrap-mode: word_char;
-              ellipsize: end;
-              lines: 3;
-              margin-start: 25;
-              margin-end: 25;
-
-              visible: bind $invert_boolean($is_null(template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.title) as <bool>) as <bool>;
-              xalign: bind template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.banner-text-label-xalign;
-              label: bind template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.title;
-            }
-
-            Label {
-              css-name: "subtitle";
-
-              styles [
-                "browser-banner-subtitle",
-              ]
-
-              wrap: true;
-              wrap-mode: word_char;
-              ellipsize: end;
-              lines: 3;
-              margin-start: 25;
-              margin-end: 25;
-
-              visible: bind $invert_boolean($is_null(template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.subtitle) as <bool>) as <bool>;
-              xalign: bind template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.banner-text-label-xalign;
-              label: bind template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.subtitle;
-            }
-
-            Label {
-              css-name: "description";
-
-              styles [
-                "browser-banner-description",
-              ]
-
-              wrap: true;
-              wrap-mode: word_char;
-              ellipsize: end;
-              lines: 10;
-              margin-start: 25;
-              margin-end: 25;
-
-              visible: bind $invert_boolean($is_null(template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.description) as <bool>) as <bool>;
-              xalign: bind template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.banner-text-label-xalign;
-              label: bind template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.description;
-            }
-          }
-        }
-      }
-
-      $ShukDynamicListView {
-        margin-start: 25;
-        margin-end: 25;
-        margin-top: 20;
-        margin-bottom: 20;
-        hexpand: true;
-        scroll: false;
-        noscroll-kind: flow-box;
-        child-type: "ShukCuratedAppTile";
-        child-prop: "group";
-        model: bind $convert_to_groups(template.section as <$ShukCuratedSection>.category as <$ShukCuratedCategoryInfo>.appids) as <Gio.ListModel>;
-        bind-widget => $bind_widget_cb(template);
-        unbind-widget => $unbind_widget_cb(template);
+        vexpand: true;
+        markdown: bind template.section as <$ShukCuratedSection>.subtitle as <$ShukCuratedMarkdownInfo>.string as <string>;
       }
     }
 
     Box {
       hexpand: true;
       vexpand: true;
-      visible: bind $invert_boolean($is_null(template.section as <$ShukCuratedSection>.markdown) as <bool>) as <bool>;
+      visible: bind $invert_boolean($is_null(template.section as <$ShukCuratedSection>.appids) as <bool>) as <bool>;
+      orientation: vertical;
+      spacing: 10;
+      margin-top: 10;
+      margin-bottom: 16;
 
-      $BgeMarkdownRender markdown {
+      $ShukDynamicListView list {
         hexpand: true;
-        vexpand: true;
-        markdown: bind template.section as <$ShukCuratedSection>.markdown as <$ShukCuratedMarkdownInfo>.string as <string>;
-        bind-inline-uri => $markdown_bind_inline_uri(template);
+        scroll: false;
+        column-spacing: 10;
+        noscroll-kind: flow-box;
+        child-type: bind try{$get_child_type(template.section as <$ShukCuratedSection>.list-type) as <string>,"ShukAppTile"};
+        child-prop: "group";
+        model: SliceListModel slice {
+          model: bind $convert_to_groups( template.section as <$ShukCuratedSection>.appids as <$ShukCuratedAppidsInfo>.list ) as <Gio.ListModel>;
+          offset: 0;
+          size: bind $get_slice_length(template.section as <$ShukCuratedSection>.overflow-count, template.section as <$ShukCuratedSection>.enable-bulk-install);
+        };
+        bind-widget => $bind_widget_cb(template);
+        unbind-widget => $unbind_widget_cb(template);
       }
-    }
 
-    Box {
-      visible: bind $invert_boolean($is_null(template.section as <$ShukCuratedSection>.image) as <bool>) as <bool>;
-      width-request: bind $clamp_image_dimension(template.section as <$ShukCuratedSection>.image as <$ShukCuratedImageInfo>.width) as <int>;
-      height-request: bind $clamp_image_dimension(template.section as <$ShukCuratedSection>.image as <$ShukCuratedImageInfo>.height) as <int>;
+      Button  {
+        styles [
+          "pill",
+        ]
 
-      Picture {
-        css-name: "image";
-        paintable: bind $get_image(template.section as <$ShukCuratedSection>.image) as <$GdkPaintable>;
-        can-shrink: bind template.section as <$ShukCuratedSection>.category as <$ShukCuratedImageInfo>.can-shrink;
-        content-fit: bind template.section as <$ShukCuratedSection>.category as <$ShukCuratedImageInfo>.fit;
+        margin-start: 25;
+        margin-end: 25;
+        margin-top: 12;
+        halign: center;
+        visible: bind $show_more_visible(template.section as <$ShukCuratedSection>.enable-bulk-install as <bool>, template.section as <$ShukCuratedSection>.appids as <$ShukCuratedAppidsInfo>.list, template.section as <$ShukCuratedSection>.overflow-count);
+        label: _("Show More");
+        clicked => $show_more_clicked(template);
+      }
+
+
+      Button {
+        styles [
+          "pill",
+        ]
+
+        margin-start: 25;
+        margin-end: 25;
+        margin-top: 12;
+        halign: center;
+        visible: bind template.section as <$ShukCuratedSection>.enable-bulk-install as <bool>;
+        label: _("Install All");
+        clicked => $install_all_clicked(template);
       }
     }
   };

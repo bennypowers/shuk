@@ -57,4 +57,8 @@ shuk_window_add_toast (ShukWindow *self,
 ShukStateInfo *
 shuk_window_get_state_info (ShukWindow *self);
 
+void
+shuk_window_bulk_install (ShukWindow *self,
+                          GListModel *groups);
+
 G_END_DECLS

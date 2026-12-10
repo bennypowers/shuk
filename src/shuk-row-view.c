@@ -1,4 +1,4 @@
-/* bz-row-view.c
+/* shuk-row-view.c
  *
  * Copyright 2025 Adam Masciola
  *
@@ -18,9 +18,19 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+#include "config.h"
+
 #include "shuk-row-view.h"
-#include "shuk-curated-view.h"
-#include "shuk-dynamic-list-view.h"
+
+#include "shuk-article-list-view.h"
+#include "shuk-banner-view.h"
+#include "shuk-curated-articles-info.h"
+#include "shuk-curated-banner.h"
+#include "shuk-curated-featured-carousel.h"
+#include "shuk-curated-row.h"
+#include "shuk-curated-section.h"
+#include "shuk-entry-group.h"
+#include "shuk-featured-carousel-view.h"
 #include "shuk-section-view.h"
 
 struct _ShukRowView
@@ -28,8 +38,6 @@ struct _ShukRowView
   AdwBin parent_instance;
 
   ShukCuratedRow *row;
-
-  /* Template widgets */
 };
 
 G_DEFINE_FINAL_TYPE (ShukRowView, shuk_row_view, ADW_TYPE_BIN)
@@ -90,58 +98,10 @@ shuk_row_view_set_property (GObject      *object,
     }
 }
 
-static gboolean
-invert_boolean (gpointer object,
-                gboolean value)
-{
-  return !value;
-}
-
-static gboolean
-is_null (gpointer object,
-         GObject *value)
-{
-  return value == NULL;
-}
-
-static void
-group_activated_cb (GtkListItem  *list_item,
-                    ShukEntryGroup *group,
-                    ShukRowView    *view)
-{
-  GtkWidget *self = NULL;
-
-  self = gtk_widget_get_ancestor (GTK_WIDGET (view), SHUK_TYPE_CURATED_VIEW);
-  g_assert (self != NULL);
-
-  g_signal_emit_by_name (self, "group-selected", group);
-}
-
-static void
-bind_section_view_cb (GtkListItem       *list_item,
-                      ShukSectionView     *section_view,
-                      ShukCuratedSection  *section,
-                      ShukDynamicListView *view)
-{
-  g_signal_connect_swapped (section_view, "group-activated",
-                            G_CALLBACK (group_activated_cb),
-                            list_item);
-}
-
-static void
-unbind_section_view_cb (GtkListItem       *list_item,
-                        ShukSectionView     *section_view,
-                        ShukCuratedSection  *section,
-                        ShukDynamicListView *view)
-{
-  g_signal_handlers_disconnect_by_func (section_view, group_activated_cb, list_item);
-}
-
 static void
 shuk_row_view_class_init (ShukRowViewClass *klass)
 {
-  GObjectClass   *object_class = G_OBJECT_CLASS (klass);
-  GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
+  GObjectClass *object_class = G_OBJECT_CLASS (klass);
 
   object_class->dispose      = shuk_row_view_dispose;
   object_class->get_property = shuk_row_view_get_property;
@@ -156,20 +116,15 @@ shuk_row_view_class_init (ShukRowViewClass *klass)
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
-  g_type_ensure (SHUK_TYPE_DYNAMIC_LIST_VIEW);
   g_type_ensure (SHUK_TYPE_SECTION_VIEW);
-
-  gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/shuk-row-view.ui");
-  gtk_widget_class_bind_template_callback (widget_class, invert_boolean);
-  gtk_widget_class_bind_template_callback (widget_class, is_null);
-  gtk_widget_class_bind_template_callback (widget_class, bind_section_view_cb);
-  gtk_widget_class_bind_template_callback (widget_class, unbind_section_view_cb);
+  g_type_ensure (SHUK_TYPE_FEATURED_CAROUSEL_VIEW);
+  g_type_ensure (SHUK_TYPE_BANNER_VIEW);
+  g_type_ensure (SHUK_TYPE_ARTICLE_LIST_VIEW);
 }
 
 static void
 shuk_row_view_init (ShukRowView *self)
 {
-  gtk_widget_init_template (GTK_WIDGET (self));
 }
 
 GtkWidget *
@@ -185,12 +140,39 @@ void
 shuk_row_view_set_row (ShukRowView    *self,
                      ShukCuratedRow *row)
 {
+  ShukCuratedSection          *section  = NULL;
+  ShukCuratedFeaturedCarousel *carousel = NULL;
+  ShukCuratedBanner           *banner   = NULL;
+  ShukCuratedArticlesInfo     *articles = NULL;
+  GtkWidget                 *child    = NULL;
+
   g_return_if_fail (SHUK_IS_ROW_VIEW (self));
   g_return_if_fail (row == NULL || SHUK_IS_CURATED_ROW (row));
 
   g_clear_object (&self->row);
+  adw_bin_set_child (ADW_BIN (self), NULL);
+
   if (row != NULL)
-    self->row = g_object_ref (row);
+    {
+      self->row = g_object_ref (row);
+
+      section  = shuk_curated_row_get_section (row);
+      carousel = shuk_curated_row_get_featured_carousel (row);
+      banner   = shuk_curated_row_get_banner (row);
+      articles = shuk_curated_row_get_articles (row);
+
+      if (section != NULL)
+        child = shuk_section_view_new (section);
+      else if (carousel != NULL)
+        child = shuk_featured_carousel_view_new (carousel);
+      else if (banner != NULL)
+        child = shuk_banner_view_new (banner);
+      else if (articles != NULL)
+        child = shuk_article_list_view_new (articles);
+    }
+
+  if (child != NULL)
+    adw_bin_set_child (ADW_BIN (self), child);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_ROW]);
 }

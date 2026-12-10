@@ -275,6 +275,7 @@ template $ShukWindow: Adw.ApplicationWindow {
                           child: $ShukCuratedView browse {
                             state: bind template.state as <$ShukStateInfo>;
                             group-selected => $browser_group_selected_cb(template);
+                            group-install => $browser_group_install_cb(template);
                             browse-flathub => $browse_flathub_cb(template);
                           };
                         }

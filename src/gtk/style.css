@@ -649,3 +649,7 @@ curated-list-view,
 curated-list-view list {
   background: var(--bg-color);
 }
+
+.article-image-button {
+  padding: 10px;
+}

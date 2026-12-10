@@ -246,6 +246,25 @@ browser_group_selected_cb (ShukWindow     *self,
 }
 
 static void
+browser_group_install_cb (ShukWindow     *self,
+                          ShukEntryGroup *group,
+                          gpointer      browser)
+{
+  int      installable = 0;
+  int      removable   = 0;
+  gboolean remove      = FALSE;
+
+  g_object_get (
+      group,
+      "installable", &installable,
+      "removable", &removable,
+      NULL);
+
+  remove = removable > 0;
+  try_transact (self, NULL, group, remove, FALSE, NULL);
+}
+
+static void
 search_widget_select_cb (ShukWindow       *self,
                          ShukEntryGroup   *group,
                          gboolean        should_install,
@@ -583,6 +602,7 @@ shuk_window_class_init (ShukWindowClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, logical_and);
   gtk_widget_class_bind_template_callback (widget_class, logical_or);
   gtk_widget_class_bind_template_callback (widget_class, browser_group_selected_cb);
+  gtk_widget_class_bind_template_callback (widget_class, browser_group_install_cb);
   gtk_widget_class_bind_template_callback (widget_class, search_widget_select_cb);
   gtk_widget_class_bind_template_callback (widget_class, install_addon_cb);
   gtk_widget_class_bind_template_callback (widget_class, remove_addon_cb);
@@ -923,6 +943,135 @@ shuk_window_get_state_info (ShukWindow *self)
 {
   g_return_val_if_fail (SHUK_IS_WINDOW (self), NULL);
   return self->state;
+}
+
+/* fork: minimal stand-in for upstream bz_window_bulk_install, which is
+   built on the upstream transaction-dialog chain the fork does not have.
+   Collects every entry of the given groups and queues a single install
+   transaction behind a confirmation dialog. */
+
+typedef struct
+{
+  ShukWindow *self;
+  GPtrArray  *entries;
+} BulkInstallData;
+
+static void
+bulk_install_data_free (gpointer ptr)
+{
+  BulkInstallData *data = ptr;
+
+  if (data == NULL)
+    return;
+
+  if (data->entries != NULL)
+    g_ptr_array_unref (data->entries);
+
+  g_free (data);
+}
+
+static void
+bulk_install_response_cb (AdwAlertDialog *alert,
+                          const char     *response,
+                          gpointer        user_data)
+{
+  BulkInstallData *data = user_data;
+
+  if (g_strcmp0 (response, "install") != 0)
+    return;
+
+  shuk_transaction_manager_add (
+      shuk_state_info_get_transaction_manager (data->self->state),
+      shuk_transaction_new_full (
+          (ShukEntry **) data->entries->pdata,
+          data->entries->len,
+          NULL, 0,
+          NULL, 0));
+}
+
+void
+shuk_window_bulk_install (ShukWindow *self,
+                          GListModel *groups)
+{
+  g_autoptr (AdwDialog) alert       = NULL;
+  g_autofree char      *heading     = NULL;
+  g_autofree char      *body        = NULL;
+  BulkInstallData      *data        = NULL;
+  guint                 n_entries   = 0;
+  guint                 n_groups    = 0;
+
+  g_return_if_fail (SHUK_IS_WINDOW (self));
+  g_return_if_fail (G_IS_LIST_MODEL (groups));
+
+  data          = g_new0 (BulkInstallData, 1);
+  data->self    = self;
+  data->entries = g_ptr_array_new_with_free_func (g_object_unref);
+
+  n_groups = g_list_model_get_n_items (groups);
+  for (guint i = 0; i < n_groups; i++)
+    {
+      g_autoptr (ShukEntryGroup) group = NULL;
+      g_autoptr (GListModel)     model = NULL;
+      guint                      n;
+
+      group = g_list_model_get_item (groups, i);
+      if (group == NULL)
+        continue;
+
+      model = shuk_entry_group_get_model (group);
+      if (model == NULL)
+        continue;
+
+      n = g_list_model_get_n_items (model);
+      for (guint j = 0; j < n; j++)
+        {
+          g_autoptr (ShukEntry) entry = NULL;
+
+          entry = g_list_model_get_item (model, j);
+          if (entry == NULL)
+            continue;
+
+          g_ptr_array_add (data->entries, g_steal_pointer (&entry));
+          n_entries++;
+        }
+    }
+
+  if (n_entries == 0)
+    {
+      bulk_install_data_free (data);
+      return;
+    }
+
+  heading = g_strdup_printf (_ ("Install %u applications?"), n_entries);
+  body    = g_strdup_printf (_ (
+      "This will install %u applications. "
+      "May install additional shared components."),
+      n_entries);
+
+  alert = adw_alert_dialog_new (NULL, NULL);
+
+  adw_alert_dialog_set_heading (ADW_ALERT_DIALOG (alert), heading);
+  adw_alert_dialog_set_body (ADW_ALERT_DIALOG (alert), body);
+
+  adw_alert_dialog_add_responses (ADW_ALERT_DIALOG (alert),
+                                  "cancel", _ ("Cancel"),
+                                  "install", _ ("Install"),
+                                  NULL);
+
+  adw_alert_dialog_set_response_appearance (ADW_ALERT_DIALOG (alert), "install", ADW_RESPONSE_SUGGESTED);
+  adw_alert_dialog_set_default_response (ADW_ALERT_DIALOG (alert), "install");
+  adw_alert_dialog_set_close_response (ADW_ALERT_DIALOG (alert), "cancel");
+
+  g_object_set_data_full (
+      G_OBJECT (alert), "bulk-install-data",
+      data,
+      (GDestroyNotify) bulk_install_data_free);
+
+  g_signal_connect_object (
+      alert, "response", G_CALLBACK (bulk_install_response_cb),
+      data, 0);
+
+  adw_dialog_present (alert, GTK_WIDGET (self));
 }
 
 static void

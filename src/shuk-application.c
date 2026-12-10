@@ -2443,6 +2443,7 @@ init_service_struct (ShukApplication *self,
   g_type_ensure (SHUK_TYPE_ROOT_CURATED_CONFIG);
   g_type_ensure (SHUK_TYPE_CURATED_ROW);
   g_type_ensure (SHUK_TYPE_CURATED_SECTION);
+  g_type_ensure (SHUK_TYPE_CURATED_ARTICLE);
   self->curated_parser = shuk_yaml_parser_new_for_resource_schema (
       "/dev/bennypowers/Shuk/curated-config-schema.xml");
 

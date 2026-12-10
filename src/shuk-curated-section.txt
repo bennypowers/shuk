@@ -7,17 +7,12 @@ author=AUTOGEN
 include=<gtk/gtk.h>
 
 include="shuk-entry-group.h"
-include="shuk-curated-category-info.h"
+include="shuk-curated-appids-info.h"
 include="shuk-curated-markdown-info.h"
-include="shuk-curated-image-info.h"
 
-property=expand_horizontally gboolean G_TYPE_BOOLEAN boolean
-property=expand_vertically gboolean G_TYPE_BOOLEAN boolean
-
-property=classes GListModel G_TYPE_LIST_MODEL object
-property=light_classes GListModel G_TYPE_LIST_MODEL object
-property=dark_classes GListModel G_TYPE_LIST_MODEL object
-
-property=category ShukCuratedCategoryInfo SHUK_TYPE_CURATED_CATEGORY_INFO object
-property=markdown ShukCuratedMarkdownInfo SHUK_TYPE_CURATED_MARKDOWN_INFO object
-property=image ShukCuratedImageInfo SHUK_TYPE_CURATED_IMAGE_INFO object
+property=title char G_TYPE_STRING string
+property=subtitle ShukCuratedMarkdownInfo SHUK_TYPE_CURATED_MARKDOWN_INFO object
+property=appids ShukCuratedAppidsInfo SHUK_TYPE_CURATED_APPIDS_INFO object
+property=list_type char G_TYPE_STRING string
+property=enable_bulk_install gboolean G_TYPE_BOOLEAN boolean
+property=overflow_count int G_TYPE_INT int
