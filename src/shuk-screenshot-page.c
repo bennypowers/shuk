@@ -59,6 +59,9 @@ enum
 static GParamSpec *props[LAST_PROP] = { 0 };
 
 static void
+shuk_screenshot_page_map (GtkWidget *widget);
+
+static void
 shuk_screenshot_page_dispose (GObject *object)
 {
   ShukScreenshotPage *self = SHUK_SCREENSHOT_PAGE (object);
@@ -257,9 +260,12 @@ shuk_screenshot_page_set_property (GObject      *object,
 }
 
 static void
-zoom_in_clicked (ShukScreenshotPage *self)
+zoom_in_clicked (GtkWidget  *widget,
+                 const char *action_name,
+                 GVariant   *parameter)
 {
-  ShukZoom *zoom = NULL;
+  ShukScreenshotPage *self = SHUK_SCREENSHOT_PAGE (widget);
+  ShukZoom           *zoom = NULL;
 
   zoom = get_current_zoom (self, NULL);
   if (zoom != NULL)
@@ -267,9 +273,12 @@ zoom_in_clicked (ShukScreenshotPage *self)
 }
 
 static void
-zoom_out_clicked (ShukScreenshotPage *self)
+zoom_out_clicked (GtkWidget  *widget,
+                  const char *action_name,
+                  GVariant   *parameter)
 {
-  ShukZoom *zoom = NULL;
+  ShukScreenshotPage *self = SHUK_SCREENSHOT_PAGE (widget);
+  ShukZoom           *zoom = NULL;
 
   zoom = get_current_zoom (self, NULL);
   if (zoom != NULL)
@@ -277,9 +286,12 @@ zoom_out_clicked (ShukScreenshotPage *self)
 }
 
 static void
-reset_zoom_clicked (ShukScreenshotPage *self)
+reset_zoom_clicked (GtkWidget  *widget,
+                    const char *action_name,
+                    GVariant   *parameter)
 {
-  ShukZoom *zoom = NULL;
+  ShukScreenshotPage *self = SHUK_SCREENSHOT_PAGE (widget);
+  ShukZoom           *zoom = NULL;
 
   zoom = get_current_zoom (self, NULL);
   if (zoom != NULL)
@@ -287,10 +299,13 @@ reset_zoom_clicked (ShukScreenshotPage *self)
 }
 
 static void
-previous_clicked (ShukScreenshotPage *self)
+previous_clicked (GtkWidget  *widget,
+                  const char *action_name,
+                  GVariant   *parameter)
 {
-  guint      n_pages = 0;
-  GtkWidget *page    = NULL;
+  ShukScreenshotPage *self    = SHUK_SCREENSHOT_PAGE (widget);
+  guint               n_pages = 0;
+  GtkWidget          *page    = NULL;
 
   n_pages = adw_carousel_get_n_pages (self->carousel);
   if (n_pages == 0)
@@ -306,10 +321,13 @@ previous_clicked (ShukScreenshotPage *self)
 }
 
 static void
-next_clicked (ShukScreenshotPage *self)
+next_clicked (GtkWidget  *widget,
+              const char *action_name,
+              GVariant   *parameter)
 {
-  guint      n_pages = 0;
-  GtkWidget *page    = NULL;
+  ShukScreenshotPage *self    = SHUK_SCREENSHOT_PAGE (widget);
+  guint               n_pages = 0;
+  GtkWidget          *page    = NULL;
 
   n_pages = adw_carousel_get_n_pages (self->carousel);
   if (n_pages == 0)
@@ -361,8 +379,11 @@ on_carousel_position_changed (AdwCarousel      *carousel,
 }
 
 static void
-copy_clicked (ShukScreenshotPage *self)
+copy_clicked (GtkWidget  *widget,
+              const char *action_name,
+              GVariant   *parameter)
 {
+  ShukScreenshotPage       *self            = SHUK_SCREENSHOT_PAGE (widget);
   g_autoptr (ShukAsyncTexture) async_texture = NULL;
   g_autoptr (GdkTexture) texture           = NULL;
   GdkClipboard *clipboard;
@@ -396,27 +417,6 @@ copy_clicked (ShukScreenshotPage *self)
 }
 
 static gboolean
-on_key_pressed (GtkEventControllerKey *controller,
-                guint                  keyval,
-                guint                  keycode,
-                GdkModifierType        state,
-                ShukScreenshotPage      *self)
-{
-  if (keyval == GDK_KEY_Left)
-    {
-      previous_clicked (self);
-      return TRUE;
-    }
-  else if (keyval == GDK_KEY_Right)
-    {
-      next_clicked (self);
-      return TRUE;
-    }
-
-  return FALSE;
-}
-
-static gboolean
 has_multiple_screenshots (GObject    *object,
                           GListModel *screenshots,
                           gpointer    user_data)
@@ -443,6 +443,8 @@ shuk_screenshot_page_class_init (ShukScreenshotPageClass *klass)
   object_class->constructed  = shuk_screenshot_page_constructed;
   object_class->get_property = shuk_screenshot_page_get_property;
   object_class->set_property = shuk_screenshot_page_set_property;
+
+  GTK_WIDGET_CLASS (klass)->map = shuk_screenshot_page_map;
 
   props[PROP_SCREENSHOTS] =
       g_param_spec_object (
@@ -472,28 +474,30 @@ shuk_screenshot_page_class_init (ShukScreenshotPageClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/shuk-screenshot-page.ui");
   gtk_widget_class_bind_template_child (widget_class, ShukScreenshotPage, carousel);
   gtk_widget_class_bind_template_child (widget_class, ShukScreenshotPage, toast_overlay);
-  gtk_widget_class_bind_template_callback (widget_class, zoom_in_clicked);
-  gtk_widget_class_bind_template_callback (widget_class, zoom_out_clicked);
   gtk_widget_class_bind_template_callback (widget_class, on_carousel_position_changed);
-  gtk_widget_class_bind_template_callback (widget_class, reset_zoom_clicked);
-  gtk_widget_class_bind_template_callback (widget_class, copy_clicked);
-  gtk_widget_class_bind_template_callback (widget_class, previous_clicked);
-  gtk_widget_class_bind_template_callback (widget_class, next_clicked);
   gtk_widget_class_bind_template_callback (widget_class, has_multiple_screenshots);
   gtk_widget_class_bind_template_callback (widget_class, invert_boolean);
+
+  gtk_widget_class_install_action (widget_class, "screenshot.previous", NULL, previous_clicked);
+  gtk_widget_class_install_action (widget_class, "screenshot.next", NULL, next_clicked);
+  gtk_widget_class_install_action (widget_class, "screenshot.zoom-in", NULL, zoom_in_clicked);
+  gtk_widget_class_install_action (widget_class, "screenshot.zoom-out", NULL, zoom_out_clicked);
+  gtk_widget_class_install_action (widget_class, "screenshot.zoom-reset", NULL, reset_zoom_clicked);
+  gtk_widget_class_install_action (widget_class, "screenshot.copy", NULL, copy_clicked);
+}
+
+static void
+shuk_screenshot_page_map (GtkWidget *widget)
+{
+  GTK_WIDGET_CLASS (shuk_screenshot_page_parent_class)->map (widget);
+
+  gtk_widget_child_focus (widget, GTK_DIR_TAB_FORWARD);
 }
 
 static void
 shuk_screenshot_page_init (ShukScreenshotPage *self)
 {
-  GtkEventController *key_controller = NULL;
-
   gtk_widget_init_template (GTK_WIDGET (self));
-
-  key_controller = gtk_event_controller_key_new ();
-  g_signal_connect (key_controller, "key-pressed",
-                    G_CALLBACK (on_key_pressed), self);
-  gtk_widget_add_controller (GTK_WIDGET (self), key_controller);
 }
 
 AdwNavigationPage *
