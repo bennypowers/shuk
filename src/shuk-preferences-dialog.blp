@@ -14,24 +14,7 @@ template $ShukPreferencesDialog: Adw.PreferencesDialog {
     Adw.PreferencesGroup auto_updates_group {
       title: _("App Updates");
       visible: bind try {$logical_or($invert_boolean(template.state as <$ShukStateInfo>.main-config as <$ShukMainConfig>.hide-auto-update-options) as <bool>, automatic_updates_check.active), true};
-
-      [header-suffix]
-      MenuButton {
-        styles ["flat"]
-
-        icon-name: "info-outline-symbolic";
-        popover: Popover {
-          child: Label {
-            max-width-chars: 55;
-            wrap: true;
-            margin-end: 6;
-            margin-top: 6;
-            margin-bottom: 6;
-            margin-start: 6;
-            label: _ ("Checking for and downloading app updates uses data and power. Automatic app update features are therefore paused when on metered network connections and when power saver is on.");
-          };
-        };
-      }
+      description: _ ("Auto-updates will pause on metered networks or when power saving is on to save data and battery.");
 
       Adw.ActionRow automatic_updates_row {
         title: _("_Automatic");
