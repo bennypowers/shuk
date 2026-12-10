@@ -23,6 +23,8 @@
 
 #define MAX_IDS_PER_BLOCKLIST 2048
 
+#define CACHE_ENUM_BATCH_SIZE 64
+
 #include "config.h"
 
 #include <glib/gi18n.h>
@@ -933,48 +935,51 @@ init_fiber (GWeakRef *wr)
       &local_error);
   if (cached_set != NULL)
     {
-      g_autoptr (GPtrArray) futures = NULL;
       GHashTableIter iter           = { 0 };
       g_autoptr (GPtrArray) entries = NULL;
 
-      futures = g_ptr_array_new_with_free_func (dex_unref);
-
       g_hash_table_iter_init (&iter, cached_set);
-      for (;;)
-        {
-          char *checksum = NULL;
-
-          if (!g_hash_table_iter_next (
-                  &iter, (gpointer *) &checksum, NULL))
-            break;
-
-          g_ptr_array_add (
-              futures,
-              shuk_entry_cache_manager_get_by_checksum (
-                  self->cache, checksum));
-        }
       g_clear_pointer (&cached_set, g_hash_table_unref);
 
-      if (futures->len > 0)
-        dex_await (dex_future_allv (
-                       (DexFuture *const *) futures->pdata,
-                       futures->len),
-                   NULL);
-
       entries = g_ptr_array_new_with_free_func (g_object_unref);
-      for (guint i = 0; i < futures->len; i++)
-        {
-          DexFuture    *future = NULL;
-          const GValue *value  = NULL;
 
-          future = g_ptr_array_index (futures, i);
-          value  = dex_future_get_value (future, &local_error);
-          if (value != NULL)
-            g_ptr_array_add (entries, g_value_dup_object (value));
-          else
+      /* Backport of upstream bazaar commit 6362c91 (PR #1621):
+         enumerate cached entries in batches instead of queueing one
+         future per installed entry at once. */
+      for (;;)
+        {
+          g_autoptr (GPtrArray) batch = NULL;
+          char                 *checksum = NULL;
+
+          batch = g_ptr_array_new_with_free_func (dex_unref);
+
+          while (batch->len < CACHE_ENUM_BATCH_SIZE &&
+                 g_hash_table_iter_next (&iter, (gpointer *) &checksum, NULL))
+            g_ptr_array_add (
+                batch,
+                shuk_entry_cache_manager_get_by_checksum (
+                    self->cache, checksum));
+
+          if (batch->len > 0)
+            dex_await (dex_future_allv (
+                           (DexFuture *const *) batch->pdata,
+                           batch->len),
+                       NULL);
+
+          for (guint i = 0; i < batch->len; i++)
             {
-              g_warning ("Unable to retrieve cached entry: %s", local_error->message);
-              g_clear_error (&local_error);
+              DexFuture    *future = NULL;
+              const GValue *value  = NULL;
+
+              future = g_ptr_array_index (batch, i);
+              value  = dex_future_get_value (future, &local_error);
+              if (value != NULL)
+                g_ptr_array_add (entries, g_value_dup_object (value));
+              else
+                {
+                  g_warning ("Unable to retrieve cached entry: %s", local_error->message);
+                  g_clear_error (&local_error);
+                }
             }
         }
 
