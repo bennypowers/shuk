@@ -32,7 +32,7 @@
 #include "shuk-global-progress.h"
 #include "shuk-installed-page.h"
 #include "shuk-progress-bar.h"
-#include "shuk-search-widget.h"
+#include "shuk-search-page.h"
 #include "shuk-transaction-manager.h"
 #include "shuk-update-dialog.h"
 #include "shuk-util.h"
@@ -57,7 +57,7 @@ struct _ShukWindow
   AdwNavigationView   *navigation_view;
   GtkToggleButton     *toggle_transactions;
   GtkToggleButton     *toggle_transactions_sidebar;
-  ShukSearchWidget      *search_widget;
+  ShukSearchPage      *search_widget;
   GtkButton           *update_button;
   GtkToggleButton     *transactions_pause;
   GtkButton           *transactions_stop;
@@ -248,7 +248,7 @@ static void
 search_widget_select_cb (ShukWindow       *self,
                          ShukEntryGroup   *group,
                          gboolean        should_install,
-                         ShukSearchWidget *search)
+                         ShukSearchPage *search)
 {
   if (should_install)
     {
@@ -408,7 +408,7 @@ browse_flathub_cb (ShukWindow      *self,
 
 static void
 open_search_cb (ShukWindow       *self,
-                ShukSearchWidget *widget)
+                ShukSearchPage *widget)
 {
   adw_view_stack_set_visible_child_name (self->main_view_stack, "search");
 }
@@ -551,7 +551,7 @@ shuk_window_class_init (ShukWindowClass *klass)
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
   g_type_ensure (SHUK_TYPE_COMET_OVERLAY);
-  g_type_ensure (SHUK_TYPE_SEARCH_WIDGET);
+  g_type_ensure (SHUK_TYPE_SEARCH_PAGE);
   g_type_ensure (SHUK_TYPE_GLOBAL_PROGRESS);
   g_type_ensure (SHUK_TYPE_PROGRESS_BAR);
   g_type_ensure (SHUK_TYPE_CURATED_VIEW);
@@ -624,7 +624,7 @@ key_pressed (ShukWindow              *self,
   g_unichar_to_utf8 (unichar, buf);
 
   adw_view_stack_set_visible_child_name (self->main_view_stack, "search");
-  return shuk_search_widget_ensure_active (self->search_widget, buf);
+  return shuk_search_page_ensure_active (self->search_widget, buf);
 }
 
 static void
@@ -644,7 +644,7 @@ app_busy_changed (ShukWindow    *self,
                   GParamSpec  *pspec,
                   ShukStateInfo *info)
 {
-  shuk_search_widget_refresh (self->search_widget);
+  shuk_search_page_refresh (self->search_widget);
   set_page (self);
 }
 
@@ -1295,7 +1295,7 @@ search (ShukWindow   *self,
 {
   if (initial != NULL && *initial != '\0')
     {
-      shuk_search_widget_set_text (self->search_widget, initial);
+      shuk_search_page_set_text (self->search_widget, initial);
     }
 
   adw_view_stack_set_visible_child_name (self->main_view_stack, "search");

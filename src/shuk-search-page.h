@@ -1,4 +1,4 @@
-/* bz-search-widget.h
+/* shuk-search-page.h
  *
  * Copyright 2025 Adam Masciola
  *
@@ -26,40 +26,40 @@
 
 G_BEGIN_DECLS
 
-#define SHUK_TYPE_SEARCH_WIDGET (shuk_search_widget_get_type ())
-G_DECLARE_FINAL_TYPE (ShukSearchWidget, shuk_search_widget, SHUK, SEARCH_WIDGET, AdwBin)
+#define SHUK_TYPE_SEARCH_PAGE (shuk_search_page_get_type ())
+G_DECLARE_FINAL_TYPE (ShukSearchPage, shuk_search_page, SHUK, SEARCH_PAGE, AdwBin)
 
 GtkWidget *
-shuk_search_widget_new (GListModel *model,
+shuk_search_page_new (GListModel *model,
                       const char *initial);
 
 void
-shuk_search_widget_set_state (ShukSearchWidget *self,
+shuk_search_page_set_state (ShukSearchPage *self,
                             ShukStateInfo    *state);
 
 ShukStateInfo *
-shuk_search_widget_get_state (ShukSearchWidget *self);
+shuk_search_page_get_state (ShukSearchPage *self);
 
 
 void
-shuk_search_widget_set_text (ShukSearchWidget *self,
+shuk_search_page_set_text (ShukSearchPage *self,
                            const char     *text);
 
 const char *
-shuk_search_widget_get_text (ShukSearchWidget *self);
+shuk_search_page_get_text (ShukSearchPage *self);
 
 ShukEntryGroup *
-shuk_search_widget_get_selected (ShukSearchWidget *self,
+shuk_search_page_get_selected (ShukSearchPage *self,
                                gboolean       *remove);
 
 ShukEntryGroup *
-shuk_search_widget_get_previewing (ShukSearchWidget *self);
+shuk_search_page_get_previewing (ShukSearchPage *self);
 
 void
-shuk_search_widget_refresh (ShukSearchWidget *self);
+shuk_search_page_refresh (ShukSearchPage *self);
 
 gboolean
-shuk_search_widget_ensure_active (ShukSearchWidget *self,
+shuk_search_page_ensure_active (ShukSearchPage *self,
                                 const char     *initial);
 
 G_END_DECLS

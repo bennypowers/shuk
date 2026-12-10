@@ -311,7 +311,7 @@ template $ShukWindow: Adw.ApplicationWindow {
                           title: _("Search");
                           icon-name: "system-search-symbolic";
 
-                          child: $ShukSearchWidget search_widget {
+                          child: $ShukSearchPage search_widget {
                             state: bind template.state;
                             select => $search_widget_select_cb(template);
                           };

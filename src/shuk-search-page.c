@@ -1,4 +1,4 @@
-/* bz-search-widget.c
+/* shuk-search-page.c
  *
  * Copyright 2025 Adam Masciola
  *
@@ -28,10 +28,10 @@
 #include "shuk-rich-app-tile.h"
 #include "shuk-screenshot.h"
 #include "shuk-search-result.h"
-#include "shuk-search-widget.h"
+#include "shuk-search-page.h"
 #include "shuk-util.h"
 
-struct _ShukSearchWidget
+struct _ShukSearchPage
 {
   AdwBin parent_instance;
 
@@ -55,7 +55,7 @@ struct _ShukSearchWidget
   GtkGridView *grid_view;
 };
 
-G_DEFINE_FINAL_TYPE (ShukSearchWidget, shuk_search_widget, ADW_TYPE_BIN)
+G_DEFINE_FINAL_TYPE (ShukSearchPage, shuk_search_page, ADW_TYPE_BIN)
 
 enum
 {
@@ -78,24 +78,24 @@ static guint signals[LAST_SIGNAL];
 
 static void
 search_changed (GtkEditable    *editable,
-                ShukSearchWidget *self);
+                ShukSearchPage *self);
 
 static void
 search_activate (GtkText        *text,
-                 ShukSearchWidget *self);
+                 ShukSearchPage *self);
 
 static void
 grid_activate (GtkGridView    *grid_view,
                guint           position,
-               ShukSearchWidget *self);
+               ShukSearchPage *self);
 
 static void
-invalidating_state_prop_changed (ShukSearchWidget *self,
+invalidating_state_prop_changed (ShukSearchPage *self,
                                  GParamSpec     *pspec,
                                  ShukStateInfo    *info);
 
 static void
-blocklists_items_changed (ShukSearchWidget *self,
+blocklists_items_changed (ShukSearchPage *self,
                           guint           position,
                           guint           removed,
                           guint           added,
@@ -106,17 +106,17 @@ search_query_then (DexFuture *future,
                    GWeakRef  *wr);
 
 static void
-update_filter (ShukSearchWidget *self);
+update_filter (ShukSearchPage *self);
 
 static void
-emit_idx (ShukSearchWidget *self,
+emit_idx (ShukSearchPage *self,
           GListModel     *model,
           guint           selected_idx);
 
 static void
-shuk_search_widget_dispose (GObject *object)
+shuk_search_page_dispose (GObject *object)
 {
-  ShukSearchWidget *self = SHUK_SEARCH_WIDGET (object);
+  ShukSearchPage *self = SHUK_SEARCH_PAGE (object);
 
   if (self->state != NULL)
     g_signal_handlers_disconnect_by_func (self->state, invalidating_state_prop_changed, self);
@@ -135,24 +135,24 @@ shuk_search_widget_dispose (GObject *object)
   g_clear_object (&self->search_model);
   g_clear_object (&self->selection_model);
 
-  G_OBJECT_CLASS (shuk_search_widget_parent_class)->dispose (object);
+  G_OBJECT_CLASS (shuk_search_page_parent_class)->dispose (object);
 }
 
 static void
-shuk_search_widget_get_property (GObject    *object,
+shuk_search_page_get_property (GObject    *object,
                                guint       prop_id,
                                GValue     *value,
                                GParamSpec *pspec)
 {
-  ShukSearchWidget *self = SHUK_SEARCH_WIDGET (object);
+  ShukSearchPage *self = SHUK_SEARCH_PAGE (object);
 
   switch (prop_id)
     {
     case PROP_STATE:
-      g_value_set_object (value, shuk_search_widget_get_state (self));
+      g_value_set_object (value, shuk_search_page_get_state (self));
       break;
     case PROP_TEXT:
-      g_value_set_string (value, shuk_search_widget_get_text (self));
+      g_value_set_string (value, shuk_search_page_get_text (self));
       break;
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -160,20 +160,20 @@ shuk_search_widget_get_property (GObject    *object,
 }
 
 static void
-shuk_search_widget_set_property (GObject      *object,
+shuk_search_page_set_property (GObject      *object,
                                guint         prop_id,
                                const GValue *value,
                                GParamSpec   *pspec)
 {
-  ShukSearchWidget *self = SHUK_SEARCH_WIDGET (object);
+  ShukSearchPage *self = SHUK_SEARCH_PAGE (object);
 
   switch (prop_id)
     {
     case PROP_STATE:
-      shuk_search_widget_set_state (self, g_value_get_object (value));
+      shuk_search_page_set_state (self, g_value_get_object (value));
       break;
     case PROP_TEXT:
-      shuk_search_widget_set_text (self, g_value_get_string (value));
+      shuk_search_page_set_text (self, g_value_get_string (value));
       break;
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -246,7 +246,7 @@ action_move (GtkWidget  *widget,
              const char *action_name,
              GVariant   *parameter)
 {
-  ShukSearchWidget    *self     = SHUK_SEARCH_WIDGET (widget);
+  ShukSearchPage    *self     = SHUK_SEARCH_PAGE (widget);
   GtkSelectionModel *model    = NULL;
   guint              selected = 0;
   guint              n_items  = 0;
@@ -276,7 +276,7 @@ action_move (GtkWidget  *widget,
 }
 
 static void
-apps_page_select_cb (ShukSearchWidget *self,
+apps_page_select_cb (ShukSearchPage *self,
                      ShukEntryGroup   *group,
                      ShukAppsPage     *page)
 {
@@ -291,7 +291,7 @@ category_clicked (ShukFlathubCategory *category,
   GtkWidget         *nav_view  = NULL;
   AdwNavigationPage *apps_page = NULL;
 
-  self = gtk_widget_get_ancestor (GTK_WIDGET (button), SHUK_TYPE_SEARCH_WIDGET);
+  self = gtk_widget_get_ancestor (GTK_WIDGET (button), SHUK_TYPE_SEARCH_PAGE);
   g_assert (self != NULL);
 
   nav_view = gtk_widget_get_ancestor (GTK_WIDGET (self), ADW_TYPE_NAVIGATION_VIEW);
@@ -307,7 +307,7 @@ category_clicked (ShukFlathubCategory *category,
 }
 
 static void
-bind_category_tile_cb (ShukSearchWidget    *self,
+bind_category_tile_cb (ShukSearchPage    *self,
                        ShukCategoryTile    *tile,
                        ShukFlathubCategory *category,
                        ShukDynamicListView *view)
@@ -316,7 +316,7 @@ bind_category_tile_cb (ShukSearchWidget    *self,
 }
 
 static void
-unbind_category_tile_cb (ShukSearchWidget    *self,
+unbind_category_tile_cb (ShukSearchPage    *self,
                          ShukCategoryTile    *tile,
                          ShukFlathubCategory *category,
                          ShukDynamicListView *view)
@@ -328,15 +328,15 @@ static void
 tile_activated_cb (GtkListItem   *list_item,
                    ShukRichAppTile *tile)
 {
-  ShukSearchWidget *self   = NULL;
+  ShukSearchPage *self   = NULL;
   ShukSearchResult *result = NULL;
   ShukEntryGroup   *group  = NULL;
 
   g_assert (GTK_IS_LIST_ITEM (list_item));
   g_assert (SHUK_IS_RICH_APP_TILE (tile));
 
-  self = SHUK_SEARCH_WIDGET (gtk_widget_get_ancestor (GTK_WIDGET (tile),
-                                                    SHUK_TYPE_SEARCH_WIDGET));
+  self = SHUK_SEARCH_PAGE (gtk_widget_get_ancestor (GTK_WIDGET (tile),
+                                                    SHUK_TYPE_SEARCH_PAGE));
 
   result = gtk_list_item_get_item (list_item);
   group  = shuk_search_result_get_group (result);
@@ -345,22 +345,22 @@ tile_activated_cb (GtkListItem   *list_item,
 }
 
 static void
-reset_search_cb (ShukSearchWidget *self,
+reset_search_cb (ShukSearchPage *self,
                  GtkButton      *button)
 {
-  shuk_search_widget_set_text (self, "");
-  shuk_search_widget_refresh (self);
+  shuk_search_page_set_text (self, "");
+  shuk_search_page_refresh (self);
 }
 
 static void
 tile_install_clicked_cb (GtkListItem   *list_item,
                          ShukRichAppTile *tile)
 {
-  ShukSearchWidget *self   = NULL;
+  ShukSearchPage *self   = NULL;
   ShukSearchResult *result = NULL;
   ShukEntryGroup   *group  = NULL;
 
-  self = SHUK_SEARCH_WIDGET (gtk_widget_get_ancestor (GTK_WIDGET (tile), SHUK_TYPE_SEARCH_WIDGET));
+  self = SHUK_SEARCH_PAGE (gtk_widget_get_ancestor (GTK_WIDGET (tile), SHUK_TYPE_SEARCH_PAGE));
   g_assert (self != NULL);
 
   result = gtk_list_item_get_item (list_item);
@@ -370,14 +370,14 @@ tile_install_clicked_cb (GtkListItem   *list_item,
 }
 
 static void
-shuk_search_widget_class_init (ShukSearchWidgetClass *klass)
+shuk_search_page_class_init (ShukSearchPageClass *klass)
 {
   GObjectClass   *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
-  object_class->dispose      = shuk_search_widget_dispose;
-  object_class->get_property = shuk_search_widget_get_property;
-  object_class->set_property = shuk_search_widget_set_property;
+  object_class->dispose      = shuk_search_page_dispose;
+  object_class->get_property = shuk_search_page_get_property;
+  object_class->set_property = shuk_search_page_set_property;
 
   props[PROP_STATE] =
       g_param_spec_object (
@@ -413,12 +413,12 @@ shuk_search_widget_class_init (ShukSearchWidgetClass *klass)
   g_type_ensure (SHUK_TYPE_SCREENSHOT);
   g_type_ensure (SHUK_TYPE_SEARCH_RESULT);
 
-  gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/shuk-search-widget.ui");
-  gtk_widget_class_bind_template_child (widget_class, ShukSearchWidget, search_bar);
-  gtk_widget_class_bind_template_child (widget_class, ShukSearchWidget, search_busy);
-  gtk_widget_class_bind_template_child (widget_class, ShukSearchWidget, content_box);
-  gtk_widget_class_bind_template_child (widget_class, ShukSearchWidget, search_stack);
-  gtk_widget_class_bind_template_child (widget_class, ShukSearchWidget, grid_view);
+  gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/shuk-search-page.ui");
+  gtk_widget_class_bind_template_child (widget_class, ShukSearchPage, search_bar);
+  gtk_widget_class_bind_template_child (widget_class, ShukSearchPage, search_busy);
+  gtk_widget_class_bind_template_child (widget_class, ShukSearchPage, content_box);
+  gtk_widget_class_bind_template_child (widget_class, ShukSearchPage, search_stack);
+  gtk_widget_class_bind_template_child (widget_class, ShukSearchPage, grid_view);
   gtk_widget_class_bind_template_callback (widget_class, bind_category_tile_cb);
   gtk_widget_class_bind_template_callback (widget_class, unbind_category_tile_cb);
   gtk_widget_class_bind_template_callback (widget_class, tile_install_clicked_cb);
@@ -437,7 +437,7 @@ shuk_search_widget_class_init (ShukSearchWidgetClass *klass)
 }
 
 static void
-shuk_search_widget_init (ShukSearchWidget *self)
+shuk_search_page_init (ShukSearchPage *self)
 {
   self->search_model = g_list_store_new (SHUK_TYPE_SEARCH_RESULT);
 
@@ -455,13 +455,13 @@ shuk_search_widget_init (ShukSearchWidget *self)
 }
 
 GtkWidget *
-shuk_search_widget_new (GListModel *model,
+shuk_search_page_new (GListModel *model,
                       const char *initial)
 {
-  ShukSearchWidget *self = NULL;
+  ShukSearchPage *self = NULL;
 
   self = g_object_new (
-      SHUK_TYPE_SEARCH_WIDGET,
+      SHUK_TYPE_SEARCH_PAGE,
       "model", model,
       NULL);
 
@@ -472,10 +472,10 @@ shuk_search_widget_new (GListModel *model,
 }
 
 ShukEntryGroup *
-shuk_search_widget_get_selected (ShukSearchWidget *self,
+shuk_search_page_get_selected (ShukSearchPage *self,
                                gboolean       *remove)
 {
-  g_return_val_if_fail (SHUK_IS_SEARCH_WIDGET (self), NULL);
+  g_return_val_if_fail (SHUK_IS_SEARCH_PAGE (self), NULL);
 
   if (remove != NULL)
     *remove = self->remove;
@@ -483,10 +483,10 @@ shuk_search_widget_get_selected (ShukSearchWidget *self,
 }
 
 void
-shuk_search_widget_set_state (ShukSearchWidget *self,
+shuk_search_page_set_state (ShukSearchPage *self,
                             ShukStateInfo    *state)
 {
-  g_return_if_fail (SHUK_IS_SEARCH_WIDGET (self));
+  g_return_if_fail (SHUK_IS_SEARCH_PAGE (self));
 
   if (self->state != NULL)
     g_signal_handlers_disconnect_by_func (self->state, invalidating_state_prop_changed, self);
@@ -544,17 +544,17 @@ shuk_search_widget_set_state (ShukSearchWidget *self,
 }
 
 ShukStateInfo *
-shuk_search_widget_get_state (ShukSearchWidget *self)
+shuk_search_page_get_state (ShukSearchPage *self)
 {
-  g_return_val_if_fail (SHUK_IS_SEARCH_WIDGET (self), NULL);
+  g_return_val_if_fail (SHUK_IS_SEARCH_PAGE (self), NULL);
   return self->state;
 }
 
 void
-shuk_search_widget_set_text (ShukSearchWidget *self,
+shuk_search_page_set_text (ShukSearchPage *self,
                            const char     *text)
 {
-  g_return_if_fail (SHUK_IS_SEARCH_WIDGET (self));
+  g_return_if_fail (SHUK_IS_SEARCH_PAGE (self));
 
   gtk_editable_set_text (GTK_EDITABLE (self->search_bar), text);
   if (text != NULL)
@@ -564,26 +564,26 @@ shuk_search_widget_set_text (ShukSearchWidget *self,
 }
 
 const char *
-shuk_search_widget_get_text (ShukSearchWidget *self)
+shuk_search_page_get_text (ShukSearchPage *self)
 {
-  g_return_val_if_fail (SHUK_IS_SEARCH_WIDGET (self), NULL);
+  g_return_val_if_fail (SHUK_IS_SEARCH_PAGE (self), NULL);
   return gtk_editable_get_text (GTK_EDITABLE (self->search_bar));
 }
 
 void
-shuk_search_widget_refresh (ShukSearchWidget *self)
+shuk_search_page_refresh (ShukSearchPage *self)
 {
-  g_return_if_fail (SHUK_IS_SEARCH_WIDGET (self));
+  g_return_if_fail (SHUK_IS_SEARCH_PAGE (self));
   update_filter (self);
 }
 
 gboolean
-shuk_search_widget_ensure_active (ShukSearchWidget *self,
+shuk_search_page_ensure_active (ShukSearchPage *self,
                                 const char     *initial)
 {
   const char *text = NULL;
 
-  g_return_val_if_fail (SHUK_IS_SEARCH_WIDGET (self), FALSE);
+  g_return_val_if_fail (SHUK_IS_SEARCH_PAGE (self), FALSE);
 
   text = gtk_editable_get_text (GTK_EDITABLE (self->search_bar));
   if (text != NULL && *text != '\0' &&
@@ -591,14 +591,14 @@ shuk_search_widget_ensure_active (ShukSearchWidget *self,
     return FALSE;
 
   gtk_widget_grab_focus (GTK_WIDGET (self->search_bar));
-  shuk_search_widget_set_text (self, initial);
+  shuk_search_page_set_text (self, initial);
 
   return TRUE;
 }
 
 static void
 search_changed (GtkEditable    *editable,
-                ShukSearchWidget *self)
+                ShukSearchPage *self)
 {
   GSettings *settings = NULL;
 
@@ -618,7 +618,7 @@ search_changed (GtkEditable    *editable,
 
 static void
 search_activate (GtkText        *text,
-                 ShukSearchWidget *self)
+                 ShukSearchPage *self)
 {
   GtkSelectionModel *model          = NULL;
   guint              n_items        = 0;
@@ -646,7 +646,7 @@ search_activate (GtkText        *text,
 static void
 grid_activate (GtkGridView    *grid_view,
                guint           position,
-               ShukSearchWidget *self)
+               ShukSearchPage *self)
 {
   GtkSelectionModel *model = NULL;
 
@@ -655,7 +655,7 @@ grid_activate (GtkGridView    *grid_view,
 }
 
 static void
-invalidating_state_prop_changed (ShukSearchWidget *self,
+invalidating_state_prop_changed (ShukSearchPage *self,
                                  GParamSpec     *pspec,
                                  ShukStateInfo    *info)
 {
@@ -663,7 +663,7 @@ invalidating_state_prop_changed (ShukSearchWidget *self,
 }
 
 static void
-blocklists_items_changed (ShukSearchWidget *self,
+blocklists_items_changed (ShukSearchPage *self,
                           guint           position,
                           guint           removed,
                           guint           added,
@@ -676,7 +676,7 @@ static DexFuture *
 search_query_then (DexFuture *future,
                    GWeakRef  *wr)
 {
-  g_autoptr (ShukSearchWidget) self = NULL;
+  g_autoptr (ShukSearchPage) self = NULL;
   GPtrArray  *results             = NULL;
   guint       old_length          = 0;
   const char *page_name           = NULL;
@@ -710,7 +710,7 @@ search_query_then (DexFuture *future,
 }
 
 static void
-update_filter (ShukSearchWidget *self)
+update_filter (ShukSearchPage *self)
 {
   ShukSearchEngine *engine           = NULL;
   const char     *search_text      = NULL;
@@ -780,7 +780,7 @@ update_filter (ShukSearchWidget *self)
 }
 
 static void
-emit_idx (ShukSearchWidget *self,
+emit_idx (ShukSearchPage *self,
           GListModel     *model,
           guint           selected_idx)
 {
