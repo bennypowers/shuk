@@ -811,12 +811,26 @@ update_dialog_response (ShukUpdateDialog *dialog,
 ShukWindow *
 shuk_window_new (ShukStateInfo *state)
 {
-  ShukWindow *window = NULL;
+  ShukWindow     *window = NULL;
+  ShukMainConfig *config = NULL;
 
   g_return_val_if_fail (SHUK_IS_STATE_INFO (state), NULL);
 
   window        = g_object_new (SHUK_TYPE_WINDOW, NULL);
   window->state = g_object_ref (state);
+
+  /* upstream 18e35a0 + f628b7e: vendors can opt into starting on the
+     curated page; skip it when the curated provider is empty */
+  config = shuk_state_info_get_main_config (state);
+  if (config != NULL && shuk_main_config_get_start_on_curated (config))
+    {
+      ShukContentProvider *curated_provider = NULL;
+
+      curated_provider = shuk_state_info_get_curated_provider (state);
+      if (curated_provider != NULL &&
+          g_list_model_get_n_items (G_LIST_MODEL (curated_provider)) > 0)
+        adw_view_stack_set_visible_child_name (window->main_view_stack, "browse");
+    }
 
   g_signal_connect_object (state,
                            "notify::busy",

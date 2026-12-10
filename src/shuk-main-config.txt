@@ -19,3 +19,5 @@ property=curated_config_version int G_TYPE_INT int
 property=curated_config_paths GListModel G_TYPE_LIST_MODEL object
 
 property=hooks GListModel G_TYPE_LIST_MODEL object
+
+property=start_on_curated gboolean G_TYPE_BOOLEAN boolean
