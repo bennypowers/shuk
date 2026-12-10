@@ -19,7 +19,12 @@
  */
 
 #include "shuk-preferences-dialog.h"
+
+#include <gio/gio.h>
 #include <glib/gi18n.h>
+#include <libdex.h>
+
+#include "shuk-env.h"
 
 struct _ShukPreferencesDialog
 {
@@ -41,6 +46,16 @@ struct _ShukPreferencesDialog
 G_DEFINE_FINAL_TYPE (ShukPreferencesDialog, shuk_preferences_dialog, ADW_TYPE_PREFERENCES_DIALOG)
 
 static void bind_settings (ShukPreferencesDialog *self);
+
+static void
+request_autostart (gboolean enable);
+
+static DexFuture *
+request_autostart_fiber (gpointer user_data);
+
+static void
+auto_updates_toggled_cb (GtkCheckButton      *button,
+                         ShukPreferencesDialog *self);
 
 static void
 shuk_preferences_dialog_dispose (GObject *object)
@@ -92,6 +107,69 @@ bind_settings (ShukPreferencesDialog *self)
                    G_SETTINGS_BIND_DEFAULT);
 }
 
+static DexFuture *
+request_autostart_fiber (gpointer user_data)
+{
+  gboolean enable                 = GPOINTER_TO_INT (user_data);
+  g_autoptr (GDBusConnection) bus = NULL;
+  g_autoptr (GError) error        = NULL;
+  g_autoptr (GVariant) reply      = NULL;
+  g_autofree char *token          = NULL;
+  GVariant        *options        = NULL;
+  static guint     request_count  = 0;
+
+  bus = dex_await_object (dex_bus_get (G_BUS_TYPE_SESSION), &error);
+  if (bus == NULL)
+    {
+      g_warning ("Could not connect to session bus: %s", error->message);
+      return dex_future_new_for_error (g_steal_pointer (&error));
+    }
+
+  token = g_strdup_printf ("shuk_autostart_%u", request_count++);
+
+  options = g_variant_new_parsed (
+      "{'handle_token': <%s>, 'reason': <%s>, "
+      "'autostart': <%b>, 'dbus-activatable': <false>, "
+      "'commandline': <['shuk-daemon', '--no-window']>}",
+      token,
+      _ ("Shuk needs to run in the background to check for app updates"),
+      enable);
+
+  reply = dex_await_variant (
+      dex_dbus_connection_call (
+          bus, "org.freedesktop.portal.Desktop",
+          "/org/freedesktop/portal/desktop", "org.freedesktop.portal.Background",
+          "RequestBackground", g_variant_new ("(s@a{sv})", "", options), NULL,
+          G_DBUS_CALL_FLAGS_NONE, -1),
+      &error);
+  if (reply == NULL)
+    {
+      g_warning ("Failed to call RequestBackground: %s", error->message);
+      return dex_future_new_for_error (g_steal_pointer (&error));
+    }
+
+  return dex_future_new_true ();
+}
+
+static void
+request_autostart (gboolean enable)
+{
+  dex_future_disown (
+      dex_scheduler_spawn (
+          dex_scheduler_get_default (),
+          shuk_get_dex_stack_size (),
+          request_autostart_fiber,
+          GINT_TO_POINTER (enable),
+          NULL));
+}
+
+static void
+auto_updates_toggled_cb (GtkCheckButton      *button,
+                         ShukPreferencesDialog *self)
+{
+  request_autostart (gtk_check_button_get_active (self->automatic_updates_check));
+}
+
 static void
 shuk_preferences_dialog_class_init (ShukPreferencesDialogClass *klass)
 {
@@ -110,6 +188,7 @@ shuk_preferences_dialog_class_init (ShukPreferencesDialogClass *klass)
   gtk_widget_class_bind_template_child (widget_class, ShukPreferencesDialog, prefer_user_installation_switch);
   gtk_widget_class_bind_template_child (widget_class, ShukPreferencesDialog, automatic_updates_check);
   gtk_widget_class_bind_template_child (widget_class, ShukPreferencesDialog, auto_notif_switch);
+  gtk_widget_class_bind_template_callback (widget_class, auto_updates_toggled_cb);
 }
 
 static void
