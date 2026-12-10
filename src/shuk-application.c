@@ -2655,22 +2655,93 @@ static void
 open_generic_id (ShukApplication *self,
                  const char    *generic_id)
 {
-  ShukEntryGroup *group  = NULL;
-  GtkWindow    *window = NULL;
+  ShukEntryGroup *group        = NULL;
+  GtkWindow      *window       = NULL;
+  g_autofree char *corrected_id = NULL;
+  const char     *original_id  = generic_id;
+  gboolean        case_fixed   = FALSE;
 
   group = g_hash_table_lookup (self->ids_to_groups, generic_id);
+
+  /* Backport of upstream bazaar commit 7643cd52 (PR #1524):
+     KRunner likes to mangle IDs, e.g. lowercase them or append
+     ".desktop". */
+  if (group == NULL)
+    {
+      gsize len = 0;
+
+      len = strlen (generic_id);
+
+      /* if it has more than 3 parts and ends with ".desktop" then cut it off */
+      if (len > 8 && g_str_has_suffix (generic_id, ".desktop"))
+        {
+          guint       n_dots = 0;
+          const char *suffix = NULL;
+
+          for (const char *p = strchr (generic_id, '.');
+               p != NULL;
+               p = strchr (p, '.'))
+            {
+              if (++n_dots >= 3)
+                {
+                  suffix = strstr (generic_id, ".desktop");
+                  g_assert (suffix != NULL);
+                  break;
+                }
+            }
+
+          if (suffix != NULL)
+            {
+              corrected_id = g_strndup (generic_id, suffix - generic_id);
+              generic_id   = corrected_id;
+              group        = g_hash_table_lookup (self->ids_to_groups, generic_id);
+            }
+        }
+
+      if (group == NULL)
+        {
+          GHashTableIter iter = { 0 };
+
+          g_hash_table_iter_init (&iter, self->ids_to_groups);
+          for (;;)
+            {
+              char          *key   = NULL;
+              ShukEntryGroup *value = NULL;
+
+              if (!g_hash_table_iter_next (
+                      &iter, (gpointer *) &key, (gpointer *) &value))
+                break;
+
+              if (g_ascii_strcasecmp (key, generic_id) == 0)
+                {
+                  group      = value;
+                  case_fixed = TRUE;
+                  break;
+                }
+            }
+        }
+    }
 
   window = gtk_application_get_active_window (GTK_APPLICATION (self));
   if (window == NULL)
     window = new_window (self);
 
   if (group != NULL)
-    shuk_window_show_group (SHUK_WINDOW (window), group);
+    {
+      shuk_window_show_group (SHUK_WINDOW (window), group);
+
+      if (case_fixed)
+        shuk_show_error_for_widget (
+            GTK_WIDGET (window),
+            _ ("The link used to open this app has incorrect capitalisation "
+               "and may stop working in the future.\n\n"
+               "This is most likely caused by KRunner sending incorrect app IDs"));
+    }
   else
     {
       g_autofree char *message = NULL;
 
-      message = g_strdup_printf ("ID '%s' was not found", generic_id);
+      message = g_strdup_printf ("ID '%s' was not found", original_id);
       shuk_show_error_for_widget (GTK_WIDGET (window), message);
     }
 }
