@@ -18,6 +18,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+#include <bge.h>
+
 #include "shuk-section-view.h"
 #include "shuk-application.h"
 #include "shuk-async-texture.h"
@@ -25,7 +27,7 @@
 #include "shuk-curated-section.h"
 #include "shuk-dynamic-list-view.h"
 #include "shuk-entry-group.h"
-#include "shuk-markdown-render.h"
+#include "shuk-rich-app-tile.h"
 
 struct _ShukSectionView
 {
@@ -38,9 +40,10 @@ struct _ShukSectionView
   GListModel      *applied_classes;
 
   /* Template widgets */
-  GtkOverlay *banner_text_overlay;
-  GtkBox     *banner_text_bg;
-  GtkBox     *banner_text;
+  GtkOverlay        *banner_text_overlay;
+  GtkBox            *banner_text_bg;
+  GtkBox            *banner_text;
+  BgeMarkdownRender *markdown;
 };
 
 G_DEFINE_FINAL_TYPE (ShukSectionView, shuk_section_view, ADW_TYPE_BIN)
@@ -232,6 +235,61 @@ unbind_widget_cb (ShukSectionView     *self,
   g_signal_handlers_disconnect_by_func (tile, G_CALLBACK (tile_clicked), group);
 }
 
+static GtkWidget *
+markdown_bind_inline_uri (ShukSectionView     *self,
+                          const char        *title,
+                          const char        *src,
+                          BgeMarkdownRender *markdown)
+{
+  if (src == NULL)
+    return NULL;
+
+  if (g_str_has_prefix (src, "appstream://"))
+    {
+      ShukStateInfo             *info    = NULL;
+      ShukApplicationMapFactory *factory = NULL;
+      g_autoptr (ShukEntryGroup) group   = NULL;
+
+      info    = shuk_state_info_get_default ();
+      factory = shuk_state_info_get_application_factory (info);
+
+      group = shuk_application_map_factory_convert_one (
+          factory,
+          gtk_string_object_new (src + strlen ("appstream://")));
+      if (group != NULL)
+        {
+          GtkWidget *tile = NULL;
+
+          tile = shuk_rich_app_tile_new ();
+          shuk_rich_app_tile_set_group (SHUK_RICH_APP_TILE (tile), group);
+
+          return tile;
+        }
+    }
+  else
+    {
+      g_autoptr (GFile) file = NULL;
+
+      file = g_file_new_for_uri (src);
+      if (file != NULL)
+        {
+          g_autoptr (ShukAsyncTexture) texture = NULL;
+          GtkWidget *picture                 = NULL;
+
+          texture = shuk_async_texture_new_lazy (file, NULL);
+          picture = gtk_picture_new ();
+          gtk_picture_set_paintable (GTK_PICTURE (picture), GDK_PAINTABLE (texture));
+
+          gtk_widget_set_hexpand (picture, TRUE);
+          gtk_widget_set_size_request (picture, -1, 100);
+
+          return picture;
+        }
+    }
+
+  return NULL;
+}
+
 static void
 shuk_section_view_class_init (ShukSectionViewClass *klass)
 {
@@ -268,13 +326,13 @@ shuk_section_view_class_init (ShukSectionViewClass *klass)
 
   g_type_ensure (SHUK_TYPE_CURATED_APP_TILE);
   g_type_ensure (SHUK_TYPE_DYNAMIC_LIST_VIEW);
-  g_type_ensure (SHUK_TYPE_MARKDOWN_RENDER);
   g_type_ensure (SHUK_TYPE_ASYNC_TEXTURE);
 
   gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/shuk-section-view.ui");
   gtk_widget_class_bind_template_child (widget_class, ShukSectionView, banner_text_overlay);
   gtk_widget_class_bind_template_child (widget_class, ShukSectionView, banner_text_bg);
   gtk_widget_class_bind_template_child (widget_class, ShukSectionView, banner_text);
+  gtk_widget_class_bind_template_child (widget_class, ShukSectionView, markdown);
   gtk_widget_class_bind_template_callback (widget_class, invert_boolean);
   gtk_widget_class_bind_template_callback (widget_class, is_null);
   gtk_widget_class_bind_template_callback (widget_class, get_banner);
@@ -284,6 +342,7 @@ shuk_section_view_class_init (ShukSectionViewClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, convert_to_groups);
   gtk_widget_class_bind_template_callback (widget_class, bind_widget_cb);
   gtk_widget_class_bind_template_callback (widget_class, unbind_widget_cb);
+  gtk_widget_class_bind_template_callback (widget_class, markdown_bind_inline_uri);
 }
 
 static void
@@ -322,6 +381,10 @@ shuk_section_view_init (ShukSectionView *self)
       "notify::dark",
       G_CALLBACK (dark_changed),
       self);
+  g_object_bind_property (
+      self->style_manager, "dark",
+      self->markdown, "dark",
+      G_BINDING_SYNC_CREATE);
 }
 
 GtkWidget *

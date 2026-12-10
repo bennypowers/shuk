@@ -35,7 +35,6 @@
     <file preprocess="xml-stripblanks">shuk-installed-page.ui</file>
     <file preprocess="xml-stripblanks">shuk-installed-tile.ui</file>
     <file preprocess="xml-stripblanks">shuk-license-dialog.ui</file>
-    <file preprocess="xml-stripblanks">shuk-markdown-render.ui</file>
     <file preprocess="xml-stripblanks">shuk-preferences-dialog.ui</file>
     <file preprocess="xml-stripblanks">shuk-progress-bar.ui</file>
     <file preprocess="xml-stripblanks">shuk-releases-dialog.ui</file>

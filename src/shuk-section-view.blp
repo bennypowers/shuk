@@ -9,8 +9,8 @@ template $ShukSectionView: Adw.Bin {
   child: Box {
     hexpand: true;
     vexpand: true;
-    halign: center;
-    valign: center;
+    halign: fill;
+    valign: fill;
 
     Box {
       visible: bind $invert_boolean($is_null(template.section as <$ShukCuratedSection>.category) as <bool>) as <bool>;
@@ -134,10 +134,15 @@ template $ShukSectionView: Adw.Bin {
     }
 
     Box {
+      hexpand: true;
+      vexpand: true;
       visible: bind $invert_boolean($is_null(template.section as <$ShukCuratedSection>.markdown) as <bool>) as <bool>;
 
-      $ShukMarkdownRender {
+      $BgeMarkdownRender markdown {
+        hexpand: true;
+        vexpand: true;
         markdown: bind template.section as <$ShukCuratedSection>.markdown as <$ShukCuratedMarkdownInfo>.string as <string>;
+        bind-inline-uri => $markdown_bind_inline_uri(template);
       }
     }
 

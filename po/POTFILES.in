@@ -80,8 +80,6 @@ src/shuk-license-dialog.blp
 src/shuk-license-dialog.c
 src/shuk-license-dialog.h
 src/shuk-list-tile.c
-src/shuk-markdown-render.blp
-src/shuk-markdown-render.c
 src/shuk-newline-parser.c
 src/shuk-parser.c
 src/shuk-preferences-dialog.blp
