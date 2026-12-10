@@ -1,7 +1,7 @@
 [wrap-git]
 directory = libdex
 url = https://gitlab.gnome.org/GNOME/libdex.git
-revision = 1.0.0
+revision = 1.2.1
 depth = 1
 
 [provide]

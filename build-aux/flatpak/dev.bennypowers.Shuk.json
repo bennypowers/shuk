@@ -53,6 +53,26 @@
       ],
       "modules": [
         {
+          "name": "libdex",
+          "buildsystem": "meson",
+          "config-opts": [
+            "--buildtype=debugoptimized",
+            "-Ddocs=false",
+            "-Dintrospection=enabled",
+            "-Dexamples=false",
+            "-Dtests=false",
+            "-Dsysprof=false"
+          ],
+          "sources": [
+            {
+              "type": "git",
+              "url": "https://gitlab.gnome.org/GNOME/libdex.git",
+              "commit": "6df1f266ff944a10d23da424799528bdd23a2545",
+              "tag": "1.2.1"
+            }
+          ]
+        },
+        {
           "name": "md4c",
           "buildsystem": "cmake",
           "config-opts": [
