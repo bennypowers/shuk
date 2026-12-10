@@ -3,7 +3,7 @@
   "runtime": "org.gnome.Platform",
   "runtime-version": "50",
   "sdk": "org.gnome.Sdk",
-  "command": "shuk",
+  "command": "shuk-daemon",
   "separate-locales": false,
   "tags": [ "nightly" ],
   "desktop-file-name-suffix": " (Nightly)",

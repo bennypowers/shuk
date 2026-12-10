@@ -33,6 +33,10 @@ else
   config_h.set_quoted('SHUK_BIN_NAME', shuk_bin_name)
   config_h.set_quoted('REFRESH_WORKER_CLI_OPTION', '--run-refresh-worker')
 
+  daemon_bin_name = 'shuk-daemon'
+  config_h.set_quoted('DAEMON_BIN_NAME', daemon_bin_name)
+  config_h.set_quoted('SHUK_BIN_PATH', get_option('prefix') / get_option('bindir') / shuk_bin_name)
+
   if get_option('hardcoded_main_config_path') != ''
     config_h.set_quoted('HARDCODED_MAIN_CONFIG', get_option('hardcoded_main_config_path'))
   endif

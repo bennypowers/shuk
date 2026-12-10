@@ -4,5 +4,5 @@ PartOf=graphical-session.target
 
 [Service]
 Type=dbus
-BusName=dev.bennypowers.Shuk
-ExecStart=@bindir@/shuk --no-window
+BusName=dev.bennypowers.Shuk.SearchProvider
+ExecStart=@bindir@/shuk-daemon --no-window

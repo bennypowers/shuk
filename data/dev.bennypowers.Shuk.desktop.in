@@ -2,7 +2,7 @@
 Name=Shuk
 GenericName=App Store
 Comment=Add, remove or update flatpak software on this computer
-Exec=shuk %U
+Exec=shuk-daemon %U
 Icon=dev.bennypowers.Shuk
 Terminal=false
 Type=Application

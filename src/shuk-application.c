@@ -43,7 +43,6 @@
 #include "shuk-flathub-state.h"
 #include "shuk-flatpak-entry.h"
 #include "shuk-flatpak-instance.h"
-#include "shuk-gnome-shell-search-provider.h"
 #include "shuk-hash-table-object.h"
 #include "shuk-inspector.h"
 #include "shuk-io.h"
@@ -54,6 +53,7 @@
 #include "shuk-root-blocklist.h"
 #include "shuk-root-curated-config.h"
 #include "shuk-serializable.h"
+#include "search-index-write.h"
 #include "shuk-state-info.h"
 #include "shuk-transaction-manager.h"
 #include "shuk-util.h"
@@ -73,7 +73,6 @@ struct _ShukApplication
   ShukFlathubState             *flathub;
   ShukFlathubState             *tmp_flathub;
   ShukFlatpakInstance          *flatpak;
-  ShukGnomeShellSearchProvider *gs_search;
   ShukMainConfig               *config;
   ShukNewlineParser            *txt_blocklist_parser;
   ShukSearchEngine             *search_engine;
@@ -323,7 +322,6 @@ shuk_application_dispose (GObject *object)
   g_clear_object (&self->group_filter);
   g_clear_object (&self->group_filter_model);
   g_clear_object (&self->groups);
-  g_clear_object (&self->gs_search);
   g_clear_object (&self->installed_apps);
   g_clear_object (&self->network);
   g_clear_object (&self->search_engine);
@@ -365,14 +363,13 @@ shuk_application_command_line (GApplication            *app,
   gint argc                           = 0;
   g_auto (GStrv) argv                 = NULL;
   gboolean help                       = FALSE;
-  gboolean no_window                  = FALSE;
   g_auto (GStrv) blocklists_strv      = NULL;
   g_auto (GStrv) content_configs_strv = NULL;
   g_auto (GStrv) locations            = NULL;
 
   GOptionEntry main_entries[] = {
     { "help", 0, 0, G_OPTION_ARG_NONE, &help, "Print help" },
-    { "no-window", 0, 0, G_OPTION_ARG_NONE, &no_window, "Ensure the service is running without creating a new window" },
+    { "no-window", 0, 0, G_OPTION_ARG_NONE, NULL, "Ensure the service is running without creating a new window (daemon)" },
     { "extra-blocklist", 0, 0, G_OPTION_ARG_FILENAME_ARRAY, &blocklists_strv, "Add an extra blocklist to read from" },
     { "extra-curated-config", 0, 0, G_OPTION_ARG_FILENAME_ARRAY, &content_configs_strv, "Add an extra yaml file with which to configure the app browser" },
     /* Here for backwards compat */
@@ -426,8 +423,6 @@ shuk_application_command_line (GApplication            *app,
       g_autoptr (GtkStringList) content_configs = NULL;
       g_autoptr (DexFuture) init                = NULL;
 
-      g_debug ("Starting daemon!");
-      g_application_hold (G_APPLICATION (self));
       self->running = TRUE;
 
       blocklists      = gtk_string_list_new (NULL);
@@ -474,8 +469,7 @@ shuk_application_command_line (GApplication            *app,
       dex_future_disown (g_steal_pointer (&init));
     }
 
-  if (!no_window)
-    new_window (self);
+  new_window (self);
 
   if (locations != NULL && *locations != NULL)
     command_line_open_location (self, cmdline, locations[0]);
@@ -491,25 +485,6 @@ shuk_application_local_command_line (GApplication *application,
   return FALSE;
 }
 
-static gboolean
-shuk_application_dbus_register (GApplication    *application,
-                              GDBusConnection *connection,
-                              const gchar     *object_path,
-                              GError         **error)
-{
-  ShukApplication *self = SHUK_APPLICATION (application);
-  return shuk_gnome_shell_search_provider_set_connection (self->gs_search, connection, error);
-}
-
-static void
-shuk_application_dbus_unregister (GApplication    *application,
-                                GDBusConnection *connection,
-                                const gchar     *object_path)
-{
-  ShukApplication *self = SHUK_APPLICATION (application);
-  shuk_gnome_shell_search_provider_set_connection (self->gs_search, NULL, NULL);
-}
-
 static void
 shuk_application_class_init (ShukApplicationClass *klass)
 {
@@ -521,8 +496,6 @@ shuk_application_class_init (ShukApplicationClass *klass)
   app_class->activate           = shuk_application_activate;
   app_class->command_line       = shuk_application_command_line;
   app_class->local_command_line = shuk_application_local_command_line;
-  app_class->dbus_register      = shuk_application_dbus_register;
-  app_class->dbus_unregister    = shuk_application_dbus_unregister;
 
   g_type_ensure (SHUK_TYPE_RESULT);
 }
@@ -710,9 +683,27 @@ shuk_application_quit_action (GSimpleAction *action,
                             GVariant      *parameter,
                             gpointer       user_data)
 {
-  ShukApplication *self = user_data;
+  ShukApplication              *self  = user_data;
+  g_autoptr (GDBusConnection) conn  = NULL;
+  g_autoptr (GError)          error = NULL;
 
   g_assert (SHUK_IS_APPLICATION (self));
+
+  /* Backport of upstream bazaar commit 3dd1497 (#1732): ask the
+     daemon to shut itself (and us) down as well. */
+  conn = g_bus_get_sync (G_BUS_TYPE_SESSION, NULL, &error);
+  if (conn != NULL)
+    {
+      g_dbus_connection_call_sync (
+          conn, "dev.bennypowers.Shuk.SearchProvider",
+          "/dev/bennypowers/Shuk/SearchProvider",
+          "dev.bennypowers.Shuk.Daemon",
+          "Quit", NULL, NULL, G_DBUS_CALL_FLAGS_NONE,
+          -1, NULL, &error);
+    }
+
+  if (error != NULL)
+    g_warning ("Failed to quit daemon: %s", error->message);
 
   g_application_quit (G_APPLICATION (self));
 }
@@ -734,8 +725,6 @@ shuk_application_init (ShukApplication *self)
 {
   self->running = FALSE;
   g_weak_ref_init (&self->main_window, NULL);
-
-  self->gs_search = shuk_gnome_shell_search_provider_new ();
 
   g_action_map_add_action_entries (
       G_ACTION_MAP (self),
@@ -1120,6 +1109,23 @@ enumerate_disk_entries_fiber (GWeakRef *wr)
   shuk_state_info_set_background_task_label (self->state, _ ("Checking for updates..."));
   fiber_check_for_updates (self);
   finish_with_background_task_label (self);
+
+  /* Backport of upstream bazaar commit 3dd1497 (#1732): publish the
+     groups to the on-disk search index the daemon serves to GNOME
+     Shell. Upstream does this from its groups-cache fiber, which the
+     fork does not have; the cache revival fiber is the equivalent
+     point at which the full group list is known. */
+  {
+    g_autofree char *module_dir = NULL;
+    g_autofree char *index_path = NULL;
+    g_autoptr (GError) index_error = NULL;
+
+    module_dir = shuk_dup_module_dir ();
+    index_path = g_build_filename (module_dir, "search-index", NULL);
+
+    if (!shuk_write_search_index (G_LIST_MODEL (self->groups), index_path, &index_error))
+      g_warning ("Failed to write search index to %s: %s", index_path, index_error->message);
+  }
 
   return dex_future_new_true ();
 }
@@ -2710,7 +2716,6 @@ init_service_struct (ShukApplication *self,
 
   self->search_engine = shuk_search_engine_new ();
   shuk_search_engine_set_model (self->search_engine, G_LIST_MODEL (self->group_filter_model));
-  shuk_gnome_shell_search_provider_set_engine (self->gs_search, self->search_engine);
 
   self->curated_provider = shuk_content_provider_new ();
   shuk_content_provider_set_input_files (

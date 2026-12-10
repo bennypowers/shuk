@@ -17,6 +17,7 @@ json_glib_dep        = dependency('json-glib-1.0', version: '>= 1.10.0')
 glycin_dep           = dependency('glycin-2', version: '>= 2.0')
 glycin_gtk4_dep      = dependency('glycin-gtk4-2', version: '>= 2.0')
 md4c_dep             = dependency('md4c', version: '>= 0.5.1')
+libsystemd_dep       = dependency('libsystemd', version: '>= 245')
 
 
 dl_worker_sources = [
@@ -38,17 +39,21 @@ dl_worker_exe = executable(dl_worker_bin_name, dl_worker_sources,
 )
 
 
+daemon_sources = [
+  'shuk-daemon.c',
+  'search-index.c',
+]
+
+daemon_exe = executable(daemon_bin_name, daemon_sources,
+  dependencies: [libsystemd_dep],
+       install: true,
+)
+
+
 marshalers = gnome.genmarshal('shuk-marshalers',
   sources: 'shuk-marshalers.list',
   prefix: 'shuk_marshal',
   valist_marshallers: true,
-)
-
-gdbus_src = gnome.gdbus_codegen(
-  'gs-shell-search-provider-generated',
-  'shell-search-provider-dbus-interfaces.xml',
-  interface_prefix : 'org.gnome.',
-  namespace : 'Shuk',
 )
 
 shuk_sources = [
@@ -99,7 +104,6 @@ shuk_sources = [
   'shuk-full-view.c',
   'shuk-global-net.c',
   'shuk-global-progress.c',
-  'shuk-gnome-shell-search-provider.c',
   'shuk-group-tile-css-watcher.c',
   'shuk-hardware-support-dialog.c',
   'shuk-inspector.c',
@@ -119,6 +123,7 @@ shuk_sources = [
   'shuk-rich-app-tile.c',
   'shuk-rounded-picture.c',
   'shuk-row-view.c',
+  'search-index-write.c',
   'shuk-screenshot-page.c',
   'shuk-screenshot.c',
   'shuk-screenshots-carousel.c',
@@ -285,7 +290,7 @@ shuk_sources += gnome.compile_resources('shuk-resources',
   dependencies: blueprints
 )
 
-executable('shuk', shuk_sources, gdbus_src, marshalers,
+executable('shuk', shuk_sources, marshalers,
            dependencies: shuk_deps,
            install: true,
 )
