@@ -27,6 +27,7 @@
 #include "shuk-group-tile-css-watcher.h"
 #include "shuk-rich-app-tile.h"
 #include "shuk-screenshot.h"
+#include "shuk-search-bar.h"
 #include "shuk-search-result.h"
 #include "shuk-search-page.h"
 #include "shuk-util.h"
@@ -48,11 +49,10 @@ struct _ShukSearchPage
   DexFuture         *search_query;
 
   /* Template widgets */
-  GtkText     *search_bar;
-  AdwSpinner  *search_busy;
-  GtkBox      *content_box;
-  GtkStack    *search_stack;
-  GtkGridView *grid_view;
+  ShukSearchBar *search_bar;
+  GtkBox        *content_box;
+  GtkStack      *search_stack;
+  GtkGridView   *grid_view;
 };
 
 G_DEFINE_FINAL_TYPE (ShukSearchPage, shuk_search_page, ADW_TYPE_BIN)
@@ -77,12 +77,12 @@ enum
 static guint signals[LAST_SIGNAL];
 
 static void
-search_changed (GtkEditable    *editable,
-                ShukSearchPage *self);
+search_changed (ShukSearchPage *self,
+                GtkEditable    *editable);
 
 static void
-search_activate (GtkText        *text,
-                 ShukSearchPage *self);
+search_activate (ShukSearchPage *self,
+                 ShukSearchBar  *search_bar);
 
 static void
 grid_activate (GtkGridView    *grid_view,
@@ -208,13 +208,6 @@ is_empty (gpointer    object,
   if (model == NULL)
     return TRUE;
   return g_list_model_get_n_items (model) == 0;
-}
-
-static gboolean
-is_valid_string (gpointer    object,
-                 const char *value)
-{
-  return value != NULL && *value != '\0';
 }
 
 static char *
@@ -345,14 +338,6 @@ tile_activated_cb (GtkListItem   *list_item,
 }
 
 static void
-reset_search_cb (ShukSearchPage *self,
-                 GtkButton      *button)
-{
-  shuk_search_page_set_text (self, "");
-  shuk_search_page_refresh (self);
-}
-
-static void
 tile_install_clicked_cb (GtkListItem   *list_item,
                          ShukRichAppTile *tile)
 {
@@ -415,7 +400,6 @@ shuk_search_page_class_init (ShukSearchPageClass *klass)
 
   gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/shuk-search-page.ui");
   gtk_widget_class_bind_template_child (widget_class, ShukSearchPage, search_bar);
-  gtk_widget_class_bind_template_child (widget_class, ShukSearchPage, search_busy);
   gtk_widget_class_bind_template_child (widget_class, ShukSearchPage, content_box);
   gtk_widget_class_bind_template_child (widget_class, ShukSearchPage, search_stack);
   gtk_widget_class_bind_template_child (widget_class, ShukSearchPage, grid_view);
@@ -426,12 +410,12 @@ shuk_search_page_class_init (ShukSearchPageClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, is_zero);
   gtk_widget_class_bind_template_callback (widget_class, is_null);
   gtk_widget_class_bind_template_callback (widget_class, is_empty);
-  gtk_widget_class_bind_template_callback (widget_class, is_valid_string);
   gtk_widget_class_bind_template_callback (widget_class, idx_to_string);
   gtk_widget_class_bind_template_callback (widget_class, score_to_string);
-  gtk_widget_class_bind_template_callback (widget_class, reset_search_cb);
   gtk_widget_class_bind_template_callback (widget_class, no_results_found_subtitle);
   gtk_widget_class_bind_template_callback (widget_class, tile_activated_cb);
+  gtk_widget_class_bind_template_callback (widget_class, search_activate);
+  gtk_widget_class_bind_template_callback (widget_class, search_changed);
 
   gtk_widget_class_install_action (widget_class, "move", "i", action_move);
 }
@@ -449,8 +433,6 @@ shuk_search_page_init (ShukSearchPage *self)
   gtk_no_selection_set_model (GTK_NO_SELECTION (self->selection_model), G_LIST_MODEL (self->search_model));
   gtk_grid_view_set_model (self->grid_view, self->selection_model);
 
-  g_signal_connect (self->search_bar, "changed", G_CALLBACK (search_changed), self);
-  g_signal_connect (self->search_bar, "activate", G_CALLBACK (search_activate), self);
   g_signal_connect (self->grid_view, "activate", G_CALLBACK (grid_activate), self);
 }
 
@@ -597,8 +579,8 @@ shuk_search_page_ensure_active (ShukSearchPage *self,
 }
 
 static void
-search_changed (GtkEditable    *editable,
-                ShukSearchPage *self)
+search_changed (ShukSearchPage *self,
+                GtkEditable    *editable)
 {
   GSettings *settings = NULL;
 
@@ -610,15 +592,15 @@ search_changed (GtkEditable    *editable,
     {
       self->search_update_timeout = g_timeout_add_once (
           150, (GSourceOnceFunc) update_filter, self);
-      gtk_widget_set_visible (GTK_WIDGET (self->search_busy), TRUE);
+      shuk_search_bar_set_busy (SHUK_SEARCH_BAR (editable), TRUE);
     }
   else
     update_filter (self);
 }
 
 static void
-search_activate (GtkText        *text,
-                 ShukSearchPage *self)
+search_activate (ShukSearchPage *self,
+                 ShukSearchBar  *search_bar)
 {
   GtkSelectionModel *model          = NULL;
   guint              n_items        = 0;
@@ -690,7 +672,7 @@ search_query_then (DexFuture *future,
       self->search_model,
       0, old_length,
       (gpointer *) results->pdata, results->len);
-  gtk_widget_set_visible (GTK_WIDGET (self->search_busy), FALSE);
+  shuk_search_bar_set_busy (self->search_bar, FALSE);
 
   if (results->len > 0)
     {
@@ -723,7 +705,7 @@ update_filter (ShukSearchPage *self)
   g_clear_handle_id (&self->search_update_timeout, g_source_remove);
   dex_clear (&self->search_query);
 
-  gtk_widget_set_visible (GTK_WIDGET (self->search_busy), FALSE);
+  shuk_search_bar_set_busy (self->search_bar, FALSE);
 
   if (self->state == NULL)
     return;
@@ -768,9 +750,7 @@ update_filter (ShukSearchPage *self)
   future = shuk_search_engine_query (
       engine,
       (const char *const *) terms);
-  gtk_widget_set_visible (
-      GTK_WIDGET (self->search_busy),
-      dex_future_is_pending (future));
+  shuk_search_bar_set_busy (self->search_bar, dex_future_is_pending (future));
 
   future = dex_future_then (
       future,

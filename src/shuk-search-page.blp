@@ -87,52 +87,14 @@ template $ShukSearchPage: Adw.Bin {
       Adw.Clamp search_box_clamp {
         margin-start: 12;
         margin-end: 12;
+        margin-top: 10;
+        margin-bottom: 10;
         maximum-size: 375;
 
-        child: Adw.Bin {
-          halign: fill;
-          margin-top: 10;
-          margin-bottom: 10;
-
-          child: Box {
-            spacing: 8;
-
-            Image {
-              icon-name: "system-search-symbolic";
-            }
-
-            Text search_bar {
-              hexpand: true;
-              placeholder-text: _("Search Apps, Games, Software");
-            }
-
-            Adw.Spinner search_busy {
-              visible: false;
-              width-request: 16;
-              height-request: 16;
-            }
-
-            Revealer {
-              reveal-child: bind $is_valid_string(search_bar.text) as <bool>;
-              transition-type: slide_right;
-
-              child: Button clear_button {
-                icon-name: "edit-clear-symbolic";
-
-                styles [
-                  "flat",
-                  "circular",
-                  "clear-button",
-                ]
-
-                clicked => $reset_search_cb(template);
-              };
-            }
-
-            styles [
-              "search-box",
-            ]
-          };
+        child: $ShukSearchBar search_bar {
+          placeholder: _("Search Apps, Games, Software");
+          search-activated => $search_activate(template);
+          search-changed => $search_changed(template);
         };
       }
 
