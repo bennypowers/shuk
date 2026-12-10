@@ -939,7 +939,6 @@ init_fiber (GWeakRef *wr)
       g_autoptr (GPtrArray) entries = NULL;
 
       g_hash_table_iter_init (&iter, cached_set);
-      g_clear_pointer (&cached_set, g_hash_table_unref);
 
       entries = g_ptr_array_new_with_free_func (g_object_unref);
 
@@ -981,6 +980,9 @@ init_fiber (GWeakRef *wr)
                   g_clear_error (&local_error);
                 }
             }
+
+          if (batch->len < CACHE_ENUM_BATCH_SIZE)
+            break;
         }
 
       g_ptr_array_sort_values_with_data (
@@ -992,6 +994,11 @@ init_fiber (GWeakRef *wr)
           entry = g_ptr_array_index (entries, i);
           fiber_replace_entry (self, entry);
         }
+
+      /* The GHashTableIter above does not own a reference to cached_set;
+         keep the table alive until iteration is done (upstream 6362c91
+         keeps it in a g_autoptr for the whole function). */
+      g_clear_pointer (&cached_set, g_hash_table_unref);
 
       gtk_filter_changed (GTK_FILTER (self->group_filter), GTK_FILTER_CHANGE_LESS_STRICT);
       gtk_filter_changed (GTK_FILTER (self->appid_filter), GTK_FILTER_CHANGE_LESS_STRICT);
