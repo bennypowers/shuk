@@ -1,4 +1,0 @@
-[D-BUS Service]
-Name=dev.bennypowers.Shuk
-SystemdService=dev.bennypowers.Shuk.service
-Exec=@bindir@/shuk-daemon service

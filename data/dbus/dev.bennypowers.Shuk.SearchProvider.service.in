@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=dev.bennypowers.Shuk.SearchProvider
+Exec=@bindir@/shuk-daemon --no-window
