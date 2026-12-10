@@ -143,9 +143,12 @@ shuk_dup_root_cache_dir (void)
 
   user_cache = g_get_user_cache_dir ();
 
+  /* Upstream falls back to the hardcoded application id; the fork used
+     to fall back to "Shuk", which sent the refresh worker subprocess
+     (no GApplication) to a bogus cache/Shuk directory. */
   id = g_application_get_application_id (g_application_get_default ());
   if (id == NULL)
-    id = "Shuk";
+    id = "dev.bennypowers.Shuk";
 
   return g_build_filename (user_cache, id, NULL);
 }

@@ -134,27 +134,15 @@ write_string (GDataOutputStream *out,
 }
 
 /* Upstream gates on bz_entry_group_is_searchable () &&
-   !bz_entry_group_is_addon (); the fork has neither property, so check
-   the kind of the group's living entries directly. */
+   !bz_entry_group_is_addon (); the fork has neither property. In the
+   fork, application.c only ever creates groups for entries of kind
+   APPLICATION (addon entries are attached to their parent app, and
+   runtimes only land in the eol map), so every group is an app group
+   and only the installed/EOL conditions remain. */
 static gboolean
 entry_group_is_eligible (ShukEntryGroup *group)
 {
-  GListModel *model = NULL;
-  gboolean    is_app = FALSE;
-
-  model = shuk_entry_group_get_model (group);
-
-  if (model == NULL || g_list_model_get_n_items (model) == 0)
-    return FALSE;
-
-  {
-    g_autoptr (ShukEntry) entry = g_list_model_get_item (model, 0);
-
-    is_app = shuk_entry_is_of_kinds (entry, SHUK_ENTRY_KIND_APPLICATION);
-  }
-
-  return is_app &&
-         shuk_entry_group_get_removable (group) == 0 &&
+  return shuk_entry_group_get_removable (group) == 0 &&
          shuk_entry_group_get_eol (group) == NULL;
 }
 
