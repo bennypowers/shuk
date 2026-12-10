@@ -752,17 +752,28 @@ ensure_flathub_fiber (EnsureFlathubData *data)
         self->user, "flathub", cancellable, NULL);
 
   if (sys_remote != NULL)
-    remote = g_steal_pointer (&sys_remote);
-  else if (usr_remote != NULL)
-    remote = g_steal_pointer (&usr_remote);
-
-  if (remote != NULL)
     {
-      flatpak_remote_set_disabled (remote, FALSE);
-      flatpak_remote_set_noenumerate (remote, FALSE);
-      flatpak_remote_set_gpg_verify (remote, TRUE);
+      flatpak_remote_set_disabled (sys_remote, FALSE);
+      flatpak_remote_set_noenumerate (sys_remote, FALSE);
+      flatpak_remote_set_gpg_verify (sys_remote, TRUE);
+
+      /* Backport of upstream bazaar commit 99c37f23 (PR #1300): the old
+         code only mutated the in-memory remote and never persisted the
+         change with modify_remote. */
+      result = flatpak_installation_modify_remote (
+          self->system, sys_remote, cancellable, &local_error);
+      if (!result)
+        return dex_future_new_reject (
+            SHUK_FLATPAK_ERROR,
+            SHUK_FLATPAK_ERROR_REMOTE_SYNCHRONIZATION_FAILURE,
+            "Failed to modify existing system flathub remote: %s",
+            local_error->message);
     }
-  else
+  #ifndef SANDBOXED_LIBFLATPAK
+  else if (self->system != NULL)
+  #else
+  else if (self->system != NULL && usr_remote == NULL)
+  #endif
     {
       g_autoptr (SoupMessage) message  = NULL;
       g_autoptr (GOutputStream) output = NULL;
@@ -791,6 +802,9 @@ ensure_flathub_fiber (EnsureFlathubData *data)
 
       flatpak_remote_set_gpg_verify (remote, TRUE);
 
+      /* Fork adaptation: upstream adds to the system installation
+         unconditionally; honor the fork's prefer-user-installation
+         setting instead. */
       result = flatpak_installation_add_remote (
           get_preferred_installation (self, prefer_user),
           remote,
@@ -804,6 +818,24 @@ ensure_flathub_fiber (EnsureFlathubData *data)
             "Failed to add flathub to flatpak installation: %s",
             local_error->message);
     }
+
+  #ifndef SANDBOXED_LIBFLATPAK
+  if (usr_remote != NULL)
+    {
+      flatpak_remote_set_disabled (usr_remote, FALSE);
+      flatpak_remote_set_noenumerate (usr_remote, FALSE);
+      flatpak_remote_set_gpg_verify (usr_remote, TRUE);
+
+      result = flatpak_installation_modify_remote (
+          self->user, usr_remote, cancellable, &local_error);
+      if (!result)
+        return dex_future_new_reject (
+            SHUK_FLATPAK_ERROR,
+            SHUK_FLATPAK_ERROR_REMOTE_SYNCHRONIZATION_FAILURE,
+            "Failed to modify existing user flathub remote: %s",
+            local_error->message);
+    }
+  #endif
 
   return dex_future_new_true ();
 }
