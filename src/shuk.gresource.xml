@@ -44,7 +44,8 @@
     <file preprocess="xml-stripblanks">shuk-row-view.ui</file>
     <file preprocess="xml-stripblanks">shuk-screenshot-page.ui</file>
     <file preprocess="xml-stripblanks">shuk-screenshots-carousel.ui</file>
-    <file preprocess="xml-stripblanks">shuk-search-widget.ui</file>
+    <file preprocess="xml-stripblanks">shuk-search-bar.ui</file>
+    <file preprocess="xml-stripblanks">shuk-search-page.ui</file>
     <file preprocess="xml-stripblanks">shuk-section-view.ui</file>
     <file preprocess="xml-stripblanks">shuk-stats-dialog.ui</file>
     <file preprocess="xml-stripblanks">shuk-transaction-view.ui</file>
