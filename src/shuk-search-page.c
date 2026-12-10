@@ -113,6 +113,14 @@ emit_idx (ShukSearchPage *self,
           GListModel     *model,
           guint           selected_idx);
 
+static gboolean
+shuk_search_page_grab_focus (GtkWidget *widget)
+{
+  ShukSearchPage *self = SHUK_SEARCH_PAGE (widget);
+
+  return gtk_widget_grab_focus (GTK_WIDGET (self->search_bar));
+}
+
 static void
 shuk_search_page_dispose (GObject *object)
 {
@@ -364,6 +372,8 @@ shuk_search_page_class_init (ShukSearchPageClass *klass)
   object_class->get_property = shuk_search_page_get_property;
   object_class->set_property = shuk_search_page_set_property;
 
+  widget_class->grab_focus = shuk_search_page_grab_focus;
+
   props[PROP_STATE] =
       g_param_spec_object (
           "state",
@@ -563,19 +573,14 @@ gboolean
 shuk_search_page_ensure_active (ShukSearchPage *self,
                                 const char     *initial)
 {
-  const char *text = NULL;
+  gboolean result = FALSE;
 
   g_return_val_if_fail (SHUK_IS_SEARCH_PAGE (self), FALSE);
 
-  text = gtk_editable_get_text (GTK_EDITABLE (self->search_bar));
-  if (text != NULL && *text != '\0' &&
-      gtk_widget_has_focus (GTK_WIDGET (self->search_bar)))
-    return FALSE;
-
-  gtk_widget_grab_focus (GTK_WIDGET (self->search_bar));
+  result = gtk_widget_grab_focus (GTK_WIDGET (self));
   shuk_search_page_set_text (self, initial);
 
-  return TRUE;
+  return result;
 }
 
 static void
