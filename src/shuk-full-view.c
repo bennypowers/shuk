@@ -601,6 +601,15 @@ has_other_apps (gpointer object, GtkStringList *app_ids, ShukEntry *entry)
   return filtered != NULL;
 }
 
+static int
+get_dev_apps_max_children_per_line (gpointer object, GListModel *model)
+{
+  if (!model)
+    return 3;
+
+  return g_list_model_get_n_items (model) > 2 ? 3 : 2;
+}
+
 static GListModel *
 get_developer_apps_entries (gpointer object, GtkStringList *app_ids, ShukEntry *entry)
 {
@@ -1182,6 +1191,7 @@ shuk_full_view_class_init (ShukFullViewClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, format_other_apps_label);
   gtk_widget_class_bind_template_callback (widget_class, format_more_other_apps_label);
   gtk_widget_class_bind_template_callback (widget_class, get_developer_apps_entries);
+  gtk_widget_class_bind_template_callback (widget_class, get_dev_apps_max_children_per_line);
   gtk_widget_class_bind_template_callback (widget_class, more_apps_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, has_other_apps);
   gtk_widget_class_bind_template_callback (widget_class, open_url_cb);

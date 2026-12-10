@@ -701,11 +701,11 @@ template $ShukFullView: Adw.Bin {
                             noscroll-kind: flow-box;
                             child-type: "ShukAppTile";
                             child-prop: "group";
-                            max-children-per-line: 3;
+                            max-children-per-line: bind $get_dev_apps_max_children_per_line(slice) as <int>;
                             bind-widget => $bind_app_tile_cb(template);
                             unbind-widget => $unbind_app_tile_cb(template);
 
-                            model: SliceListModel {
+                            model: SliceListModel slice {
                               offset: 0;
                               size: 6;
                               model: bind $get_developer_apps_entries(template.entry-group as <$ShukEntryGroup>.ui-entry as <$ShukResult>.object as <$ShukEntry>.developer-apps, template.entry-group as <$ShukEntryGroup>.ui-entry as <$ShukResult>.object as <$ShukEntry>) as <Gio.ListModel>;
