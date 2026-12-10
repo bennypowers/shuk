@@ -95,6 +95,7 @@ struct _ShukApplication
   GPtrArray                  *txt_blocked_id_sets;
   GSettings                  *settings;
   GTimer                     *init_timer;
+  DexPromise                 *ready_to_open_files;
   GWeakRef                    main_window;
   GtkCustomFilter            *appid_filter;
   GtkCustomFilter            *group_filter;
@@ -140,8 +141,18 @@ SHUK_DEFINE_DATA (
       ShukApplication *self;
       GFile         *file;
     },
-    SHUK_RELEASE_DATA (self, shuk_weak_release);
+    SHUK_RELEASE_DATA (self, g_object_unref);
     SHUK_RELEASE_DATA (file, g_object_unref))
+
+SHUK_DEFINE_DATA (
+    open_appstream,
+    OpenAppstream,
+    {
+      ShukApplication *self;
+      char            *id;
+    },
+    SHUK_RELEASE_DATA (self, g_object_unref);
+    SHUK_RELEASE_DATA (id, g_free))
 
 static DexFuture *
 init_fiber (GWeakRef *wr);
@@ -157,6 +168,9 @@ respond_to_flatpak_fiber (RespondToFlatpakData *data);
 
 static DexFuture *
 open_flatpakref_fiber (OpenFlatpakrefData *data);
+
+static DexFuture *
+open_appstream_fiber (OpenAppstreamData *data);
 
 static DexFuture *
 backend_sync_finally (DexFuture *future,
@@ -304,6 +318,7 @@ shuk_application_dispose (GObject *object)
   dex_clear (&self->sync);
   dex_clear (&self->notif_watch);
   dex_clear (&self->flatpak_notifs);
+  dex_clear (&self->ready_to_open_files);
   g_clear_handle_id (&self->periodic_timeout_source, g_source_remove);
   g_clear_object (&self->appid_filter);
   g_clear_object (&self->application_factory);
@@ -1548,6 +1563,11 @@ open_flatpakref_fiber (OpenFlatpakrefData *data)
   GtkWindow    *window           = NULL;
   const GValue *value            = NULL;
 
+  /* Backport of upstream bazaar 3dd1497 (#1732): with the daemon, the
+     app can be started cold to service an open request; wait until
+     init has populated the caches and backend. */
+  dex_await (dex_ref (self->ready_to_open_files), NULL);
+
   future = shuk_backend_load_local_package (SHUK_BACKEND (self->flatpak), file, NULL);
   dex_await (dex_ref (future), NULL);
 
@@ -1665,6 +1685,11 @@ init_finally (DexFuture *future,
       self->periodic_timeout_source = g_timeout_add_seconds (
           /* Check every day */
           60 * 60 * 24, (GSourceFunc) periodic_timeout_cb, self);
+
+      /* Backport of upstream bazaar 3dd1497 (#1732): init is done;
+         pending open requests (appstream:/flatpakref from the daemon)
+         may proceed. */
+      dex_promise_resolve_boolean (self->ready_to_open_files, TRUE);
     }
   else
     {
@@ -2529,6 +2554,7 @@ init_service_struct (ShukApplication *self,
 #endif
 
   self->init_timer = g_timer_new ();
+  self->ready_to_open_files = dex_promise_new ();
 
   if (self->config != NULL &&
       shuk_main_config_get_yaml_blocklist_paths (self->config) != NULL)
@@ -2798,15 +2824,47 @@ static void
 open_appstream_take (ShukApplication *self,
                      char          *appstream)
 {
+  const char                *id     = NULL;
+  g_autoptr (OpenAppstreamData) data = NULL;
+  g_autoptr (DexFuture)       future = NULL;
+
   g_assert (appstream != NULL);
 
   if (g_str_has_prefix (appstream, "appstream://"))
-    open_generic_id (self, appstream + strlen ("appstream://"));
+    id = appstream + strlen ("appstream://");
   else
-    open_generic_id (self, appstream + strlen ("appstream:"));
+    id = appstream + strlen ("appstream:");
 
-  if (appstream != NULL)
-    g_free (appstream);
+  /* Backport of upstream bazaar 3dd1497 (#1732): resolve in a fiber
+     that waits for init, so cold-started app instances (launched by
+     the daemon to service a shell search activation) do not race the
+     cache revival. */
+  data       = open_appstream_data_new ();
+  data->self = g_object_ref (self);
+  data->id   = g_strdup (id);
+
+  future = dex_scheduler_spawn (
+      dex_scheduler_get_default (),
+      shuk_get_dex_stack_size (),
+      (DexFiberFunc) open_appstream_fiber,
+      open_appstream_data_ref (data),
+      open_appstream_data_unref);
+  dex_future_disown (g_steal_pointer (&future));
+
+  g_free (appstream);
+}
+
+static DexFuture *
+open_appstream_fiber (OpenAppstreamData *data)
+{
+  ShukApplication *self = data->self;
+  char            *id   = data->id;
+
+  dex_await (dex_ref (self->ready_to_open_files), NULL);
+
+  open_generic_id (self, id);
+
+  return dex_future_new_true ();
 }
 
 static void
