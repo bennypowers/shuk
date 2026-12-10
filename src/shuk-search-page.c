@@ -587,16 +587,20 @@ static void
 search_changed (ShukSearchPage *self,
                 GtkEditable    *editable)
 {
-  GSettings *settings = NULL;
+  GSettings   *settings = NULL;
+  const char  *text     = NULL;
+
+  text = gtk_editable_get_text (editable);
 
   g_clear_handle_id (&self->search_update_timeout, g_source_remove);
 
   settings = shuk_state_info_get_settings (self->state);
-  if (settings != NULL &&
+  if (text != NULL && *text != '\0' &&
+      settings != NULL &&
       g_settings_get_boolean (settings, "search-debounce"))
     {
       self->search_update_timeout = g_timeout_add_once (
-          150, (GSourceOnceFunc) update_filter, self);
+          300, (GSourceOnceFunc) update_filter, self);
       shuk_search_bar_set_busy (SHUK_SEARCH_BAR (editable), TRUE);
     }
   else
