@@ -55,7 +55,6 @@ struct _ShukWindow
   AdwOverlaySplitView *split_view;
   AdwViewStack        *transactions_stack;
   AdwNavigationView   *navigation_view;
-  ShukFullView          *full_view;
   GtkToggleButton     *toggle_transactions;
   GtkToggleButton     *toggle_transactions_sidebar;
   ShukSearchWidget      *search_widget;
@@ -136,6 +135,24 @@ check_transactions (ShukWindow *self);
 
 static void
 set_page (ShukWindow *self);
+
+static ShukFullView *
+get_current_full_view (ShukWindow *self);
+
+static ShukFullView *
+create_full_view (ShukWindow  *self,
+                  ShukEntryGroup *group);
+
+static void
+full_view_page_shown_cb (AdwNavigationPage *page,
+                         ShukWindow        *self);
+
+static void
+full_view_page_hidden_cb (AdwNavigationPage *page,
+                          ShukWindow        *self);
+
+static GMenuModel *
+create_primary_menu (void);
 
 static void
 shuk_window_dispose (GObject *object)
@@ -495,7 +512,7 @@ debug_id_inspect_cb (ShukWindow  *self,
   g_autoptr (GtkStringObject) string = NULL;
   g_autoptr (ShukResult) result        = NULL;
 
-  group = shuk_full_view_get_entry_group (self->full_view);
+  group = shuk_full_view_get_entry_group (get_current_full_view (self));
   if (group == NULL)
     return;
   unique_id = shuk_entry_group_dup_ui_entry_id (group);
@@ -547,7 +564,6 @@ shuk_window_class_init (ShukWindowClass *klass)
   gtk_widget_class_bind_template_child (widget_class, ShukWindow, split_view);
   gtk_widget_class_bind_template_child (widget_class, ShukWindow, transactions_stack);
   gtk_widget_class_bind_template_child (widget_class, ShukWindow, navigation_view);
-  gtk_widget_class_bind_template_child (widget_class, ShukWindow, full_view);
   gtk_widget_class_bind_template_child (widget_class, ShukWindow, toasts);
   gtk_widget_class_bind_template_child (widget_class, ShukWindow, toggle_transactions);
   gtk_widget_class_bind_template_child (widget_class, ShukWindow, toggle_transactions_sidebar);
@@ -566,8 +582,6 @@ shuk_window_class_init (ShukWindowClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, logical_or);
   gtk_widget_class_bind_template_callback (widget_class, browser_group_selected_cb);
   gtk_widget_class_bind_template_callback (widget_class, search_widget_select_cb);
-  gtk_widget_class_bind_template_callback (widget_class, full_view_install_cb);
-  gtk_widget_class_bind_template_callback (widget_class, full_view_remove_cb);
   gtk_widget_class_bind_template_callback (widget_class, install_addon_cb);
   gtk_widget_class_bind_template_callback (widget_class, remove_addon_cb);
   gtk_widget_class_bind_template_callback (widget_class, remove_installed_cb);
@@ -867,18 +881,29 @@ void
 shuk_window_show_group (ShukWindow     *self,
                       ShukEntryGroup *group)
 {
-  AdwNavigationPage *visible_page = NULL;
+  ShukFullView        *full_view = NULL;
+  AdwNavigationPage   *page      = NULL;
+  const char          *title     = NULL;
 
   g_return_if_fail (SHUK_IS_WINDOW (self));
   g_return_if_fail (SHUK_IS_ENTRY_GROUP (group));
 
-  g_debug ("shuk_window_show_group: self->full_view=%p", self->full_view);
+  full_view = create_full_view (self, group);
 
-  shuk_full_view_set_entry_group (self->full_view, group);
+  title = shuk_entry_group_get_title (group);
+  page  = adw_navigation_page_new (GTK_WIDGET (full_view), title != NULL ? title : "");
 
-  visible_page = adw_navigation_view_get_visible_page (self->navigation_view);
-  if (visible_page != adw_navigation_view_find_page (self->navigation_view, "view"))
-    adw_navigation_view_push_by_tag (self->navigation_view, "view");
+  g_object_set_data_full (
+      G_OBJECT (page), "shuk-entry-group",
+      g_object_ref (group), g_object_unref);
+
+  g_signal_connect_object (page, "showing", G_CALLBACK (full_view_page_shown_cb), self, 0);
+  g_signal_connect_object (page, "hidden", G_CALLBACK (full_view_page_hidden_cb), self, 0);
+
+  adw_navigation_view_push (self->navigation_view, page);
+
+  if (self->debug_id_label != NULL)
+    gtk_label_set_text (self->debug_id_label, shuk_entry_group_get_id (group));
 }
 
 void
@@ -1318,8 +1343,6 @@ check_transactions (ShukWindow *self)
 static void
 set_page (ShukWindow *self)
 {
-  const char *selected_navigation_page_name = NULL;
-
   if (self->state == NULL)
     return;
 
@@ -1332,9 +1355,135 @@ set_page (ShukWindow *self)
     {
       gtk_stack_set_visible_child_name (self->main_stack, "main");
     }
+}
 
-  selected_navigation_page_name = adw_navigation_view_get_visible_page_tag (self->navigation_view);
+/* Backport of upstream bazaar commit b26a141 (PR #1847): recreate the
+   full view on each navigation so its entry/exit animations play
+   correctly, instead of reusing a single static instance. */
 
-  if (g_strcmp0 (selected_navigation_page_name, "view") != 0)
-    shuk_full_view_set_entry_group (self->full_view, NULL);
+static ShukFullView *
+get_current_full_view (ShukWindow *self)
+{
+  AdwNavigationPage *page  = NULL;
+  GtkWidget         *child = NULL;
+
+  page  = adw_navigation_view_get_visible_page (self->navigation_view);
+  if (page == NULL)
+    return NULL;
+
+  child = adw_navigation_page_get_child (page);
+  if (SHUK_IS_FULL_VIEW (child))
+    return SHUK_FULL_VIEW (child);
+
+  return NULL;
+}
+
+static void
+full_view_page_hidden_cb (AdwNavigationPage *page,
+                          ShukWindow        *self)
+{
+  adw_navigation_page_set_child (page, NULL);
+}
+
+static void
+full_view_page_shown_cb (AdwNavigationPage *page,
+                         ShukWindow        *self)
+{
+  ShukEntryGroup *group     = NULL;
+  GtkWidget      *existing  = NULL;
+  ShukFullView   *full_view = NULL;
+
+  existing = adw_navigation_page_get_child (page);
+  if (SHUK_IS_FULL_VIEW (existing))
+    return;
+
+  group = SHUK_ENTRY_GROUP (g_object_get_data (G_OBJECT (page), "shuk-entry-group"));
+  if (group == NULL)
+    return;
+
+  full_view = create_full_view (self, group);
+  adw_navigation_page_set_child (page, GTK_WIDGET (full_view));
+}
+
+static GMenuModel *
+create_primary_menu (void)
+{
+  /* Mirrors the primary_menu declared in shuk-window.blp; the full view
+     renders its own hamburger menu from this model. Keep in sync. */
+  GMenu *menu    = g_menu_new ();
+  GMenu *section = g_menu_new ();
+
+  g_menu_append (section, _ ("_Preferences"), "app.preferences");
+  g_menu_append (section, _ ("_Keyboard Shortcuts"), "app.shortcuts");
+  g_menu_append (section, _ ("_About Shuk"), "app.about");
+  g_menu_append_section (menu, NULL, G_MENU_MODEL (section));
+
+  section = g_menu_new ();
+  g_menu_append (section, _ ("_Quit Shuk"), "app.quit");
+  g_menu_append_section (menu, NULL, G_MENU_MODEL (section));
+
+  return G_MENU_MODEL (menu);
+}
+
+/* Trampolines keeping the (window, source, view) callback convention that
+   the former template signal bindings used. */
+
+static void
+full_view_install_trampoline (ShukWindow *self,
+                              ShukFullView *view)
+{
+  full_view_install_cb (self, NULL, view);
+}
+
+static void
+full_view_remove_trampoline (ShukWindow *self,
+                             ShukFullView *view)
+{
+  full_view_remove_cb (self, NULL, view);
+}
+
+static void
+install_addon_trampoline (ShukWindow *self,
+                          ShukFullView *view,
+                          ShukEntry *entry)
+{
+  install_addon_cb (self, entry, view);
+}
+
+static void
+remove_addon_trampoline (ShukWindow *self,
+                         ShukFullView *view,
+                         ShukEntry *entry)
+{
+  remove_addon_cb (self, entry, view);
+}
+
+static ShukFullView *
+create_full_view (ShukWindow      *self,
+                  ShukEntryGroup *group)
+{
+  ShukFullView *full_view = NULL;
+
+  full_view = SHUK_FULL_VIEW (g_object_new (SHUK_TYPE_FULL_VIEW, NULL));
+
+  g_object_set (
+      full_view,
+      "state", self->state,
+      "transaction-manager", shuk_state_info_get_transaction_manager (self->state),
+      "main-menu", create_primary_menu (),
+      NULL);
+
+  g_object_bind_property (
+      self->split_view, "show-sidebar",
+      full_view, "show-sidebar",
+      G_BINDING_BIDIRECTIONAL | G_BINDING_SYNC_CREATE);
+
+  g_signal_connect_data (full_view, "install", G_CALLBACK (full_view_install_trampoline), self, NULL, G_CONNECT_SWAPPED);
+  g_signal_connect_data (full_view, "remove", G_CALLBACK (full_view_remove_trampoline), self, NULL, G_CONNECT_SWAPPED);
+  g_signal_connect_data (full_view, "install-addon", G_CALLBACK (install_addon_trampoline), self, NULL, G_CONNECT_SWAPPED);
+  g_signal_connect_data (full_view, "remove-addon", G_CALLBACK (remove_addon_trampoline), self, NULL, G_CONNECT_SWAPPED);
+
+  shuk_full_view_set_entry_group (full_view, group);
+
+  return full_view;
 }
