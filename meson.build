@@ -29,6 +29,10 @@ else
   dl_worker_bin_name = 'shuk-dl-worker'
   config_h.set_quoted('DL_WORKER_BIN_NAME', dl_worker_bin_name)
 
+  shuk_bin_name = 'shuk'
+  config_h.set_quoted('SHUK_BIN_NAME', shuk_bin_name)
+  config_h.set_quoted('REFRESH_WORKER_CLI_OPTION', '--run-refresh-worker')
+
   if get_option('hardcoded_main_config_path') != ''
     config_h.set_quoted('HARDCODED_MAIN_CONFIG', get_option('hardcoded_main_config_path'))
   endif

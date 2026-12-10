@@ -27,13 +27,13 @@
 #include <bge.h>
 
 #include "shuk-application.h"
+#include "shuk-refresh-worker.h"
 
 int
 main (int   argc,
       char *argv[])
 {
-  g_autoptr (ShukApplication) app = NULL;
-  int result                    = 0;
+  int result = 0;
 
   if (argc > 1 && g_strcmp0 (argv[1], "--version") == 0)
     {
@@ -50,14 +50,21 @@ main (int   argc,
   /* Init Bazaar GTK Extensions */
   bge_init();
 
-  app = g_object_new (
-      SHUK_TYPE_APPLICATION,
-      "application-id", "dev.bennypowers.Shuk",
-      "flags", G_APPLICATION_HANDLES_COMMAND_LINE,
-      "resource-base-path", "/dev/bennypowers/Shuk",
-      NULL);
+  if (argc > 1 && g_strcmp0 (argv[1], REFRESH_WORKER_CLI_OPTION) == 0)
+    result = run_refresh_worker (argc, argv);
+  else
+    {
+      g_autoptr (ShukApplication) app = NULL;
 
-  result = g_application_run (G_APPLICATION (app), argc, argv);
+      app = g_object_new (
+          SHUK_TYPE_APPLICATION,
+          "application-id", "dev.bennypowers.Shuk",
+          "flags", G_APPLICATION_HANDLES_COMMAND_LINE,
+          "resource-base-path", "/dev/bennypowers/Shuk",
+          NULL);
+
+      result = g_application_run (G_APPLICATION (app), argc, argv);
+    }
 
   return result;
 }

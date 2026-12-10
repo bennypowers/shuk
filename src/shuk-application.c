@@ -146,6 +146,9 @@ static DexFuture *
 init_fiber (GWeakRef *wr);
 
 static DexFuture *
+enumerate_disk_entries_fiber (GWeakRef *wr);
+
+static DexFuture *
 cache_flathub_fiber (GWeakRef *wr);
 
 static DexFuture *
@@ -167,6 +170,10 @@ init_sync_finally (DexFuture *future,
                    GWeakRef  *wr);
 
 static DexFuture *
+sync_finally (DexFuture *future,
+              GWeakRef  *wr);
+
+static DexFuture *
 flathub_update_finally (DexFuture *future,
                         GWeakRef  *wr);
 
@@ -180,6 +187,9 @@ fiber_replace_entry (ShukApplication *self,
 
 static void
 fiber_check_for_updates (ShukApplication *self);
+
+static void
+finish_with_background_task_label (ShukApplication *self);
 
 static GFile *
 fiber_dup_flathub_cache_file (char   **path_out,
@@ -761,7 +771,25 @@ shuk_state_info_get_default (void)
 
   app = g_application_get_default ();
   if G_UNLIKELY (app == NULL)
-    return NULL;
+    {
+      /* Backport of upstream bazaar commit b9a7650 (PR #1438): the
+         refresh worker subprocess runs without a GApplication; give
+         state-info consumers a fallback instance instead of NULL. */
+      static ShukStateInfo *fallback_state = NULL;
+
+      if (g_once_init_enter_pointer (&fallback_state))
+        {
+          g_autoptr (ShukStateInfo) tmp = NULL;
+
+          tmp = shuk_state_info_new ();
+
+          g_once_init_leave_pointer (
+              &fallback_state,
+              g_steal_pointer (&tmp));
+        }
+
+      return fallback_state;
+    }
 
   self = (ShukApplication *) app;
   g_assert (SHUK_IS_APPLICATION (self));
@@ -778,7 +806,6 @@ init_fiber (GWeakRef *wr)
   g_autoptr (GFile) root_cache_dir_file = NULL;
   gboolean has_flathub                  = FALSE;
   gboolean result                       = FALSE;
-  g_autoptr (GHashTable) cached_set     = NULL;
   g_autofree char *flathub_cache        = NULL;
   g_autoptr (GFile) flathub_cache_file  = NULL;
   g_autofree char *cache_version_path   = NULL;
@@ -929,85 +956,19 @@ init_fiber (GWeakRef *wr)
           g_str_hash, g_str_equal, g_free, g_free);
     }
 
-  /* Revive old cache from previous Shuk process */
-  cached_set = dex_await_boxed (
-      shuk_entry_cache_manager_enumerate_disk (self->cache),
-      &local_error);
-  if (cached_set != NULL)
-    {
-      GHashTableIter iter           = { 0 };
-      g_autoptr (GPtrArray) entries = NULL;
+  /* Revive old cache from previous Shuk process.
 
-      g_hash_table_iter_init (&iter, cached_set);
-
-      entries = g_ptr_array_new_with_free_func (g_object_unref);
-
-      /* Backport of upstream bazaar commit 6362c91 (PR #1621):
-         enumerate cached entries in batches instead of queueing one
-         future per installed entry at once. */
-      for (;;)
-        {
-          g_autoptr (GPtrArray) batch = NULL;
-          char                 *checksum = NULL;
-
-          batch = g_ptr_array_new_with_free_func (dex_unref);
-
-          while (batch->len < CACHE_ENUM_BATCH_SIZE &&
-                 g_hash_table_iter_next (&iter, (gpointer *) &checksum, NULL))
-            g_ptr_array_add (
-                batch,
-                shuk_entry_cache_manager_get_by_checksum (
-                    self->cache, checksum));
-
-          if (batch->len > 0)
-            dex_await (dex_future_allv (
-                           (DexFuture *const *) batch->pdata,
-                           batch->len),
-                       NULL);
-
-          for (guint i = 0; i < batch->len; i++)
-            {
-              DexFuture    *future = NULL;
-              const GValue *value  = NULL;
-
-              future = g_ptr_array_index (batch, i);
-              value  = dex_future_get_value (future, &local_error);
-              if (value != NULL)
-                g_ptr_array_add (entries, g_value_dup_object (value));
-              else
-                {
-                  g_warning ("Unable to retrieve cached entry: %s", local_error->message);
-                  g_clear_error (&local_error);
-                }
-            }
-
-          if (batch->len < CACHE_ENUM_BATCH_SIZE)
-            break;
-        }
-
-      g_ptr_array_sort_values_with_data (
-          entries, (GCompareDataFunc) cmp_entry, NULL);
-      for (guint i = 0; i < entries->len; i++)
-        {
-          ShukEntry *entry = NULL;
-
-          entry = g_ptr_array_index (entries, i);
-          fiber_replace_entry (self, entry);
-        }
-
-      /* The GHashTableIter above does not own a reference to cached_set;
-         keep the table alive until iteration is done (upstream 6362c91
-         keeps it in a g_autoptr for the whole function). */
-      g_clear_pointer (&cached_set, g_hash_table_unref);
-
-      gtk_filter_changed (GTK_FILTER (self->group_filter), GTK_FILTER_CHANGE_LESS_STRICT);
-      gtk_filter_changed (GTK_FILTER (self->appid_filter), GTK_FILTER_CHANGE_LESS_STRICT);
-    }
-  else
-    {
-      g_warning ("Unable to enumerate cached entries: %s", local_error->message);
-      g_clear_error (&local_error);
-    }
+     Backport of upstream bazaar commit b9a7650 (PR #1438): the revival
+     moved into its own fiber so the refresh worker subprocess path can
+     reuse it once a remote refresh completes. */
+  dex_await (
+      dex_scheduler_spawn (
+          dex_scheduler_get_default (),
+          shuk_get_dex_stack_size (),
+          (DexFiberFunc) enumerate_disk_entries_fiber,
+          shuk_track_weak (self),
+          shuk_weak_release),
+      NULL);
 
   flathub_cache_file = fiber_dup_flathub_cache_file (&flathub_cache, &local_error);
   if (flathub_cache_file != NULL)
@@ -1062,6 +1023,98 @@ init_fiber (GWeakRef *wr)
       g_warning ("Unable to ensure cache directory: %s", local_error->message);
       g_clear_error (&local_error);
     }
+
+  return dex_future_new_true ();
+}
+
+static DexFuture *
+enumerate_disk_entries_fiber (GWeakRef *wr)
+{
+  g_autoptr (ShukApplication) self      = NULL;
+  g_autoptr (GError)         local_error = NULL;
+  g_autoptr (GHashTable)     cached_set  = NULL;
+  GHashTableIter             iter        = { 0 };
+  g_autoptr (GPtrArray)      entries     = NULL;
+
+  shuk_weak_get_or_return_reject (self, wr);
+
+  cached_set = dex_await_boxed (
+      shuk_entry_cache_manager_enumerate_disk (self->cache),
+      &local_error);
+  if (cached_set == NULL)
+    {
+      g_warning ("Unable to enumerate cached entries: %s", local_error->message);
+      return dex_future_new_for_error (g_steal_pointer (&local_error));
+    }
+
+  g_hash_table_iter_init (&iter, cached_set);
+
+  entries = g_ptr_array_new_with_free_func (g_object_unref);
+
+  /* Backport of upstream bazaar commit 6362c91 (PR #1621):
+     enumerate cached entries in batches instead of queueing one
+     future per installed entry at once. */
+  for (;;)
+    {
+      g_autoptr (GPtrArray) batch = NULL;
+      char                 *checksum = NULL;
+
+      batch = g_ptr_array_new_with_free_func (dex_unref);
+
+      while (batch->len < CACHE_ENUM_BATCH_SIZE &&
+             g_hash_table_iter_next (&iter, (gpointer *) &checksum, NULL))
+        g_ptr_array_add (
+            batch,
+            shuk_entry_cache_manager_get_by_checksum (
+                self->cache, checksum));
+
+      if (batch->len > 0)
+        dex_await (dex_future_allv (
+                       (DexFuture *const *) batch->pdata,
+                       batch->len),
+                   NULL);
+
+      for (guint i = 0; i < batch->len; i++)
+        {
+          DexFuture    *future = NULL;
+          const GValue *value  = NULL;
+
+          future = g_ptr_array_index (batch, i);
+          value  = dex_future_get_value (future, &local_error);
+          if (value != NULL)
+            g_ptr_array_add (entries, g_value_dup_object (value));
+          else
+            {
+              g_warning ("Unable to retrieve cached entry: %s", local_error->message);
+              g_clear_error (&local_error);
+            }
+        }
+
+      if (batch->len < CACHE_ENUM_BATCH_SIZE)
+        break;
+    }
+
+  g_ptr_array_sort_values_with_data (
+      entries, (GCompareDataFunc) cmp_entry, NULL);
+  for (guint i = 0; i < entries->len; i++)
+    {
+      ShukEntry *entry = NULL;
+
+      entry = g_ptr_array_index (entries, i);
+      fiber_replace_entry (self, entry);
+    }
+
+  /* The GHashTableIter above does not own a reference to cached_set;
+     keep the table alive until iteration is done (upstream 6362c91
+     keeps it in a g_autoptr for the whole function). */
+  g_clear_pointer (&cached_set, g_hash_table_unref);
+
+  gtk_filter_changed (GTK_FILTER (self->group_filter), GTK_FILTER_CHANGE_LESS_STRICT);
+  gtk_filter_changed (GTK_FILTER (self->appid_filter), GTK_FILTER_CHANGE_LESS_STRICT);
+
+  shuk_state_info_set_background_task_label (self->state, _ ("Checking for updates..."));
+  fiber_check_for_updates (self);
+  finish_with_background_task_label (self);
 
   return dex_future_new_true ();
 }
@@ -1599,8 +1652,35 @@ backend_sync_finally (DexFuture *future,
 
   shuk_weak_get_or_return_reject (self, wr);
 
+  /* Backport of upstream bazaar commit b9a7650 (PR #1438): once the
+     refresh worker subprocess finishes, revive the UI state from the
+     on-disk cache it just wrote. */
+  if (dex_future_is_resolved (future))
+    return dex_scheduler_spawn (
+        dex_scheduler_get_default (),
+        shuk_get_dex_stack_size (),
+        (DexFiberFunc) enumerate_disk_entries_fiber,
+        shuk_track_weak (self),
+        shuk_weak_release);
+  else
+    return dex_ref (future);
+}
+
+static DexFuture *
+sync_finally (DexFuture *future,
+              GWeakRef  *wr)
+{
+  g_autoptr (ShukApplication) self = NULL;
+
+  shuk_weak_get_or_return_reject (self, wr);
+
+  /* Backport of upstream bazaar commit b9a7650 (PR #1438): moved out
+     of backend_sync_finally so state is only updated once the whole
+     sync (worker + cache revival + flathub) is done. */
   shuk_state_info_set_online (self->state, dex_future_is_resolved (future));
   shuk_state_info_set_syncing (self->state, FALSE);
+  shuk_state_info_set_busy (self->state, FALSE);
+  shuk_state_info_set_background_task_label (self->state, NULL);
 
   return dex_future_new_true ();
 }
@@ -1719,14 +1799,27 @@ fiber_replace_entry (ShukApplication *self,
   if (shuk_entry_is_of_kinds (entry, SHUK_ENTRY_KIND_APPLICATION))
     {
       ShukEntryGroup *group        = NULL;
-      const char   *runtime_name = NULL;
-      ShukEntry      *eol_runtime  = NULL;
+      const char     *runtime_name = NULL;
+      g_autoptr (ShukEntry) eol_runtime = NULL;
 
       group = g_hash_table_lookup (self->ids_to_groups, id);
 
+      /* Backport of upstream bazaar commit b9a7650 (PR #1438): the
+         eol_runtimes map holds checksums, resolved from the cache on
+         demand, so EOL runtime entries do not linger as raw objects. */
       runtime_name = shuk_flatpak_entry_get_application_runtime (SHUK_FLATPAK_ENTRY (entry));
       if (runtime_name != NULL)
-        eol_runtime = g_hash_table_lookup (self->eol_runtimes, runtime_name);
+        {
+          char *runtime_checksum = NULL;
+
+          runtime_checksum = g_hash_table_lookup (self->eol_runtimes, runtime_name);
+          if (runtime_checksum != NULL)
+            eol_runtime = dex_await_object (
+                shuk_entry_cache_manager_get_by_checksum (
+                    self->cache,
+                    runtime_checksum),
+                NULL);
+        }
 
       if (group != NULL)
         {
@@ -1752,9 +1845,6 @@ fiber_replace_entry (ShukApplication *self,
                 self->installed_apps, new_group,
                 (GCompareDataFunc) cmp_group, NULL);
         }
-
-      if (eol_runtime != NULL)
-        g_hash_table_remove (self->eol_runtimes, runtime_name);
     }
 
   if (flatpak_id != NULL &&
@@ -1772,8 +1862,10 @@ fiber_replace_entry (ShukApplication *self,
           g_hash_table_replace (
               self->eol_runtimes,
               g_steal_pointer (&stripped),
-              g_object_ref (entry));
+              g_strdup (unique_id_checksum));
         }
+      else
+        g_hash_table_remove (self->eol_runtimes, flatpak_id + strlen ("runtime/"));
     }
 
   if (shuk_entry_is_of_kinds (entry, SHUK_ENTRY_KIND_ADDON))
@@ -2539,7 +2631,7 @@ init_service_struct (ShukApplication *self,
   self->ids_to_groups  = g_hash_table_new_full (
       g_str_hash, g_str_equal, g_free, g_object_unref);
   self->eol_runtimes = g_hash_table_new_full (
-      g_str_hash, g_str_equal, g_free, g_object_unref);
+      g_str_hash, g_str_equal, g_free, g_free);
   self->sys_name_to_addons = g_hash_table_new_full (
       g_str_hash, g_str_equal, g_free, (GDestroyNotify) g_ptr_array_unref);
   self->usr_name_to_addons = g_hash_table_new_full (
@@ -2955,12 +3047,31 @@ validate_group_for_ui (ShukApplication *self,
 static DexFuture *
 make_sync_future (ShukApplication *self)
 {
-  g_autoptr (DexFuture) backend_future = NULL;
-  g_autoptr (DexFuture) flathub_future = NULL;
-  g_autoptr (DexFuture) ret_future     = NULL;
+  g_autoptr (GError) local_error         = NULL;
+  g_autoptr (GSubprocess) refresh_worker = NULL;
+  g_autoptr (DexFuture) backend_future   = NULL;
+  g_autoptr (DexFuture) flathub_future   = NULL;
+  g_autoptr (DexFuture) ret_future       = NULL;
 
   shuk_state_info_set_syncing (self->state, TRUE);
-  backend_future = shuk_backend_retrieve_remote_entries (SHUK_BACKEND (self->flatpak), NULL);
+  finish_with_background_task_label (self);
+
+  /* Backport of upstream bazaar commits b9a7650 (PR #1438) and
+     617da43: pull remote repo content in a subprocess of the main
+     binary so the libxmlb-heavy allocations of a refresh are reaped
+     when the worker exits. */
+  refresh_worker = g_subprocess_new (
+      G_SUBPROCESS_FLAGS_NONE,
+      &local_error,
+      SHUK_BIN_NAME,
+      REFRESH_WORKER_CLI_OPTION,
+      NULL);
+  if (refresh_worker == NULL)
+    g_critical ("FATAL!!! The refresh worker could not be spawned: %s",
+                local_error->message);
+  g_assert (refresh_worker != NULL);
+
+  backend_future = dex_subprocess_wait_check (refresh_worker);
   backend_future = dex_future_finally (
       backend_future,
       (DexFutureCallback) backend_sync_finally,
@@ -2978,5 +3089,27 @@ make_sync_future (ShukApplication *self)
       dex_ref (backend_future),
       dex_ref (flathub_future),
       NULL);
+  ret_future = dex_future_finally (
+      ret_future,
+      (DexFutureCallback) sync_finally,
+      shuk_track_weak (self), shuk_weak_release);
   return g_steal_pointer (&ret_future);
+}
+
+static void
+finish_with_background_task_label (ShukApplication *self)
+{
+  if (self->n_notifications_incoming > 0)
+    {
+      g_autofree char *label = NULL;
+
+      label = g_strdup_printf (_ ("Receiving %d entries..."), self->n_notifications_incoming);
+      shuk_state_info_set_background_task_label (self->state, label);
+    }
+  else if (shuk_state_info_get_syncing (self->state))
+    shuk_state_info_set_background_task_label (self->state, _ ("Refreshing..."));
+  else if (shuk_state_info_get_busy (self->state))
+    shuk_state_info_set_background_task_label (self->state, _ ("Writing to cache..."));
+  else
+    shuk_state_info_set_background_task_label (self->state, NULL);
 }

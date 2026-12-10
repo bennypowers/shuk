@@ -113,6 +113,7 @@ shuk_sources = [
   'shuk-parser.c',
   'shuk-preferences-dialog.c',
   'shuk-progress-bar.c',
+  'shuk-refresh-worker.c',
   'shuk-releases-list.c',
   'shuk-result.c',
   'shuk-rich-app-tile.c',
