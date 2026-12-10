@@ -48,7 +48,7 @@ main (int   argc,
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
   textdomain (GETTEXT_PACKAGE);
 
-  /* Init Bazaar GTK Extensions */
+  /* Init Shuk GTK Extensions (bge) */
   bge_init();
 
   if (argc > 1 && g_strcmp0 (argv[1], REFRESH_WORKER_CLI_OPTION) == 0)

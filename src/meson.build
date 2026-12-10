@@ -152,7 +152,7 @@ shuk_sources = [
 ]
 
 shuk_deps = [
-  # Bazaar GTK Extensions; see ../bge/
+  # Shuk GTK Extensions (bge); see ../bge/
   bge_dep,
 
   math,

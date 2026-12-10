@@ -57,7 +57,7 @@ install_headers(
 
 pkg = import('pkgconfig')
 pkg.generate(
-  description: 'Bazaar GTK Extensions',
+  description: 'Shuk GTK Extensions',
     libraries: bge_lib,
          name: 'libbge',
      filebase: 'bge',

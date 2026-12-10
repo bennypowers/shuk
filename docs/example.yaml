@@ -12,7 +12,7 @@ rows:
       light-color: "linear-gradient(135deg, #2b1f3d 0%, #778cf7 100%)" # Can also be a type of gradient
       # light-color: "url('file:///var/home/xander/Downloads/Conservation-Quest-at-Windsor-Great-Park-3.jpg') center / cover no-repeat" # Even an image should be possible
   - section:
-      title: "Welcome to Bazaar"
+      title: "Welcome to Shuk"
       subtitle:
         string: | # Basic markdown is supported here.
           Discover apps you'll love. Here's one to get you started: [GNOME Calculator](appstream://org.gnome.Calculator).
@@ -61,7 +61,7 @@ rows:
       disable-auto-rotate: true
       appids:
         list:
-          - io.github.kolunmi.Bazaar
+          - org.gnome.Fractal
           - be.alexandervanhee.gradia
   - section:
       title: "Web Browsers"
