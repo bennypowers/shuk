@@ -269,7 +269,7 @@ template $ShukWindow: Adw.ApplicationWindow {
                         Adw.ViewStackPage {
                           name: "browse";
                           title: _("Curated");
-                          icon-name: "starred-symbolic";
+                          icon-name: "star-outline-rounded-symbolic";
                           visible: bind template.state as <$ShukStateInfo>.curated-provider as <$ShukContentProvider>.has-inputs;
 
                           child: $ShukCuratedView browse {

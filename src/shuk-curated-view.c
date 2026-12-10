@@ -148,6 +148,26 @@ browse_flathub_cb (ShukCuratedView *self,
 }
 
 static void
+bind_cb (ShukCuratedView     *self,
+         ShukDynamicListView  *widget,
+         GObject            *object,
+         ShukDynamicListView  *list_view)
+{
+  shuk_dynamic_list_view_set_noscroll_kind (widget, SHUK_DYNAMIC_LIST_VIEW_KIND_VBOX);
+  shuk_dynamic_list_view_set_child_type (widget, "ShukRowView");
+  shuk_dynamic_list_view_set_child_prop (widget, "row");
+}
+
+static void
+unbind_cb (ShukCuratedView     *self,
+           ShukDynamicListView  *widget,
+           GObject            *object,
+           ShukDynamicListView  *list_view)
+{
+  shuk_dynamic_list_view_set_model (widget, NULL);
+}
+
+static void
 shuk_curated_view_class_init (ShukCuratedViewClass *klass)
 {
   GObjectClass   *object_class = G_OBJECT_CLASS (klass);
@@ -214,6 +234,8 @@ shuk_curated_view_class_init (ShukCuratedViewClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/shuk-curated-view.ui");
   gtk_widget_class_bind_template_child (widget_class, ShukCuratedView, stack);
   gtk_widget_class_bind_template_callback (widget_class, browse_flathub_cb);
+  gtk_widget_class_bind_template_callback (widget_class, bind_cb);
+  gtk_widget_class_bind_template_callback (widget_class, unbind_cb);
 }
 
 static void
