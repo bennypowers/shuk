@@ -39,7 +39,7 @@ rows:
           - org.gnome.Logs
   - articles:
       aspect-ratio: 1.777 # aspect ratio of the thumbnails, per articles section
-      uri: https://usebazaar.org/curated/articles.yaml # Can be used as a feed.
+      # uri: https://usebazaar.org/curated/articles.yaml # Upstream Bazaar feed; commented out so the fork's dev builds use the offline list below.
       list: # Used only if URI fails, or is not given.
         - title: "Introducing GNOME 50, “Tokyo”" # Also used as the title on the article page
           subtitle: "First Half of 2026"
