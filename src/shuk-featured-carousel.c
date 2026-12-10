@@ -33,10 +33,11 @@ struct _ShukFeaturedCarousel
   GtkBox parent_instance;
 
   GListModel *model;
-  gboolean    is_aotd;
+  gboolean    auto_rotate;
 
-  guint   rotation_timer_source;
-  GTimer *time_since_manual_rotate;
+  guint    rotation_timer_source;
+  GTimer  *time_since_manual_rotate;
+  gboolean has_focus;
 
   BgeCarousel        *carousel;
   GtkSingleSelection *selection;
@@ -50,7 +51,7 @@ enum
 {
   PROP_0,
   PROP_MODEL,
-  PROP_IS_AOTD,
+  PROP_AUTO_ROTATE,
   LAST_PROP
 };
 
@@ -69,11 +70,92 @@ static guint signals[LAST_SIGNAL] = {
 };
 
 static void
+update_buttons_for_tile (ShukFeaturedCarousel *self)
+{
+  GtkWidget  *child      = NULL;
+  const char *class_name = NULL;
+  guint       index      = 0;
+
+  index = gtk_single_selection_get_selected (self->selection);
+  child = bge_carousel_get_nth_page (self->carousel, index);
+  if (child == NULL)
+    return;
+
+  class_name = gtk_widget_has_css_class (child, "flathub-lotion")
+                   ? "flathub-lotion"
+                   : "flathub-gunmetal";
+
+  gtk_widget_remove_css_class (GTK_WIDGET (self->next_button), "flathub-lotion");
+  gtk_widget_remove_css_class (GTK_WIDGET (self->next_button), "flathub-gunmetal");
+  gtk_widget_remove_css_class (GTK_WIDGET (self->previous_button), "flathub-lotion");
+  gtk_widget_remove_css_class (GTK_WIDGET (self->previous_button), "flathub-gunmetal");
+  gtk_widget_add_css_class (GTK_WIDGET (self->next_button), class_name);
+  gtk_widget_add_css_class (GTK_WIDGET (self->previous_button), class_name);
+}
+
+static void
+on_style_changed (AdwStyleManager    *style_manager,
+                  GParamSpec         *pspec,
+                  ShukFeaturedCarousel *self)
+{
+  g_idle_add_once ((GSourceOnceFunc) update_buttons_for_tile, self);
+}
+
+static void
+announce_selected_entry (ShukFeaturedCarousel *self)
+{
+  guint index                    = 0;
+  g_autoptr (ShukEntryGroup) group = NULL;
+  const char      *title         = NULL;
+  const char      *description   = NULL;
+  g_autofree char *message       = NULL;
+
+  index = gtk_single_selection_get_selected (self->selection);
+
+  group = g_list_model_get_item (G_LIST_MODEL (self->selection), index);
+
+  if (group == NULL)
+    return;
+
+  title       = shuk_entry_group_get_title (group);
+  description = shuk_entry_group_get_description (group);
+
+  message = g_strdup_printf ("%s. %s",
+                             title != NULL ? title : "",
+                             description != NULL ? description : "");
+
+  gtk_accessible_announce (GTK_ACCESSIBLE (self), message,
+                           GTK_ACCESSIBLE_ANNOUNCEMENT_PRIORITY_MEDIUM);
+}
+
+static void
+carousel_focus_cb (BgeCarousel        *self,
+                   GParamSpec         *pspec,
+                   ShukFeaturedCarousel *carousel)
+{
+  if (gtk_widget_has_focus (GTK_WIDGET (self)))
+    announce_selected_entry (carousel);
+}
+
+static void
+on_focus_enter_cb (ShukFeaturedCarousel *self)
+{
+  self->has_focus = TRUE;
+}
+
+static void
+on_focus_leave_cb (ShukFeaturedCarousel *self)
+{
+  self->has_focus = FALSE;
+}
+
+static void
 on_notify_selected (ShukFeaturedCarousel *self,
                     GParamSpec         *pspec,
                     GtkSingleSelection *selection)
 {
   g_timer_start (self->time_since_manual_rotate);
+  update_buttons_for_tile (self);
 }
 
 static void
@@ -106,6 +188,11 @@ show_relative_page (ShukFeaturedCarousel *self,
   g_signal_handlers_block_by_func (self->selection, on_notify_selected, self);
   gtk_single_selection_set_selected (self->selection, new_page);
   g_signal_handlers_unblock_by_func (self->selection, on_notify_selected, self);
+
+  if (self->has_focus)
+    announce_selected_entry (self);
+
+  update_buttons_for_tile (self);
 }
 
 static gboolean
@@ -113,6 +200,12 @@ rotate_cb (gpointer user_data)
 {
   ShukFeaturedCarousel *self    = SHUK_FEATURED_CAROUSEL (user_data);
   double              elapsed = 0.0;
+
+  if (!self->auto_rotate)
+    return G_SOURCE_CONTINUE;
+
+  if (self->has_focus)
+    return G_SOURCE_CONTINUE;
 
   elapsed = g_timer_elapsed (self->time_since_manual_rotate, NULL);
   if (elapsed > MANUAL_ROTATE_RECOVER_TIME)
@@ -158,7 +251,7 @@ key_pressed_cb (GtkEventControllerKey *controller,
                 guint                  keyval,
                 guint                  keycode,
                 GdkModifierType        state,
-                ShukFeaturedCarousel  *self)
+                ShukFeaturedCarousel    *self)
 {
   if (gtk_widget_is_visible (GTK_WIDGET (self->previous_button)) &&
       gtk_widget_is_sensitive (GTK_WIDGET (self->previous_button)) &&
@@ -178,6 +271,27 @@ key_pressed_cb (GtkEventControllerKey *controller,
       return GDK_EVENT_STOP;
     }
 
+  switch (keyval)
+    {
+    case GDK_KEY_Return:
+    case GDK_KEY_KP_Enter:
+    case GDK_KEY_ISO_Enter:
+    case GDK_KEY_space:
+    case GDK_KEY_KP_Space:
+      {
+        GtkWidget *tile = NULL;
+
+        tile = bge_carousel_get_nth_page (self->carousel, gtk_single_selection_get_selected (self->selection));
+
+        if (tile != NULL)
+          g_signal_emit_by_name (tile, "clicked");
+
+        return GDK_EVENT_STOP;
+      }
+    default:
+      break;
+    }
+
   return GDK_EVENT_PROPAGATE;
 }
 
@@ -185,6 +299,9 @@ static void
 shuk_featured_carousel_dispose (GObject *object)
 {
   ShukFeaturedCarousel *self = SHUK_FEATURED_CAROUSEL (object);
+
+  g_signal_handlers_disconnect_by_func (adw_style_manager_get_default (),
+                                        on_style_changed, self);
 
   g_clear_handle_id (&self->rotation_timer_source, g_source_remove);
   g_clear_pointer (&self->time_since_manual_rotate, g_timer_destroy);
@@ -209,8 +326,8 @@ shuk_featured_carousel_get_property (GObject    *object,
     case PROP_MODEL:
       g_value_set_object (value, shuk_featured_carousel_get_model (self));
       break;
-    case PROP_IS_AOTD:
-      g_value_set_boolean (value, shuk_featured_carousel_get_is_aotd (self));
+    case PROP_AUTO_ROTATE:
+      g_value_set_boolean (value, self->auto_rotate);
       break;
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -233,8 +350,8 @@ shuk_featured_carousel_set_property (GObject      *object,
     case PROP_MODEL:
       shuk_featured_carousel_set_model (self, g_value_get_object (value));
       break;
-    case PROP_IS_AOTD:
-      shuk_featured_carousel_set_is_aotd (self, g_value_get_boolean (value));
+    case PROP_AUTO_ROTATE:
+      self->auto_rotate = g_value_get_boolean (value);
       break;
     default:
       G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
@@ -250,8 +367,6 @@ on_create_widget (ShukFeaturedCarousel *self,
   ShukFeaturedTile *tile = NULL;
 
   tile = shuk_featured_tile_new (group);
-
-  g_object_bind_property (self, "is-aotd", tile, "is-aotd", G_BINDING_SYNC_CREATE);
 
   gtk_widget_set_hexpand (GTK_WIDGET (tile), TRUE);
   gtk_widget_set_vexpand (GTK_WIDGET (tile), TRUE);
@@ -289,9 +404,9 @@ shuk_featured_carousel_class_init (ShukFeaturedCarouselClass *klass)
                            G_TYPE_LIST_MODEL,
                            G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
 
-  props[PROP_IS_AOTD] =
-      g_param_spec_boolean ("is-aotd", NULL, NULL,
-                            FALSE,
+  props[PROP_AUTO_ROTATE] =
+      g_param_spec_boolean ("auto-rotate", NULL, NULL,
+                            TRUE,
                             G_PARAM_READWRITE | G_PARAM_EXPLICIT_NOTIFY | G_PARAM_STATIC_STRINGS);
 
   g_object_class_install_properties (object_class, LAST_PROP, props);
@@ -317,6 +432,9 @@ shuk_featured_carousel_class_init (ShukFeaturedCarouselClass *klass)
   gtk_widget_class_bind_template_callback (widget_class, on_notify_selected);
   gtk_widget_class_bind_template_callback (widget_class, next_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, previous_button_clicked_cb);
+  gtk_widget_class_bind_template_callback (widget_class, carousel_focus_cb);
+  gtk_widget_class_bind_template_callback (widget_class, on_focus_enter_cb);
+  gtk_widget_class_bind_template_callback (widget_class, on_focus_leave_cb);
   gtk_widget_class_bind_template_callback (widget_class, key_pressed_cb);
 }
 
@@ -324,11 +442,15 @@ static void
 shuk_featured_carousel_init (ShukFeaturedCarousel *self)
 {
   gtk_widget_init_template (GTK_WIDGET (self));
+  self->auto_rotate = TRUE;
 
   self->rotation_timer_source = g_timeout_add_seconds (
       FEATURED_ROTATE_TIME,
       rotate_cb, self);
   self->time_since_manual_rotate = g_timer_new ();
+
+  g_signal_connect (adw_style_manager_get_default (), "notify::dark",
+                    G_CALLBACK (on_style_changed), self);
 }
 
 ShukFeaturedCarousel *
@@ -361,23 +483,3 @@ shuk_featured_carousel_set_model (ShukFeaturedCarousel *self,
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_MODEL]);
 }
 
-gboolean
-shuk_featured_carousel_get_is_aotd (ShukFeaturedCarousel *self)
-{
-  g_return_val_if_fail (SHUK_IS_FEATURED_CAROUSEL (self), FALSE);
-  return self->is_aotd;
-}
-
-void
-shuk_featured_carousel_set_is_aotd (ShukFeaturedCarousel *self,
-                                  gboolean            is_aotd)
-{
-  g_return_if_fail (SHUK_IS_FEATURED_CAROUSEL (self));
-
-  if (self->is_aotd == is_aotd)
-    return;
-
-  self->is_aotd = is_aotd;
-
-  g_object_notify_by_pspec (G_OBJECT (self), props[PROP_IS_AOTD]);
-}

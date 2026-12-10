@@ -36,9 +36,4 @@ ShukEntryGroup *shuk_featured_tile_get_group (ShukFeaturedTile *self);
 void shuk_featured_tile_set_group (ShukFeaturedTile *self,
                                  ShukEntryGroup   *group);
 
-gboolean shuk_featured_tile_get_is_aotd (ShukFeaturedTile *self);
-
-void shuk_featured_tile_set_is_aotd (ShukFeaturedTile *self,
-                                   gboolean        is_aotd);
-
 G_END_DECLS
