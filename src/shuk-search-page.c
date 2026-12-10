@@ -664,14 +664,16 @@ search_query_then (DexFuture *future,
                    GWeakRef  *wr)
 {
   g_autoptr (ShukSearchPage) self = NULL;
-  GPtrArray  *results             = NULL;
-  guint       old_length          = 0;
-  const char *page_name           = NULL;
+  GPtrArray    *results             = NULL;
+  guint        old_length          = 0;
+  const char  *page_name           = NULL;
+  const char  *search_text         = NULL;
 
   shuk_weak_get_or_return_reject (self, wr);
 
-  results    = g_value_get_boxed (dex_future_get_value (future, NULL));
-  old_length = g_list_model_get_n_items (G_LIST_MODEL (self->search_model));
+  results     = g_value_get_boxed (dex_future_get_value (future, NULL));
+  old_length  = g_list_model_get_n_items (G_LIST_MODEL (self->search_model));
+  search_text = gtk_editable_get_text (GTK_EDITABLE (self->search_bar));
 
   g_list_store_splice (
       self->search_model,
@@ -686,8 +688,22 @@ search_query_then (DexFuture *future,
     }
   else
     {
-      const char *search_text = gtk_editable_get_text (GTK_EDITABLE (self->search_bar));
-      page_name               = (search_text && *search_text) ? "no-results" : "empty";
+      page_name = (search_text && *search_text) ? "no-results" : "empty";
+    }
+
+  if (search_text != NULL && *search_text != '\0')
+    {
+      g_autofree char *message = NULL;
+
+      message = results->len == 0
+        ? g_strdup (_("No applications found"))
+        : g_strdup_printf (ngettext ("One application found",
+                                     "%u applications found",
+                                     results->len),
+                           results->len);
+
+      gtk_accessible_announce (GTK_ACCESSIBLE (self), message,
+                               GTK_ACCESSIBLE_ANNOUNCEMENT_PRIORITY_MEDIUM);
     }
 
   gtk_stack_set_visible_child_name (self->search_stack, page_name);
