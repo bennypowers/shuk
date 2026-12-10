@@ -1205,9 +1205,11 @@ respond_to_flatpak_fiber (RespondToFlatpakData *data)
         case SHUK_BACKEND_NOTIFICATION_KIND_REMOVE_DONE:
           {
             const char *unique_id     = NULL;
+            gboolean    was_rebased   = FALSE;
             g_autoptr (ShukEntry) entry = NULL;
 
-            unique_id = shuk_backend_notification_get_unique_id (notif);
+            unique_id   = shuk_backend_notification_get_unique_id (notif);
+            was_rebased = shuk_backend_notification_get_was_rebased (notif);
             entry     = dex_await_object (
                 shuk_entry_cache_manager_get (self->cache, unique_id),
                 &local_error);
@@ -1249,6 +1251,10 @@ respond_to_flatpak_fiber (RespondToFlatpakData *data)
                 break;
               case SHUK_BACKEND_NOTIFICATION_KIND_REMOVE_DONE:
                 {
+                  /* Backport of upstream bazaar commit 02bca1f (PR #1761):
+                     an EOL rebase uninstalls the old ref, so also drop the
+                     group from the installed list even when other refs of
+                     the group are still removable. */
                   shuk_entry_set_installed (entry, FALSE);
                   g_hash_table_remove (self->installed_set, unique_id);
 
@@ -1257,7 +1263,8 @@ respond_to_flatpak_fiber (RespondToFlatpakData *data)
                       ShukEntryGroup *group = NULL;
 
                       group = g_hash_table_lookup (self->ids_to_groups, shuk_entry_get_id (entry));
-                      if (group != NULL && !shuk_entry_group_get_removable (group))
+                      if (group != NULL &&
+                          (was_rebased || !shuk_entry_group_get_removable (group)))
                         {
                           gboolean found    = FALSE;
                           guint    position = 0;

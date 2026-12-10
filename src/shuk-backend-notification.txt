@@ -13,3 +13,4 @@ property=error char G_TYPE_STRING string
 property=n_incoming int G_TYPE_INT int
 property=entry ShukEntry SHUK_TYPE_ENTRY object
 property=unique_id char G_TYPE_STRING string
+property=was_rebased gboolean G_TYPE_BOOLEAN boolean

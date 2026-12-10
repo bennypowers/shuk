@@ -167,6 +167,7 @@ SHUK_DEFINE_DATA (
       GPtrArray    *send_futures;
       GHashTable   *ref_to_entry_hash;
       GHashTable   *op_to_progress_hash;
+      GHashTable   *rebased_refs;
       guint         unidentified_op_cnt;
     },
     SHUK_RELEASE_DATA (self, shuk_weak_release);
@@ -178,7 +179,8 @@ SHUK_DEFINE_DATA (
     SHUK_RELEASE_DATA (channel, dex_unref);
     SHUK_RELEASE_DATA (send_futures, g_ptr_array_unref);
     SHUK_RELEASE_DATA (ref_to_entry_hash, g_hash_table_unref);
-    SHUK_RELEASE_DATA (op_to_progress_hash, g_hash_table_unref));
+    SHUK_RELEASE_DATA (op_to_progress_hash, g_hash_table_unref)
+    SHUK_RELEASE_DATA (rebased_refs, g_hash_table_unref));
 static DexFuture *
 transaction_fiber (TransactionData *data);
 
@@ -507,6 +509,7 @@ shuk_flatpak_instance_schedule_transaction (ShukBackend    *backend,
   data->send_futures        = g_ptr_array_new_with_free_func (dex_unref);
   data->ref_to_entry_hash   = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, g_object_unref);
   data->op_to_progress_hash = g_hash_table_new_full (g_direct_hash, g_direct_equal, g_object_unref, NULL);
+  data->rebased_refs        = g_hash_table_new_full (g_str_hash, g_str_equal, g_free, NULL);
   g_mutex_init (&data->mutex);
 
   return dex_scheduler_spawn (
@@ -1572,10 +1575,14 @@ transaction_fiber (TransactionData *data)
 
       for (guint i = 0; i < updates->len; i++)
         {
-          ShukFlatpakEntry  *entry   = NULL;
-          FlatpakRef      *ref     = NULL;
-          gboolean         is_user = FALSE;
-          g_autofree char *ref_fmt = NULL;
+          ShukFlatpakEntry      *entry        = NULL;
+          FlatpakRef            *ref          = NULL;
+          gboolean               is_user      = FALSE;
+          g_autofree char       *ref_fmt      = NULL;
+          FlatpakInstallation   *installation = NULL;
+          g_autoptr (FlatpakInstalledRef) iref = NULL;
+          const char            *eol_rebase   = NULL;
+          FlatpakTransaction    *target_transaction = NULL;
 
           entry   = g_ptr_array_index (updates, i);
           ref     = shuk_flatpak_entry_get_ref (entry);
@@ -1615,17 +1622,53 @@ transaction_fiber (TransactionData *data)
                   local_error->message);
             }
 
-          /* Put updates in one transaction to prevent dependency
-             race-conditions, since the update list is most likely coming from
-             this instance */
-          result = flatpak_transaction_add_update (
-              is_user
-                  ? user_transaction
-                  : sys_transaction,
-              ref_fmt,
-              NULL,
-              NULL,
-              &local_error);
+          /* Backport of upstream bazaar commit 02bca1f (PR #1761): handle
+             EOL-rebasing as a special case of updates, like GS does. */
+          installation = is_user ? self->user : self->system;
+          target_transaction = is_user ? user_transaction : sys_transaction;
+
+          iref = flatpak_installation_get_installed_ref (
+              installation,
+              flatpak_ref_get_kind (ref),
+              flatpak_ref_get_name (ref),
+              flatpak_ref_get_arch (ref),
+              flatpak_ref_get_branch (ref),
+              cancellable,
+              NULL);
+
+          if (iref != NULL)
+            eol_rebase = flatpak_installed_ref_get_eol_rebase (iref);
+
+          if (eol_rebase != NULL)
+            {
+              const char        *origin               = NULL;
+              static const char *empty_previous_ids[] = { NULL };
+
+              origin = flatpak_installed_ref_get_origin (iref);
+
+              g_debug ("%s is end-of-life, rebasing to %s instead of updating",
+                       ref_fmt, eol_rebase);
+              g_hash_table_add (data->rebased_refs, g_strdup (ref_fmt));
+
+#if FLATPAK_CHECK_VERSION(1, 15, 6)
+              result = flatpak_transaction_add_rebase_and_uninstall (
+                  target_transaction, origin, eol_rebase, ref_fmt,
+                  NULL, empty_previous_ids, &local_error);
+#else
+              result = flatpak_transaction_add_rebase (
+                           target_transaction, origin, eol_rebase,
+                           NULL, NULL, &local_error) &&
+                       flatpak_transaction_add_uninstall (
+                           target_transaction, ref_fmt, &local_error);
+#endif
+            }
+          else
+            result = flatpak_transaction_add_update (
+                target_transaction,
+                ref_fmt,
+                NULL,
+                NULL,
+                &local_error);
           if (!result)
             {
               dex_channel_close_send (channel);
@@ -1879,6 +1922,7 @@ transaction_operation_done (FlatpakTransaction          *transaction,
   const char                     *origin            = NULL;
   const char                     *ref               = NULL;
   gboolean                        is_user           = FALSE;
+  gboolean                        was_rebased       = FALSE;
   g_autofree char                *unique_id         = NULL;
   g_autoptr (ShukBackendNotification) notif           = NULL;
 
@@ -1924,10 +1968,12 @@ transaction_operation_done (FlatpakTransaction          *transaction,
   ref       = flatpak_transaction_operation_get_ref (operation);
   is_user   = flatpak_transaction_get_installation (transaction) == self->user;
   unique_id = shuk_flatpak_ref_parts_format_unique (origin, ref, is_user);
+  was_rebased = g_hash_table_contains (data->rebased_refs, ref);
 
   notif = shuk_backend_notification_new ();
   shuk_backend_notification_set_kind (notif, notif_kind);
   shuk_backend_notification_set_unique_id (notif, unique_id);
+  shuk_backend_notification_set_was_rebased (notif, was_rebased);
   send_notif_all (self, notif, TRUE);
 }
 
