@@ -888,6 +888,15 @@ load_local_ref_fiber (LoadLocalRefData *data)
       return dex_future_new_take_string (g_steal_pointer (&name));
     }
 
+  /* Backport of upstream bazaar commit b868b85a (PR #1317): a random http
+     URI reaches here with path == NULL and crashes flatpak_bundle_ref_new. */
+  if (path == NULL)
+    return dex_future_new_reject (
+        SHUK_FLATPAK_ERROR,
+        SHUK_FLATPAK_ERROR_IO_MISBEHAVIOR,
+        "Cannot load '%s' as a flatpak bundle: URI is not a local file",
+        uri);
+
   bref = flatpak_bundle_ref_new (file, &local_error);
   if (bref == NULL)
     return dex_future_new_reject (
