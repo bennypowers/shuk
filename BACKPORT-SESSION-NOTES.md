@@ -143,3 +143,14 @@ Skipped, with reasons:
 - Manifest carries `separate-locales: false` (flatpak-builder locale-migration
   EXDEV workaround, needed on 1.4.10 AND 1.4.12 on btrfs).
 - `BACKPORT-SESSION-NOTES.md` intentionally untracked.
+## Addendum (post-parallel-session)
+
+The daemon+auto-updater cluster and the curated rework (incl. bge/ port) were
+landed by a parallel session (commits 20f7c05..f910589), superseding
+PLAN-daemon-autoupdater.md and PLAN-curated-rework.md — both are done; the
+PLAN files remain only as historical records of the commit chains.
+
+52b7006 ported the remaining branding: "Welcome to Bazaar" -> "Welcome to
+Shuk" in docs/example.yaml (loaded in dev builds), the demo carousel's
+upstream appid, and stale "Bazaar GTK Extensions" comments/pkg-config
+description. Attribution strings kept deliberately.
