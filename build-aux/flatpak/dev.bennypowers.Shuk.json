@@ -4,6 +4,7 @@
   "runtime-version": "49",
   "sdk": "org.gnome.Sdk",
   "command": "shuk",
+  "separate-locales": false,
   "tags": [ "nightly" ],
   "desktop-file-name-suffix": " (Nightly)",
   "finish-args": [
