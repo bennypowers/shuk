@@ -2057,6 +2057,14 @@ fiber_check_for_updates (ShukApplication *self)
         shuk_show_error_for_widget (GTK_WIDGET (window), local_error->message);
     }
 
+  /* Backport of upstream bazaar af74932 (#1807): an in-app update
+     check counts as a successful freshness signal for the stale-update
+     notification in the update worker. */
+  if (update_ids != NULL || local_error == NULL)
+    g_settings_set_int64 (
+        self->settings, "last-update-check",
+        g_get_real_time () / G_USEC_PER_SEC);
+
   shuk_state_info_set_checking_for_updates (self->state, FALSE);
 }
 
