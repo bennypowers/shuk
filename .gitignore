@@ -11,3 +11,5 @@ libassuan
 libxml2
 
 /subprojects/blueprint-compiler
+subprojects/.wraplock
+subprojects/*/
