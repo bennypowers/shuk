@@ -23,6 +23,10 @@
   outline-width: 2px;
 }
 
+.search-box.hide-focus:focus-within {
+  outline-color: transparent;
+}
+
 .rich-screenshot-box {
 	background-color: var(--sidebar-bg-color);
 }

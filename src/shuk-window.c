@@ -32,6 +32,7 @@
 #include "shuk-global-progress.h"
 #include "shuk-installed-page.h"
 #include "shuk-progress-bar.h"
+#include "shuk-search-bar.h"
 #include "shuk-search-page.h"
 #include "shuk-transaction-manager.h"
 #include "shuk-update-dialog.h"
@@ -551,6 +552,7 @@ shuk_window_class_init (ShukWindowClass *klass)
   g_object_class_install_properties (object_class, LAST_PROP, props);
 
   g_type_ensure (SHUK_TYPE_COMET_OVERLAY);
+  g_type_ensure (SHUK_TYPE_SEARCH_BAR);
   g_type_ensure (SHUK_TYPE_SEARCH_PAGE);
   g_type_ensure (SHUK_TYPE_GLOBAL_PROGRESS);
   g_type_ensure (SHUK_TYPE_PROGRESS_BAR);
