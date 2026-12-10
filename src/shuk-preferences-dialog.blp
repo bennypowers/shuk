@@ -11,8 +11,9 @@ template $ShukPreferencesDialog: Adw.PreferencesDialog {
     title: _("Preferences");
     use-underline: true;
 
-    Adw.PreferencesGroup {
+    Adw.PreferencesGroup auto_updates_group {
       title: _("App Updates");
+      visible: bind try {$logical_or($invert_boolean(template.state as <$ShukStateInfo>.main-config as <$ShukMainConfig>.hide-auto-update-options) as <bool>, automatic_updates_check.active), true};
 
       [header-suffix]
       MenuButton {
@@ -60,6 +61,8 @@ template $ShukPreferencesDialog: Adw.PreferencesDialog {
     }
 
     Adw.PreferencesGroup {
+      visible: bind auto_updates_group.visible;
+
       Adw.SwitchRow auto_notif_switch {
         use-underline: true;
         title: _("Automatic Update _Notifications");

@@ -705,7 +705,7 @@ shuk_application_preferences_action (GSimpleAction *action,
   g_assert (SHUK_IS_APPLICATION (self));
 
   window      = gtk_application_get_active_window (GTK_APPLICATION (self));
-  preferences = shuk_preferences_dialog_new (self->settings);
+  preferences = shuk_preferences_dialog_new (self->state);
 
   adw_dialog_present (preferences, GTK_WIDGET (window));
 }

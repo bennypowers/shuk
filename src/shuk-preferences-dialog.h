@@ -22,12 +22,14 @@
 
 #include <adwaita.h>
 
+#include "shuk-state-info.h"
+
 G_BEGIN_DECLS
 
 #define SHUK_TYPE_PREFERENCES_DIALOG (shuk_preferences_dialog_get_type ())
 G_DECLARE_FINAL_TYPE (ShukPreferencesDialog, shuk_preferences_dialog, SHUK, PREFERENCES_DIALOG, AdwPreferencesDialog)
 
 AdwDialog *
-shuk_preferences_dialog_new (GSettings *settings);
+shuk_preferences_dialog_new (ShukStateInfo *state);
 
 G_END_DECLS

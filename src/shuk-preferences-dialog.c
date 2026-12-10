@@ -25,12 +25,14 @@
 #include <libdex.h>
 
 #include "shuk-env.h"
+#include "shuk-template-callbacks.h"
 
 struct _ShukPreferencesDialog
 {
   AdwPreferencesDialog parent_instance;
 
-  GSettings *settings;
+  ShukStateInfo *state;
+  GSettings     *settings;
 
   /* Template widgets */
   GtkCheckButton *automatic_updates_check;
@@ -44,6 +46,16 @@ struct _ShukPreferencesDialog
 };
 
 G_DEFINE_FINAL_TYPE (ShukPreferencesDialog, shuk_preferences_dialog, ADW_TYPE_PREFERENCES_DIALOG)
+
+enum
+{
+  PROP_0,
+
+  PROP_STATE,
+
+  LAST_PROP
+};
+static GParamSpec *props[LAST_PROP] = { 0 };
 
 static void bind_settings (ShukPreferencesDialog *self);
 
@@ -62,6 +74,7 @@ shuk_preferences_dialog_dispose (GObject *object)
 {
   ShukPreferencesDialog *self = SHUK_PREFERENCES_DIALOG (object);
 
+  g_clear_object (&self->state);
   g_clear_object (&self->settings);
 
   G_OBJECT_CLASS (shuk_preferences_dialog_parent_class)->dispose (object);
@@ -171,14 +184,59 @@ auto_updates_toggled_cb (GtkCheckButton      *button,
 }
 
 static void
+shuk_preferences_dialog_get_property (GObject    *object,
+                                      guint       prop_id,
+                                      GValue     *value,
+                                      GParamSpec *pspec)
+{
+  ShukPreferencesDialog *self = SHUK_PREFERENCES_DIALOG (object);
+
+  switch (prop_id)
+    {
+    case PROP_STATE:
+      g_value_set_object (value, self->state);
+      break;
+    default:
+      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+    }
+}
+
+static void
+shuk_preferences_dialog_set_property (GObject      *object,
+                                      guint         prop_id,
+                                      const GValue *value,
+                                      GParamSpec   *pspec)
+{
+  switch (prop_id)
+    {
+    case PROP_STATE:
+    default:
+      G_OBJECT_WARN_INVALID_PROPERTY_ID (object, prop_id, pspec);
+    }
+}
+
+static void
 shuk_preferences_dialog_class_init (ShukPreferencesDialogClass *klass)
 {
   GObjectClass   *object_class = G_OBJECT_CLASS (klass);
   GtkWidgetClass *widget_class = GTK_WIDGET_CLASS (klass);
 
+  object_class->get_property = shuk_preferences_dialog_get_property;
+  object_class->set_property = shuk_preferences_dialog_set_property;
   object_class->dispose = shuk_preferences_dialog_dispose;
 
+  props[PROP_STATE] =
+      g_param_spec_object (
+          "state",
+          NULL, NULL,
+          SHUK_TYPE_STATE_INFO,
+          G_PARAM_READABLE | G_PARAM_STATIC_STRINGS);
+
+  g_object_class_install_properties (object_class, LAST_PROP, props);
+
   gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/shuk-preferences-dialog.ui");
+
+  shuk_widget_class_bind_all_util_callbacks (widget_class);
 
   gtk_widget_class_bind_template_child (widget_class, ShukPreferencesDialog, git_forge_star_counts_switch);
   gtk_widget_class_bind_template_child (widget_class, ShukPreferencesDialog, only_foss_switch);
@@ -198,15 +256,21 @@ shuk_preferences_dialog_init (ShukPreferencesDialog *self)
 }
 
 AdwDialog *
-shuk_preferences_dialog_new (GSettings *settings)
+shuk_preferences_dialog_new (ShukStateInfo *state)
 {
   ShukPreferencesDialog *dialog = NULL;
 
-  g_return_val_if_fail (G_IS_SETTINGS (settings), NULL);
+  g_return_val_if_fail (SHUK_IS_STATE_INFO (state), NULL);
 
-  dialog           = g_object_new (SHUK_TYPE_PREFERENCES_DIALOG, NULL);
-  dialog->settings = g_object_ref (settings);
+  dialog = g_object_new (
+      SHUK_TYPE_PREFERENCES_DIALOG,
+      "state", state,
+      NULL);
+
+  g_object_get (state, "settings", &dialog->settings, NULL);
   bind_settings (dialog);
+
+  g_object_notify_by_pspec (G_OBJECT (dialog), props[PROP_STATE]);
 
   return ADW_DIALOG (dialog);
 }
