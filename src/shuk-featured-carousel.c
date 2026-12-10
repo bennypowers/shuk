@@ -1,4 +1,4 @@
-/* bz-featured-carousel.c
+/* shuk-featured-carousel.c
  *
  * Copyright 2025 Alexander Vanhee
  *
@@ -18,25 +18,30 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-#include "shuk-featured-carousel.h"
-#include "shuk-entry-group.h"
-#include "shuk-featured-tile.h"
+#include <bge.h>
 
-#define FEATURED_ROTATE_TIME 5
+#include "shuk-entry-group.h"
+#include "shuk-featured-carousel.h"
+#include "shuk-featured-tile.h"
+#include "shuk-template-callbacks.h"
+
+#define FEATURED_ROTATE_TIME       5
+#define MANUAL_ROTATE_RECOVER_TIME 7.5
 
 struct _ShukFeaturedCarousel
 {
   GtkBox parent_instance;
 
-  GListModel   *model;
-  gboolean      is_aotd;
-  guint         rotation_timer_id;
-  unsigned long settings_notify_id;
+  GListModel *model;
+  gboolean    is_aotd;
 
-  AdwCarousel              *carousel;
-  GtkButton                *next_button;
-  GtkButton                *previous_button;
-  AdwCarouselIndicatorDots *dots;
+  guint   rotation_timer_source;
+  GTimer *time_since_manual_rotate;
+
+  BgeCarousel        *carousel;
+  GtkSingleSelection *selection;
+  GtkButton          *next_button;
+  GtkButton          *previous_button;
 };
 
 G_DEFINE_FINAL_TYPE (ShukFeaturedCarousel, shuk_featured_carousel, GTK_TYPE_BOX)
@@ -64,123 +69,56 @@ static guint signals[LAST_SIGNAL] = {
 };
 
 static void
+on_notify_selected (ShukFeaturedCarousel *self,
+                    GParamSpec         *pspec,
+                    GtkSingleSelection *selection)
+{
+  g_timer_start (self->time_since_manual_rotate);
+}
+
+static void
 show_relative_page (ShukFeaturedCarousel *self,
                     gint                delta,
                     gboolean            use_custom_spring)
 {
-  gdouble      current_page;
-  guint         n_pages;
-  guint         new_page;
-  GtkWidget    *new_page_widget;
-  gboolean      animate;
-  GtkSettings  *settings       = NULL;
-  gboolean      reduced_motion = FALSE;
+  GtkSettings *settings       = NULL;
+  gboolean     reduced_motion = FALSE;
+  guint        n_pages;
+  guint        current_page;
+  guint        new_page;
 
+  /* fork: respect gtk-interface-reduced-motion for the auto-rotation
+     spring (backport of e433bde = upstream 05b4267); BgeCarousel
+     itself only consults gtk-enable-animations. */
   settings = gtk_widget_get_settings (GTK_WIDGET (self));
   g_object_get (settings, "gtk-interface-reduced-motion", &reduced_motion, NULL);
 
   if (reduced_motion && use_custom_spring)
     return;
 
-  current_page = adw_carousel_get_position (self->carousel);
-  n_pages      = adw_carousel_get_n_pages (self->carousel);
-  animate      = TRUE;
-
+  n_pages = g_list_model_get_n_items (G_LIST_MODEL (self->selection));
   if (n_pages == 0)
     return;
 
-  new_page        = ((guint) current_page + delta + n_pages) % n_pages;
-  new_page_widget = adw_carousel_get_nth_page (self->carousel, new_page);
-  g_assert (new_page_widget != NULL);
+  current_page = gtk_single_selection_get_selected (self->selection);
+  new_page     = (n_pages + current_page + delta) % n_pages;
 
-  if ((new_page == 0 && delta > 0) || (new_page == n_pages - 1 && delta < 0))
-    animate = FALSE;
-
-  if (!adw_get_enable_animations (GTK_WIDGET (self)))
-    animate = FALSE;
-
-  if (use_custom_spring)
-    {
-      g_autoptr (AdwSpringParams) spring_params = NULL;
-      spring_params                             = adw_spring_params_new (0.90, 1.65, 100.0);
-      adw_carousel_set_scroll_params (self->carousel, spring_params);
-    }
-  else
-    {
-      g_autoptr (AdwSpringParams) spring_params = NULL;
-      spring_params                             = adw_spring_params_new (1, 0.5, 500);
-      adw_carousel_set_scroll_params (self->carousel, spring_params);
-    }
-
-  adw_carousel_scroll_to (self->carousel, new_page_widget, animate);
+  g_signal_handlers_block_by_func (self->selection, on_notify_selected, self);
+  gtk_single_selection_set_selected (self->selection, new_page);
+  g_signal_handlers_unblock_by_func (self->selection, on_notify_selected, self);
 }
 
 static gboolean
 rotate_cb (gpointer user_data)
 {
-  ShukFeaturedCarousel *self;
+  ShukFeaturedCarousel *self    = SHUK_FEATURED_CAROUSEL (user_data);
+  double              elapsed = 0.0;
 
-  self = SHUK_FEATURED_CAROUSEL (user_data);
-  show_relative_page (self, +1, TRUE);
+  elapsed = g_timer_elapsed (self->time_since_manual_rotate, NULL);
+  if (elapsed > MANUAL_ROTATE_RECOVER_TIME)
+    show_relative_page (self, +1, TRUE);
 
   return G_SOURCE_CONTINUE;
-}
-
-static void
-start_rotation_timer (ShukFeaturedCarousel *self)
-{
-  if (self->rotation_timer_id == 0)
-    {
-      self->rotation_timer_id = g_timeout_add_seconds (FEATURED_ROTATE_TIME,
-                                                       rotate_cb, self);
-    }
-}
-
-static void
-stop_rotation_timer (ShukFeaturedCarousel *self)
-{
-  if (self->rotation_timer_id != 0)
-    {
-      g_source_remove (self->rotation_timer_id);
-      self->rotation_timer_id = 0;
-    }
-}
-
-static void
-maybe_start_rotation_timer (ShukFeaturedCarousel *self)
-{
-  if (!adw_get_enable_animations (GTK_WIDGET (self)))
-    {
-      stop_rotation_timer (self);
-      return;
-    }
-
-  if (self->model != NULL && g_list_model_get_n_items (self->model) > 0 &&
-      gtk_widget_get_mapped (GTK_WIDGET (self)))
-    start_rotation_timer (self);
-}
-
-static void
-carousel_notify_position_cb (GObject    *object,
-                             GParamSpec *pspec,
-                             gpointer    user_data)
-{
-  ShukFeaturedCarousel *self;
-
-  self = SHUK_FEATURED_CAROUSEL (user_data);
-  stop_rotation_timer (self);
-  maybe_start_rotation_timer (self);
-}
-
-static void
-carousel_notify_settings_cb (GObject    *object,
-                             GParamSpec *pspec,
-                             gpointer    user_data)
-{
-  ShukFeaturedCarousel *self;
-
-  self = SHUK_FEATURED_CAROUSEL (user_data);
-  maybe_start_rotation_timer (self);
 }
 
 static void
@@ -220,7 +158,7 @@ key_pressed_cb (GtkEventControllerKey *controller,
                 guint                  keyval,
                 guint                  keycode,
                 GdkModifierType        state,
-                ShukFeaturedCarousel    *self)
+                ShukFeaturedCarousel  *self)
 {
   if (gtk_widget_is_visible (GTK_WIDGET (self->previous_button)) &&
       gtk_widget_is_sensitive (GTK_WIDGET (self->previous_button)) &&
@@ -244,98 +182,13 @@ key_pressed_cb (GtkEventControllerKey *controller,
 }
 
 static void
-rebuild_carousel (ShukFeaturedCarousel *self)
-{
-  guint n_items;
-
-  stop_rotation_timer (self);
-
-  while (adw_carousel_get_n_pages (self->carousel) > 0)
-    adw_carousel_remove (self->carousel, adw_carousel_get_nth_page (self->carousel, 0));
-
-  if (self->model == NULL)
-    {
-      gtk_widget_set_visible (GTK_WIDGET (self), FALSE);
-      gtk_widget_set_visible (GTK_WIDGET (self->next_button), FALSE);
-      gtk_widget_set_visible (GTK_WIDGET (self->previous_button), FALSE);
-      return;
-    }
-
-  n_items = g_list_model_get_n_items (self->model);
-  gtk_widget_set_visible (GTK_WIDGET (self), n_items > 0);
-
-  for (guint i = 0; i < n_items; i++)
-    {
-      g_autoptr (ShukEntryGroup) group = NULL;
-      ShukFeaturedTile *tile;
-
-      group = g_list_model_get_item (self->model, i);
-      tile  = shuk_featured_tile_new (group);
-
-      shuk_featured_tile_set_is_aotd (tile, self->is_aotd && (i == 0));
-
-      gtk_widget_set_hexpand (GTK_WIDGET (tile), TRUE);
-      gtk_widget_set_vexpand (GTK_WIDGET (tile), TRUE);
-      gtk_widget_set_can_focus (GTK_WIDGET (tile), FALSE);
-
-      g_signal_connect (tile, "clicked",
-                        G_CALLBACK (tile_clicked_cb), self);
-
-      adw_carousel_append (self->carousel, GTK_WIDGET (tile));
-    }
-
-  gtk_widget_set_visible (GTK_WIDGET (self->next_button), n_items > 1);
-  gtk_widget_set_visible (GTK_WIDGET (self->previous_button), n_items > 1);
-
-  maybe_start_rotation_timer (self);
-}
-
-static void
-model_items_changed_cb (ShukFeaturedCarousel *self,
-                        guint               position,
-                        guint               removed,
-                        guint               added,
-                        GListModel         *model)
-{
-  rebuild_carousel (self);
-}
-
-static void
-shuk_featured_carousel_map (GtkWidget *widget)
-{
-  ShukFeaturedCarousel *self;
-
-  self = SHUK_FEATURED_CAROUSEL (widget);
-
-  GTK_WIDGET_CLASS (shuk_featured_carousel_parent_class)->map (widget);
-
-  maybe_start_rotation_timer (self);
-}
-
-static void
-shuk_featured_carousel_unmap (GtkWidget *widget)
-{
-  ShukFeaturedCarousel *self;
-
-  self = SHUK_FEATURED_CAROUSEL (widget);
-
-  stop_rotation_timer (self);
-
-  GTK_WIDGET_CLASS (shuk_featured_carousel_parent_class)->unmap (widget);
-}
-
-static void
 shuk_featured_carousel_dispose (GObject *object)
 {
-  ShukFeaturedCarousel *self;
+  ShukFeaturedCarousel *self = SHUK_FEATURED_CAROUSEL (object);
 
-  self = SHUK_FEATURED_CAROUSEL (object);
+  g_clear_handle_id (&self->rotation_timer_source, g_source_remove);
+  g_clear_pointer (&self->time_since_manual_rotate, g_timer_destroy);
 
-  if (self->model != NULL)
-    g_signal_handlers_disconnect_by_func (self->model, model_items_changed_cb, self);
-
-  stop_rotation_timer (self);
-  g_clear_signal_handler (&self->settings_notify_id, gtk_widget_get_settings (GTK_WIDGET (self)));
   g_clear_object (&self->model);
 
   G_OBJECT_CLASS (shuk_featured_carousel_parent_class)->dispose (object);
@@ -389,6 +242,35 @@ shuk_featured_carousel_set_property (GObject      *object,
     }
 }
 
+static GtkWidget *
+on_create_widget (ShukFeaturedCarousel *self,
+                  ShukEntryGroup       *group,
+                  BgeCarousel        *carousel)
+{
+  ShukFeaturedTile *tile = NULL;
+
+  tile = shuk_featured_tile_new (group);
+
+  g_object_bind_property (self, "is-aotd", tile, "is-aotd", G_BINDING_SYNC_CREATE);
+
+  gtk_widget_set_hexpand (GTK_WIDGET (tile), TRUE);
+  gtk_widget_set_vexpand (GTK_WIDGET (tile), TRUE);
+  gtk_widget_set_can_focus (GTK_WIDGET (tile), FALSE);
+
+  g_signal_connect (tile, "clicked",
+                    G_CALLBACK (tile_clicked_cb), self);
+
+  return GTK_WIDGET (tile);
+}
+
+static void
+on_remove_widget (ShukFeaturedCarousel *self,
+                  ShukFeaturedTile     *tile,
+                  ShukEntryGroup       *group,
+                  BgeCarousel        *carousel)
+{
+}
+
 static void
 shuk_featured_carousel_class_init (ShukFeaturedCarouselClass *klass)
 {
@@ -401,9 +283,6 @@ shuk_featured_carousel_class_init (ShukFeaturedCarouselClass *klass)
   object_class->get_property = shuk_featured_carousel_get_property;
   object_class->set_property = shuk_featured_carousel_set_property;
   object_class->dispose      = shuk_featured_carousel_dispose;
-
-  widget_class->map   = shuk_featured_carousel_map;
-  widget_class->unmap = shuk_featured_carousel_unmap;
 
   props[PROP_MODEL] =
       g_param_spec_object ("model", NULL, NULL,
@@ -426,12 +305,16 @@ shuk_featured_carousel_class_init (ShukFeaturedCarouselClass *klass)
   gtk_widget_class_set_template_from_resource (widget_class, "/dev/bennypowers/Shuk/shuk-featured-carousel.ui");
   gtk_widget_class_set_accessible_role (widget_class, GTK_ACCESSIBLE_ROLE_GROUP);
 
+  shuk_widget_class_bind_all_util_callbacks (widget_class);
+
   gtk_widget_class_bind_template_child (widget_class, ShukFeaturedCarousel, carousel);
+  gtk_widget_class_bind_template_child (widget_class, ShukFeaturedCarousel, selection);
   gtk_widget_class_bind_template_child (widget_class, ShukFeaturedCarousel, next_button);
   gtk_widget_class_bind_template_child (widget_class, ShukFeaturedCarousel, previous_button);
-  gtk_widget_class_bind_template_child (widget_class, ShukFeaturedCarousel, dots);
 
-  gtk_widget_class_bind_template_callback (widget_class, carousel_notify_position_cb);
+  gtk_widget_class_bind_template_callback (widget_class, on_create_widget);
+  gtk_widget_class_bind_template_callback (widget_class, on_remove_widget);
+  gtk_widget_class_bind_template_callback (widget_class, on_notify_selected);
   gtk_widget_class_bind_template_callback (widget_class, next_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, previous_button_clicked_cb);
   gtk_widget_class_bind_template_callback (widget_class, key_pressed_cb);
@@ -440,16 +323,12 @@ shuk_featured_carousel_class_init (ShukFeaturedCarouselClass *klass)
 static void
 shuk_featured_carousel_init (ShukFeaturedCarousel *self)
 {
-  GtkSettings *settings;
-
   gtk_widget_init_template (GTK_WIDGET (self));
 
-  adw_carousel_set_allow_scroll_wheel (self->carousel, FALSE);
-
-  settings                 = gtk_widget_get_settings (GTK_WIDGET (self));
-  self->settings_notify_id = g_signal_connect (settings, "notify::gtk-enable-animations",
-                                               G_CALLBACK (carousel_notify_settings_cb),
-                                               self);
+  self->rotation_timer_source = g_timeout_add_seconds (
+      FEATURED_ROTATE_TIME,
+      rotate_cb, self);
+  self->time_since_manual_rotate = g_timer_new ();
 }
 
 ShukFeaturedCarousel *
@@ -475,16 +354,9 @@ shuk_featured_carousel_set_model (ShukFeaturedCarousel *self,
   if (model != NULL && model == self->model)
     return;
 
-  if (self->model != NULL)
-    g_signal_handlers_disconnect_by_func (self->model, model_items_changed_cb, self);
-
-  g_set_object (&self->model, model);
-
+  g_clear_object (&self->model);
   if (model != NULL)
-    g_signal_connect_swapped (model, "items-changed",
-                              G_CALLBACK (model_items_changed_cb), self);
-
-  rebuild_carousel (self);
+    self->model = g_object_ref (model);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_MODEL]);
 }
@@ -506,8 +378,6 @@ shuk_featured_carousel_set_is_aotd (ShukFeaturedCarousel *self,
     return;
 
   self->is_aotd = is_aotd;
-
-  rebuild_carousel (self);
 
   g_object_notify_by_pspec (G_OBJECT (self), props[PROP_IS_AOTD]);
 }

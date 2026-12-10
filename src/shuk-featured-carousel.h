@@ -1,4 +1,4 @@
-/* bz-featured-carousel.c
+/* shuk-featured-carousel.h
  *
  * Copyright 2025 Alexander Vanhee
  *

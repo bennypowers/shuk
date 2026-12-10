@@ -82,6 +82,7 @@ shuk_sources = [
   'shuk-error.c',
   'shuk-fading-clamp.c',
   'shuk-featured-carousel.c',
+  'shuk-template-callbacks.c',
   'shuk-featured-tile.c',
   'shuk-flathub-category-section.c',
   'shuk-flathub-category.c',
