@@ -9,6 +9,10 @@ project('shuk', 'c',
 )
 
 i18n = import('i18n')
+
+shuk_vcs_version = run_command('version.sh', 'get-vcs').stdout().strip()
+shuk_version = run_command('version.sh', 'get-version').stdout().strip()
+
 if get_option('im_a_translator')
   subdir('po')
 else

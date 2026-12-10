@@ -6,6 +6,9 @@ VERSION=0.5.11
 CACHE_VERSION=1
 
 case "$INSTR" in
+    get-version)
+        echo "${VERSION}"
+        ;;
     get-vcs)
         VCS_VERSION="$(git -C "$MESON_SOURCE_ROOT" describe --always --dirty)"
         if [ -n "$VCS_VERSION" ]; then
