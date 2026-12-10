@@ -537,6 +537,8 @@ shuk_flatpak_entry_new_for_ref (FlatpakRef    *ref,
                 {
                   AsImage         *image_obj              = NULL;
                   const char      *url                    = NULL;
+                  guint            width                  = 0;
+                  guint            height                 = 0;
                   g_autoptr (GFile) screenshot_file       = NULL;
                   g_autofree char *cache_basename         = NULL;
                   g_autoptr (GFile) cache_file            = NULL;
@@ -544,6 +546,8 @@ shuk_flatpak_entry_new_for_ref (FlatpakRef    *ref,
 
                   image_obj = g_ptr_array_index (images, j);
                   url       = as_image_get_url (image_obj);
+                  width     = as_image_get_width (image_obj);
+                  height    = as_image_get_height (image_obj);
 
                   if (url != NULL)
                     {
@@ -552,7 +556,11 @@ shuk_flatpak_entry_new_for_ref (FlatpakRef    *ref,
                       cache_file      = g_file_new_build_filename (
                           module_dir, unique_id_checksum, cache_basename, NULL);
 
-                      texture = shuk_async_texture_new_lazy (screenshot_file, cache_file);
+                      if (width > 0 && height > 0)
+                        texture = shuk_async_texture_new_lazy_with_size (screenshot_file, cache_file, width, height);
+                      else
+                        texture = shuk_async_texture_new_lazy (screenshot_file, cache_file);
+
                       g_list_store_append (screenshot_paintables, texture);
                       break;
                     }

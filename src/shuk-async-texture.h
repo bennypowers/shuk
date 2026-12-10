@@ -33,8 +33,20 @@ shuk_async_texture_new (GFile *source,
                       GFile *cache_into);
 
 ShukAsyncTexture *
+shuk_async_texture_new_with_size (GFile *source,
+                                 GFile *cache_into,
+                                 int    width,
+                                 int    height);
+
+ShukAsyncTexture *
 shuk_async_texture_new_lazy (GFile *source,
                            GFile *cache_into);
+
+ShukAsyncTexture *
+shuk_async_texture_new_lazy_with_size (GFile   *source,
+                                      GFile   *cache_into,
+                                      int      width,
+                                      int      height);
 
 GFile *
 shuk_async_texture_get_source (ShukAsyncTexture *self);
@@ -47,6 +59,12 @@ shuk_async_texture_get_cache_into (ShukAsyncTexture *self);
 
 const char *
 shuk_async_texture_get_cache_into_path (ShukAsyncTexture *self);
+
+int
+shuk_async_texture_get_width (ShukAsyncTexture *self);
+
+int
+shuk_async_texture_get_height (ShukAsyncTexture *self);
 
 gboolean
 shuk_async_texture_get_loaded (ShukAsyncTexture *self);

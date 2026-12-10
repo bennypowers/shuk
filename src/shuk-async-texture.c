@@ -66,6 +66,9 @@ struct _ShukAsyncTexture
   char    *cache_into_path;
   gboolean lazy;
 
+  int      width;
+  int      height;
+
   DexFuture    *task;
   GCancellable *cancellable;
 
@@ -95,6 +98,13 @@ enum
   LAST_PROP
 };
 static GParamSpec *props[LAST_PROP] = { 0 };
+
+static ShukAsyncTexture *
+shuk_async_texture_new_internal (GFile   *source,
+                                GFile   *cache_into,
+                                int      width,
+                                int      height,
+                                gboolean lazy);
 
 static DexFuture *
 load_fiber_work (LoadData *data);
@@ -271,7 +281,7 @@ paintable_get_intrinsic_width (GdkPaintable *paintable)
   if (self->paintable != NULL)
     return gdk_paintable_get_intrinsic_width (self->paintable);
 
-  return 0;
+  return self->width;
 }
 
 static int
@@ -286,7 +296,7 @@ paintable_get_intrinsic_height (GdkPaintable *paintable)
   if (self->paintable != NULL)
     return gdk_paintable_get_intrinsic_height (self->paintable);
 
-  return 0;
+  return self->height;
 }
 
 static double
@@ -300,6 +310,9 @@ paintable_get_intrinsic_aspect_ratio (GdkPaintable *paintable)
 
   if (self->paintable != NULL)
     return gdk_paintable_get_intrinsic_aspect_ratio (self->paintable);
+
+  if (self->width > 0 && self->height > 0)
+    return (double) self->width / (double) self->height;
 
   return 0.0;
 }
@@ -315,9 +328,12 @@ paintable_iface_init (GdkPaintableInterface *iface)
   iface->get_intrinsic_aspect_ratio = paintable_get_intrinsic_aspect_ratio;
 }
 
-ShukAsyncTexture *
-shuk_async_texture_new (GFile *source,
-                      GFile *cache_into)
+static ShukAsyncTexture *
+shuk_async_texture_new_internal (GFile   *source,
+                                GFile   *cache_into,
+                                int      width,
+                                int      height,
+                                gboolean lazy)
 {
   ShukAsyncTexture *self = NULL;
 
@@ -329,29 +345,46 @@ shuk_async_texture_new (GFile *source,
   self->source_uri      = g_file_get_uri (source);
   self->cache_into      = shuk_object_maybe_ref (cache_into);
   self->cache_into_path = shuk_maybe (cache_into, g_file_get_path);
-  self->lazy            = FALSE;
+  self->lazy            = lazy;
+  self->width           = width;
+  self->height          = height;
 
-  maybe_load (self);
+  if (!lazy)
+    maybe_load (self);
+
   return self;
 }
 
 ShukAsyncTexture *
-shuk_async_texture_new_lazy (GFile *source,
-                           GFile *cache_into)
+shuk_async_texture_new (GFile *source,
+                        GFile *cache_into)
 {
-  ShukAsyncTexture *self = NULL;
+  return shuk_async_texture_new_internal (source, cache_into, 0, 0, FALSE);
+}
 
-  g_return_val_if_fail (G_IS_FILE (source), NULL);
-  g_return_val_if_fail (cache_into == NULL || G_IS_FILE (cache_into), NULL);
+ShukAsyncTexture *
+shuk_async_texture_new_with_size (GFile *source,
+                                  GFile *cache_into,
+                                  int    width,
+                                  int    height)
+{
+  return shuk_async_texture_new_internal (source, cache_into, width, height, FALSE);
+}
 
-  self                  = g_object_new (SHUK_TYPE_ASYNC_TEXTURE, NULL);
-  self->source          = g_object_ref (source);
-  self->source_uri      = g_file_get_uri (source);
-  self->cache_into      = shuk_object_maybe_ref (cache_into);
-  self->cache_into_path = shuk_maybe (cache_into, g_file_get_path);
-  self->lazy            = TRUE;
+ShukAsyncTexture *
+shuk_async_texture_new_lazy (GFile *source,
+                             GFile *cache_into)
+{
+  return shuk_async_texture_new_internal (source, cache_into, 0, 0, TRUE);
+}
 
-  return self;
+ShukAsyncTexture *
+shuk_async_texture_new_lazy_with_size (GFile *source,
+                                       GFile *cache_into,
+                                       int    width,
+                                       int    height)
+{
+  return shuk_async_texture_new_internal (source, cache_into, width, height, TRUE);
 }
 
 GFile *
@@ -380,6 +413,20 @@ shuk_async_texture_get_cache_into_path (ShukAsyncTexture *self)
 {
   g_return_val_if_fail (SHUK_IS_ASYNC_TEXTURE (self), FALSE);
   return self->cache_into_path;
+}
+
+int
+shuk_async_texture_get_width (ShukAsyncTexture *self)
+{
+  g_return_val_if_fail (SHUK_IS_ASYNC_TEXTURE (self), 0);
+  return self->width;
+}
+
+int
+shuk_async_texture_get_height (ShukAsyncTexture *self)
+{
+  g_return_val_if_fail (SHUK_IS_ASYNC_TEXTURE (self), 0);
+  return self->height;
 }
 
 gboolean

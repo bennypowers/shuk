@@ -2447,6 +2447,8 @@ maybe_save_paintable (ShukEntryPrivate  *priv,
   g_autoptr (GError) local_error = NULL;
   const char *source_uri         = NULL;
   const char *cache_into_path    = NULL;
+  int         width              = 0;
+  int         height             = 0;
   g_autoptr (GdkTexture) texture = NULL;
   g_autoptr (GFile) save_file    = NULL;
   gboolean result                = FALSE;
@@ -2459,6 +2461,9 @@ maybe_save_paintable (ShukEntryPrivate  *priv,
 
   source_uri      = shuk_async_texture_get_source_uri (SHUK_ASYNC_TEXTURE (paintable));
   cache_into_path = shuk_async_texture_get_cache_into_path (SHUK_ASYNC_TEXTURE (paintable));
+  width           = shuk_async_texture_get_width (SHUK_ASYNC_TEXTURE (paintable));
+  height          = shuk_async_texture_get_height (SHUK_ASYNC_TEXTURE (paintable));
+
   if (cache_into_path == NULL)
     goto done;
 
@@ -2527,7 +2532,8 @@ maybe_save_paintable (ShukEntryPrivate  *priv,
     }
 
 done:
-  g_variant_builder_add (builder, "{sv}", key, g_variant_new ("(sms)", source_uri, cache_into_path));
+  g_variant_builder_add (builder, "{sv}", key,
+                         g_variant_new ("(smsii)", source_uri, cache_into_path, width, height));
   return TRUE;
 }
 
@@ -2536,16 +2542,30 @@ make_async_texture (GVariant *parse)
 {
   g_autofree char *source            = NULL;
   g_autofree char *cache_into        = NULL;
+  int              width             = 0;
+  int              height            = 0;
   g_autoptr (GFile) source_file      = NULL;
   g_autoptr (GFile) cache_into_file  = NULL;
   g_autoptr (ShukAsyncTexture) texture = NULL;
 
-  g_variant_get (parse, "(sms)", &source, &cache_into);
+  /* Backports of upstream bazaar commit 9784bdf extend the serialized
+     format from "(sms)" to "(smsii)". Upstream relies on cache version
+     bumps to invalidate old entries; keep a legacy fallback here since
+     dev builds may reuse the same PACKAGE_VERSION. */
+  if (g_strcmp0 (g_variant_get_type_string (parse), "(smsii)") == 0)
+    g_variant_get (parse, "(smsii)", &source, &cache_into, &width, &height);
+  else
+    g_variant_get (parse, "(sms)", &source, &cache_into);
+
   source_file = g_file_new_for_uri (source);
   if (cache_into != NULL)
     cache_into_file = g_file_new_for_path (cache_into);
 
-  texture = shuk_async_texture_new_lazy (source_file, cache_into_file);
+  if (width > 0 && height > 0)
+    texture = shuk_async_texture_new_lazy_with_size (source_file, cache_into_file, width, height);
+  else
+    texture = shuk_async_texture_new_lazy (source_file, cache_into_file);
+
   return GDK_PAINTABLE (g_steal_pointer (&texture));
 }
 
