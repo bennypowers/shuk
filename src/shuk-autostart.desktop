@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Shuk
+Exec=shuk-daemon --no-window
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

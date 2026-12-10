@@ -4,6 +4,8 @@
 
     <file alias="style.css">gtk/style.css</file>
 
+    <file alias="shuk.desktop">shuk-autostart.desktop</file>
+
     <file preprocess="xml-stripblanks">main-config-schema.xml</file>
     <file preprocess="xml-stripblanks">blocklist-schema.xml</file>
     <file preprocess="xml-stripblanks">curated-config-schema.xml</file>
