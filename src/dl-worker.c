@@ -225,6 +225,7 @@ download_fiber (DownloadData *data)
   g_autoptr (GFile) dest_file               = NULL;
   g_autoptr (GFileOutputStream) dest_output = NULL;
   g_autoptr (SoupMessage) message           = NULL;
+  SoupMessageHeaders *headers               = NULL;
   g_autoptr (GVariant) variant              = NULL;
   g_autofree char *output                   = NULL;
   g_autofree char *output_plus_nl           = NULL;
@@ -241,6 +242,14 @@ download_fiber (DownloadData *data)
     }
 
   message = soup_message_new (SOUP_METHOD_GET, data->src);
+
+  /* Backport of upstream bazaar commit 52e1d13: without a proper
+     User-Agent some CDNs (e.g. gitlab.gnome.org raw, used by
+     gnome-nightly) reject screenshot downloads with 406. */
+  headers = soup_message_get_request_headers (message);
+  soup_message_headers_append (headers, "Accept", "*/*");
+  soup_message_headers_append (headers, "User-Agent", "Shuk");
+
   success = dex_await (shuk_send_with_global_http_session_then_splice_into (
                            message, G_OUTPUT_STREAM (dest_output)),
                        &local_error);
