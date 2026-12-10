@@ -40,15 +40,12 @@ main (int   argc,
       return 0;
     }
 
-  g_debug ("Initializing libdex...");
   dex_init ();
 
-  g_debug ("Configuring textdomain...");
   bindtextdomain (GETTEXT_PACKAGE, LOCALEDIR);
   bind_textdomain_codeset (GETTEXT_PACKAGE, "UTF-8");
   textdomain (GETTEXT_PACKAGE);
 
-  g_debug ("Constructing main application object...");
   app = g_object_new (
       SHUK_TYPE_APPLICATION,
       "application-id", "dev.bennypowers.Shuk",
@@ -56,7 +53,6 @@ main (int   argc,
       "resource-base-path", "/dev/bennypowers/Shuk",
       NULL);
 
-  g_debug ("Running!");
   result = g_application_run (G_APPLICATION (app), argc, argv);
 
   return result;
