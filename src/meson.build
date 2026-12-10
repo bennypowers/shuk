@@ -124,6 +124,7 @@ shuk_sources = [
   'shuk-rounded-picture.c',
   'shuk-row-view.c',
   'search-index-write.c',
+  'shuk-update-worker.c',
   'shuk-screenshot-page.c',
   'shuk-screenshot.c',
   'shuk-screenshots-carousel.c',

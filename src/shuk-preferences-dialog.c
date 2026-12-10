@@ -28,6 +28,8 @@ struct _ShukPreferencesDialog
   GSettings *settings;
 
   /* Template widgets */
+  GtkCheckButton *automatic_updates_check;
+  AdwSwitchRow   *auto_notif_switch;
   AdwSwitchRow *git_forge_star_counts_switch;
   AdwSwitchRow *only_foss_switch;
   AdwSwitchRow *only_flathub_switch;
@@ -80,6 +82,14 @@ bind_settings (ShukPreferencesDialog *self)
   g_settings_bind (self->settings, "prefer-user-installation",
                    self->prefer_user_installation_switch, "active",
                    G_SETTINGS_BIND_DEFAULT);
+
+  g_settings_bind (self->settings, "auto-update",
+                   self->automatic_updates_check, "active",
+                   G_SETTINGS_BIND_DEFAULT);
+
+  g_settings_bind (self->settings, "auto-update-notifications",
+                   self->auto_notif_switch, "active",
+                   G_SETTINGS_BIND_DEFAULT);
 }
 
 static void
@@ -98,6 +108,8 @@ shuk_preferences_dialog_class_init (ShukPreferencesDialogClass *klass)
   gtk_widget_class_bind_template_child (widget_class, ShukPreferencesDialog, search_debounce_switch);
   gtk_widget_class_bind_template_child (widget_class, ShukPreferencesDialog, hide_eol_switch);
   gtk_widget_class_bind_template_child (widget_class, ShukPreferencesDialog, prefer_user_installation_switch);
+  gtk_widget_class_bind_template_child (widget_class, ShukPreferencesDialog, automatic_updates_check);
+  gtk_widget_class_bind_template_child (widget_class, ShukPreferencesDialog, auto_notif_switch);
 }
 
 static void

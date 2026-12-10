@@ -24,6 +24,7 @@ else
   config_h.set_quoted('PACKAGE_VERSION', meson.project_version())
   config_h.set_quoted('CACHE_VERSION', run_command('version.sh', 'get-cache-version').stdout().strip())
   config_h.set_quoted('GETTEXT_PACKAGE', 'shuk')
+  config_h.set_quoted('APPLICATION_ID', 'dev.bennypowers.Shuk')
   config_h.set_quoted('LOCALEDIR', get_option('prefix') / get_option('localedir'))
 
   dl_worker_bin_name = 'shuk-dl-worker'
@@ -32,6 +33,7 @@ else
   shuk_bin_name = 'shuk'
   config_h.set_quoted('SHUK_BIN_NAME', shuk_bin_name)
   config_h.set_quoted('REFRESH_WORKER_CLI_OPTION', '--run-refresh-worker')
+  config_h.set_quoted('UPDATE_WORKER_CLI_OPTION', '--run-update-worker')
 
   daemon_bin_name = 'shuk-daemon'
   config_h.set_quoted('DAEMON_BIN_NAME', daemon_bin_name)
