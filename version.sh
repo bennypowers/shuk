@@ -3,6 +3,7 @@
 INSTR="$1"
 
 VERSION=0.5.11
+CACHE_VERSION=1
 
 case "$INSTR" in
     get-vcs)
@@ -12,6 +13,9 @@ case "$INSTR" in
         else
             echo "${VERSION}"
         fi
+        ;;
+    get-cache-version)
+        echo "${CACHE_VERSION}"
         ;;
     *)
         echo invalid arguments 1>&2

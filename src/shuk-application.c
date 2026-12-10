@@ -812,7 +812,11 @@ init_fiber (GWeakRef *wr)
                   const char *version = NULL;
 
                   version    = g_variant_get_string (variant, NULL);
-                  wipe_cache = g_strcmp0 (version, PACKAGE_VERSION) != 0;
+                  /* Backport of upstream bazaar commit 8fde159 (PR #1796)
+                     plus its predecessor #1781: decouple cache invalidation
+                     from PACKAGE_VERSION so routine version bumps do not
+                     wipe the cache. */
+                  wipe_cache = g_strcmp0 (version, CACHE_VERSION) != 0;
                 }
             }
         }
@@ -833,7 +837,7 @@ init_fiber (GWeakRef *wr)
         g_autoptr (GVariant) variant = NULL;
         g_autoptr (GBytes) bytes     = NULL;
 
-        variant = g_variant_new_string (PACKAGE_VERSION);
+        variant = g_variant_new_string (CACHE_VERSION);
         bytes   = g_variant_get_data_as_bytes (variant);
         dex_await (dex_file_replace_contents_bytes (
                        cache_version_file, bytes, NULL, FALSE,

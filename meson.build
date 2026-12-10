@@ -18,6 +18,7 @@ else
   config_h = configuration_data()
 
   config_h.set_quoted('PACKAGE_VERSION', meson.project_version())
+  config_h.set_quoted('CACHE_VERSION', run_command('version.sh', 'get-cache-version').stdout().strip())
   config_h.set_quoted('GETTEXT_PACKAGE', 'shuk')
   config_h.set_quoted('LOCALEDIR', get_option('prefix') / get_option('localedir'))
 
